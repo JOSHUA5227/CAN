@@ -1,200 +1,98 @@
-module async_fifo #(
-    parameter WIDTH = 4,
-    parameter DEPTH = 8
+module async_fifo#(
+parameter WIDTH = 32,
+parameter DEPTH = 8
 )(
-    rclk,
-    wclk,
-    w_rst_n,
-    r_rst_n,
-    r_data,
-    w_data,
-    r_en,
-    w_en,
-    full,
-    empty,
-    r_full,
-    fifo_count
+input wire wclk,rclk,
+input wire w_rst_n,r_rst_n,
+
+input wire r_en,w_en,
+
+input wire [WIDTH-1:0] w_data,
+output reg [WIDTH-1:0] r_data,
+
+output wire full,empty,
+output wire [ADDR_WIDTH:0] fifo_count, // Gray coded fifo count
+
+output wire r_full //APB side full pointer
 );
 
 localparam ADDR_WIDTH = $clog2(DEPTH);
-localparam PTR_WIDTH  = ADDR_WIDTH + 1;
+localparam PTR_WIDTH = ADDR_WIDTH +1;
 
-input wire rclk;
-input wire wclk;
-input wire w_rst_n;
-input wire r_rst_n;
+reg [WIDTH-1:0] mem [DEPTH-1:0];
 
-input wire r_en;
-input wire w_en;
+reg [PTR_WIDTH-1:0] w_ptr,r_ptr; // raw pointers
+wire [PTR_WIDTH-1:0] w_ptr_next,w_g_ptr_next,r_ptr_next,r_g_ptr_next;
 
-input wire [WIDTH-1:0] w_data;
+reg [PTR_WIDTH-1:0] w_g_ptr,r_g_ptr; // gray converted pointers
 
-output wire [WIDTH-1:0] r_data;
+wire [PTR_WIDTH-1:0] sync_w_ptr,sync_r_ptr; // synchronized pointers
 
-output wire full;
-output wire empty;
+wire [PTR_WIDTH-1:0] sync_w_ptr_binary; // for FIFO count in APB side
 
-output wire [3:0] fifo_count;
+// WRITE DOMAIN POINTER
+assign w_ptr_next = (w_en && !full) ? w_ptr + 1: w_ptr;
+assign w_g_ptr_next = (w_ptr_next >> 1) ^ w_ptr_next;
 
-output wire r_full;
-/* ============================================================
- *  * POINTERS
- *   * ============================================================ */
-
-wire [PTR_WIDTH-1:0] r_ptr;
-wire [PTR_WIDTH-1:0] w_ptr;
-
-wire [PTR_WIDTH-1:0] r_ptr_gray;
-wire [PTR_WIDTH-1:0] w_ptr_gray;
-
-
-/* ============================================================
- *  * SYNCHRONIZED POINTERS
- *   * ============================================================ */
-
-wire [PTR_WIDTH-1:0] sync_r_ptr_gray;
-wire [PTR_WIDTH-1:0] sync_w_ptr_gray;
-
-wire [PTR_WIDTH-1:0] sync_r_ptr;
-wire [PTR_WIDTH-1:0] sync_w_ptr;
+always@(posedge wclk or negedge w_rst_n)
+begin
+  if(!w_rst_n)
+    begin
+      w_ptr <= 0;
+      w_g_ptr <= 0;
+    end
+  else
+  begin
+    w_ptr <= w_ptr_next;
+    w_g_ptr <= w_g_ptr_next;
+  end
+end
 
 
-/* ============================================================
- *  * FIFO COUNT
- *   * ============================================================ */
+// READ DOMAIN POINTER
+assign r_ptr_next = (r_en && !empty) ? r_ptr + 1: r_ptr;
+assign r_g_ptr_next = (r_ptr_next >> 1) ^ r_ptr_next;
 
-wire [PTR_WIDTH:0] fifo_count_full;
-assign r_full = (sync_w_ptr == {~r_ptr[PTR_WIDTH-1], r_ptr[PTR_WIDTH-2:0]});
+always@(posedge rclk or negedge r_rst_n)
+begin
+  if(!r_rst_n)
+    begin
+      r_ptr <= 0;
+      r_g_ptr <= 0;
+    end
+  else
+  begin
+    r_ptr <= r_ptr_next;
+    r_g_ptr <= r_g_ptr_next;
+  end
+end
 
+//MEMORY ACCESS
+always@(posedge wclk)
+begin
+  if(w_en && !full)
+    mem[w_ptr[ADDR_WIDTH-1:0]] <= w_data;
+end
 
-/* ============================================================
- *  * BINARY -> GRAY
- *   * ============================================================ */
+always@(posedge rclk)
+begin
+    r_data <= mem[r_ptr[ADDR_WIDTH-1:0]];
+end
 
-b2g #(
-    .WIDTH(PTR_WIDTH)
-) g_r (
-    .inp(r_ptr),
-    .outp(r_ptr_gray)
-);
+// WRITE POINTER CROSSING
+sync_multi #(.WIDTH(PTR_WIDTH)) u_w_sync (.clk(rclk),.rst_n(r_rst_n),.din(w_g_ptr),.dout(sync_w_ptr));
 
-b2g #(
-    .WIDTH(PTR_WIDTH)
-) g_w (
-    .inp(w_ptr),
-    .outp(w_ptr_gray)
-);
+// READ POINTER CROSSING
+sync_multi #(.WIDTH(PTR_WIDTH)) u_r_sync (.clk(wclk),.rst_n(w_rst_n),.din(r_g_ptr),.dout(sync_r_ptr));
 
+assign full = (w_g_ptr == {~sync_r_ptr[PTR_WIDTH-1:PTR_WIDTH-2],sync_r_ptr[PTR_WIDTH-3:0]}) ? 1 : 0;
+assign empty = (r_g_ptr == sync_w_ptr) ? 1: 0;
 
-/* ============================================================
- *  * READ POINTER -> WRITE DOMAIN
- *   * ============================================================ */
+g2b #(.WIDTH(PTR_WIDTH)) u_g2b (.inp(sync_w_ptr),.outp(sync_w_ptr_binary));
+assign fifo_count = sync_w_ptr_binary - r_ptr;
 
-sync_multi #(
-    .WIDTH(PTR_WIDTH)
-) sync_r (
-    .clk(wclk),
-    .rst_n(w_rst_n),
-    .din(r_ptr_gray),
-    .dout(sync_r_ptr_gray)
-);
-
-
-/* ============================================================
- *  * WRITE POINTER -> READ DOMAIN
- *   * ============================================================ */
-
-sync_multi #(
-    .WIDTH(PTR_WIDTH)
-) sync_w (
-    .clk(rclk),
-    .rst_n(r_rst_n),
-    .din(w_ptr_gray),
-    .dout(sync_w_ptr_gray)
-);
-
-
-/* ============================================================
- *  * GRAY -> BINARY
- *   * ============================================================ */
-
-g2b #(
-    .WIDTH(PTR_WIDTH)
-) b_r (
-    .inp(sync_r_ptr_gray),
-    .outp(sync_r_ptr)
-);
-
-g2b #(
-    .WIDTH(PTR_WIDTH)
-) b_w (
-    .inp(sync_w_ptr_gray),
-    .outp(sync_w_ptr)
-);
-
-
-/* ============================================================
- *  * WRITE CONTROL
- *   * ============================================================ */
-
-fifo_write #(
-    .DEPTH(DEPTH)
-) w1 (
-    .clk(wclk),
-    .rst_n(w_rst_n),
-    .w_en(w_en),
-    .full(full),
-    .w_ptr(w_ptr),
-    .sync_r_ptr(sync_r_ptr)
-);
-
-
-/* ============================================================
- *  * READ CONTROL
- *   * ============================================================ */
-
-fifo_read #(
-    .DEPTH(DEPTH)
-) r1 (
-    .clk(rclk),
-    .rst_n(r_rst_n),
-    .r_en(r_en),
-    .empty(empty),
-    .r_ptr(r_ptr),
-    .sync_w_ptr(sync_w_ptr)
-);
-
-
-/* ============================================================
- *  * FIFO COUNT
- *   *
- *    * The pointer subtraction is PTR_WIDTH bits wide.
- *     * Only the lower four bits are exposed as the FIFO count.
- *      *
- *       * For DEPTH = 8, valid FIFO counts are 0 through 8.
- *        * ============================================================ */
-
-assign fifo_count_full = {1'b0,sync_w_ptr} - {1'b0,r_ptr};
-assign fifo_count = fifo_count_full[3:0];
-
-/* ============================================================
- *  * MEMORY
- *   * ============================================================ */
-
-mem #(
-    .WIDTH(WIDTH),
-    .DEPTH(DEPTH)
-) m1 (
-    .w_clk(wclk),
-    .r_clk(rclk),
-
-    .w_en(w_en && !full),
-
-    .w_data(w_data),
-    .r_data(r_data),
-
-    .w_addr(w_ptr[ADDR_WIDTH-1:0]),
-    .r_addr(r_ptr[ADDR_WIDTH-1:0])
-);
+// FULL FOR APB
+sync_multi #(.WIDTH(1)) u_full_sync (.clk(rclk),.rst_n(r_rst_n),.din(full),.dout(r_full));
 
 endmodule
+
