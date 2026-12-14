@@ -17,9 +17,12 @@ input wire error_transmitting, // currently in error mode,
 input wire [2:0] error_state, 
 input wire fifo_full, //for overload frame incase fifo is full
 
+input wire stuff_active,//tells the controller to account for stuffing pauses or not
 input wire tx_stuffed, //pause frame movement because current bit has to be stuffed
 input wire rx_valid, // accept the current recieved bit else pause because it has to be discarded
 
+output reg prev_bit, // for error passive nodes, need 6 bits of equal polarity consecutively to exit wait recessive
+output reg is_first_dominant,//REC incrementing needs for rule 2 an 7
 output reg is_transmitting, // node is currently transmitting or not
 output wire line_busy, // wether a frame is being processed
 output reg is_overload, //to tell the bus monitor module, not to increment TEC, REC
@@ -81,17 +84,12 @@ reg [1:0] overload_count,overload_count_next;
 reg [6:0] bit_count_next;
 reg [2:0] byte_idx_next;
 
-reg prev_bit; // for error passive nodes, need 6 bits of equal polarity consecutively to exit wait recessive
-
 wire [3:0] active_dlc;
 
 assign active_dlc = is_transmitting ? tx_dlc : rx_dlc;
 
 wire active_rtr;
 assign active_rtr = is_transmitting ? tx_rtr : rx_rtr;
-
-wire stuff_active;
-assign stuff_active = (present_state < 10 && present_state > 0);
 
 assign line_busy = (present_state != IDLE);
 
@@ -112,6 +110,7 @@ begin
     rx_done <= 0;
     is_overload <= 0;
     overload_count <= 0;
+    is_first_dominant <= 0;
   end
   else
   begin
@@ -140,6 +139,13 @@ begin
     else if( (present_state == IDLE && next_state == SOF ) || (present_state == INTERMISSION && next_state == ARB_PHASE_1)) // 2 entries for tx
       is_transmitting <= 1;
 
+    if(present_state == WAIT_RECESSIVE)
+    begin
+      if(bit_en && bit_count == 7)
+        is_first_dominant <= 1;
+    end
+    else
+      is_first_dominant <= 0;
   end
 end
 
@@ -406,16 +412,20 @@ begin
             if(bit_count == 1)
             begin
               next_state = WAIT_RECESSIVE;
-              bit_count_next = WAIT_PASSIVE_LEN;
+              bit_count_next = 0; // to count the number of dominant bits
             end
           end
         end
         WAIT_RECESSIVE:
-        begin 
+        begin
           if(rx_bit == 1) 
           begin
             next_state = ERR_DELIM;
             bit_count_next = ERROR_DELIM_LEN;
+          end
+          else
+          begin
+            bit_count_next = (bit_count == 7) ? 0 : bit_count + 1; //reload the counter at every 8th dominant, refer REC rules, first dominant bit and after that every 8th dominant bit 
           end
         end
         ERR_DELIM:

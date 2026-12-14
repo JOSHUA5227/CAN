@@ -1,709 +1,442 @@
 `timescale 1ns/1ps
 
-module can_controller_top_basic_tb;
-
-    parameter CAN_CLK_FREQ = 100_000_000;
-    parameter CAN_BIT_RATE = 1_000_000;
-    parameter FIFO_DEPTH   = 8;
-
-    localparam ADDR_VERSION      = 12'h000;
-    localparam ADDR_CONTROL      = 12'h004;
-    localparam ADDR_STATUS       = 12'h008;
-    localparam ADDR_BRP          = 12'h010;
-    localparam ADDR_SEGMENTS     = 12'h014;
-    localparam ADDR_SJW_CONTROL  = 12'h018;
-    localparam ADDR_TX_ID        = 12'h01C;
-    localparam ADDR_TX_CTRL      = 12'h020;
-    localparam ADDR_TX_DATA_LO   = 12'h024;
-    localparam ADDR_TX_DATA_HI   = 12'h028;
-    localparam ADDR_TX_COMMAND   = 12'h02C;
-    localparam ADDR_TX_STATUS    = 12'h030;
-    localparam ADDR_RX_STATUS    = 12'h034;
-    localparam ADDR_RX_ID        = 12'h038;
-    localparam ADDR_RX_CTRL      = 12'h03C;
-    localparam ADDR_RX_DATA_LO   = 12'h040;
-    localparam ADDR_RX_DATA_HI   = 12'h044;
-    localparam ADDR_RX_COMMAND   = 12'h048;
-    localparam ADDR_TEC          = 12'h064;
-    localparam ADDR_REC          = 12'h068;
-
-    localparam [10:0] STD_ID_A = 11'h123;
-    localparam [10:0] STD_ID_B = 11'h321;
-    localparam [28:0] EXT_ID   = 29'h048C1234;
-
-    localparam [63:0] STD_DATA_A = 64'hA1B2C3D455667788;
-    localparam [63:0] STD_DATA_B = 64'h1122334455667788;
-    localparam [63:0] EXT_DATA   = 64'h89ABCDEF01234567;
-
-    reg pclk;
-    reg can_clk;
-
-    always #7 pclk = ~pclk;
-    always #5 can_clk = ~can_clk;
-
-    reg p_rst_n_a;
-    reg can_rst_n_a;
-    reg p_rst_n_b;
-    reg can_rst_n_b;
-
-    reg [11:0] PADDR_A;
-    reg        PSEL_A;
-    reg        PENABLE_A;
-    reg        PWRITE_A;
-    reg [31:0] PWDATA_A;
-    reg [3:0]  PSTRB_A;
-
-    reg [11:0] PADDR_B;
-    reg        PSEL_B;
-    reg        PENABLE_B;
-    reg        PWRITE_B;
-    reg [31:0] PWDATA_B;
-    reg [3:0]  PSTRB_B;
-
-    wire [31:0] PRDATA_A;
-    wire        PREADY_A;
-    wire        PSLVERR_A;
-
-    wire [31:0] PRDATA_B;
-    wire        PREADY_B;
-    wire        PSLVERR_B;
-
-    wire can_tx_a;
-    wire can_tx_b;
-    wand can_bus;
-
-    assign can_bus = can_tx_a;
-    assign can_bus = can_tx_b;
-
-    wire can_rx_a = can_bus;
-    wire can_rx_b = can_bus;
-
-    can_controller_top #(
-        .CAN_CLK_FREQ(CAN_CLK_FREQ),
-        .CAN_BIT_RATE(CAN_BIT_RATE),
-        .FIFO_DEPTH(FIFO_DEPTH)
-    ) dut_a (
-        .pclk(pclk),
-        .p_rst_n(p_rst_n_a),
-        .can_clk(can_clk),
-        .can_rst_n(can_rst_n_a),
-        .PADDR(PADDR_A),
-        .PSEL(PSEL_A),
-        .PENABLE(PENABLE_A),
-        .PWRITE(PWRITE_A),
-        .PWDATA(PWDATA_A),
-        .PSTRB(PSTRB_A),
-        .PRDATA(PRDATA_A),
-        .PREADY(PREADY_A),
-        .PSLVERR(PSLVERR_A),
-        .can_rx(can_rx_a),
-        .can_tx(can_tx_a)
-    );
-
-    can_controller_top #(
-        .CAN_CLK_FREQ(CAN_CLK_FREQ),
-        .CAN_BIT_RATE(CAN_BIT_RATE),
-        .FIFO_DEPTH(FIFO_DEPTH)
-    ) dut_b (
-        .pclk(pclk),
-        .p_rst_n(p_rst_n_b),
-        .can_clk(can_clk),
-        .can_rst_n(can_rst_n_b),
-        .PADDR(PADDR_B),
-        .PSEL(PSEL_B),
-        .PENABLE(PENABLE_B),
-        .PWRITE(PWRITE_B),
-        .PWDATA(PWDATA_B),
-        .PSTRB(PSTRB_B),
-        .PRDATA(PRDATA_B),
-        .PREADY(PREADY_B),
-        .PSLVERR(PSLVERR_B),
-        .can_rx(can_rx_b),
-        .can_tx(can_tx_b)
-    );
-
-    integer tests;
-    integer passed;
-    integer failed;
-    integer timeout;
-
-    reg [31:0] rdata;
-    reg rerr;
-
-    task apb_write_a;
-        input [11:0] addr;
-        input [31:0] data;
-        input [3:0] strb;
-        begin
-            @(negedge pclk);
-            PADDR_A   = addr;
-            PWDATA_A  = data;
-            PSTRB_A   = strb;
-            PWRITE_A  = 1'b1;
-            PSEL_A    = 1'b1;
-            PENABLE_A = 1'b0;
-
-            @(negedge pclk);
-            PENABLE_A = 1'b1;
-            #1;
-
-            timeout = 0;
-            while (!PREADY_A && timeout < 100) begin
-                @(negedge pclk);
-                #1;
-                timeout = timeout + 1;
-            end
-
-            if (timeout >= 100) begin
-                tests = tests + 1;
-                failed = failed + 1;
-                $display("[FAIL] APB A write timeout at %h", addr);
-            end
-
-            @(negedge pclk);
-            PADDR_A   = 12'd0;
-            PWDATA_A  = 32'd0;
-            PSTRB_A   = 4'd0;
-            PWRITE_A  = 1'b0;
-            PSEL_A    = 1'b0;
-            PENABLE_A = 1'b0;
-        end
-    endtask
-
-    task apb_read_a;
-        input [11:0] addr;
-        output [31:0] data;
-        output err;
-        begin
-            @(negedge pclk);
-            PADDR_A   = addr;
-            PWDATA_A  = 32'd0;
-            PSTRB_A   = 4'd0;
-            PWRITE_A  = 1'b0;
-            PSEL_A    = 1'b1;
-            PENABLE_A = 1'b0;
-
-            @(negedge pclk);
-            PENABLE_A = 1'b1;
-            #1;
-
-            timeout = 0;
-            while (!PREADY_A && timeout < 100) begin
-                @(negedge pclk);
-                #1;
-                timeout = timeout + 1;
-            end
-
-            if (timeout >= 100) begin
-                tests = tests + 1;
-                failed = failed + 1;
-                $display("[FAIL] APB A read timeout at %h", addr);
-            end
-
-            #1;
-            data = PRDATA_A;
-            err  = PSLVERR_A;
-
-            @(negedge pclk);
-            PADDR_A   = 12'd0;
-            PSEL_A    = 1'b0;
-            PENABLE_A = 1'b0;
-        end
-    endtask
-
-    task apb_write_b;
-        input [11:0] addr;
-        input [31:0] data;
-        input [3:0] strb;
-        begin
-            @(negedge pclk);
-            PADDR_B   = addr;
-            PWDATA_B  = data;
-            PSTRB_B   = strb;
-            PWRITE_B  = 1'b1;
-            PSEL_B    = 1'b1;
-            PENABLE_B = 1'b0;
-
-            @(negedge pclk);
-            PENABLE_B = 1'b1;
-            #1;
-
-            timeout = 0;
-            while (!PREADY_B && timeout < 100) begin
-                @(negedge pclk);
-                #1;
-                timeout = timeout + 1;
-            end
-
-            if (timeout >= 100) begin
-                tests = tests + 1;
-                failed = failed + 1;
-                $display("[FAIL] APB B write timeout at %h", addr);
-            end
-
-            @(negedge pclk);
-            PADDR_B   = 12'd0;
-            PWDATA_B  = 32'd0;
-            PSTRB_B   = 4'd0;
-            PWRITE_B  = 1'b0;
-            PSEL_B    = 1'b0;
-            PENABLE_B = 1'b0;
-        end
-    endtask
-
-    task apb_read_b;
-        input [11:0] addr;
-        output [31:0] data;
-        output err;
-        begin
-            @(negedge pclk);
-            PADDR_B   = addr;
-            PWDATA_B  = 32'd0;
-            PSTRB_B   = 4'd0;
-            PWRITE_B  = 1'b0;
-            PSEL_B    = 1'b1;
-            PENABLE_B = 1'b0;
-
-            @(negedge pclk);
-            PENABLE_B = 1'b1;
-            #1;
-
-            timeout = 0;
-            while (!PREADY_B && timeout < 100) begin
-                @(negedge pclk);
-                #1;
-                timeout = timeout + 1;
-            end
-
-            if (timeout >= 100) begin
-                tests = tests + 1;
-                failed = failed + 1;
-                $display("[FAIL] APB B read timeout at %h", addr);
-            end
-
-            #1;
-            data = PRDATA_B;
-            err  = PSLVERR_B;
-
-            @(negedge pclk);
-            PADDR_B   = 12'd0;
-            PSEL_B    = 1'b0;
-            PENABLE_B = 1'b0;
-        end
-    endtask
-
-    task check32;
-        input [31:0] actual;
-        input [31:0] expected;
-        input [255:0] name;
-        begin
-            tests = tests + 1;
-            if (actual === expected) begin
-                passed = passed + 1;
-                $display("[PASS] %0s | actual=%h expected=%h", name, actual, expected);
-            end
-            else begin
-                failed = failed + 1;
-                $display("[FAIL] %0s | actual=%h expected=%h", name, actual, expected);
-            end
-        end
-    endtask
-
-    task checkbit;
-        input actual;
-        input expected;
-        input [255:0] name;
-        begin
-            tests = tests + 1;
-            if (actual === expected) begin
-                passed = passed + 1;
-                $display("[PASS] %0s | actual=%b expected=%b", name, actual, expected);
-            end
-            else begin
-                failed = failed + 1;
-                $display("[FAIL] %0s | actual=%b expected=%b", name, actual, expected);
-            end
-        end
-    endtask
-
-    task reset_nodes;
-        begin
-            p_rst_n_a   = 1'b0;
-            can_rst_n_a = 1'b0;
-            p_rst_n_b   = 1'b0;
-            can_rst_n_b = 1'b0;
-
-            repeat (12) @(posedge pclk);
-
-            p_rst_n_a   = 1'b1;
-            can_rst_n_a = 1'b1;
-            p_rst_n_b   = 1'b1;
-            can_rst_n_b = 1'b1;
-
-            repeat (20) @(posedge pclk);
-        end
-    endtask
-
-    task configure_timing;
-        begin
-            apb_write_a(ADDR_BRP, 32'h00000001, 4'hF);
-            apb_write_a(ADDR_SEGMENTS, 32'h00020205, 4'h7);
-            apb_write_a(ADDR_SJW_CONTROL, 32'h00000001, 4'h1);
-
-            apb_write_b(ADDR_BRP, 32'h00000001, 4'hF);
-            apb_write_b(ADDR_SEGMENTS, 32'h00020205, 4'h7);
-            apb_write_b(ADDR_SJW_CONTROL, 32'h00000001, 4'h1);
-
-            repeat (10) @(posedge pclk);
-        end
-    endtask
-
-    task enable_nodes;
-        begin
-            apb_write_a(ADDR_CONTROL, 32'h00000001, 4'h1);
-            apb_write_b(ADDR_CONTROL, 32'h00000001, 4'h1);
-            repeat (20) @(posedge can_clk);
-        end
-    endtask
-
-    task wait_rx_data_b;
-        begin
-            timeout = 0;
-            while ((dut_b.rx_fifo_count == 0) && (timeout < 300000)) begin
-                @(posedge can_clk);
-                timeout = timeout + 1;
-            end
-
-            if (timeout >= 300000) begin
-                tests = tests + 1;
-                failed = failed + 1;
-                $display("[FAIL] Timeout waiting for RX FIFO data");
-            end
-            else begin
-                $display("[INFO] RX FIFO count = %0d", dut_b.rx_fifo_count);
-            end
-        end
-    endtask
-
-    task wait_tx_complete_a;
-        begin
-            timeout = 0;
-            rdata = 32'd0;
-            rerr = 1'b0;
-
-            while ((rdata[2] == 1'b0) && (timeout < 300000)) begin
-                apb_read_a(ADDR_TX_STATUS, rdata, rerr);
-                if (rdata[2] == 1'b0)
-                    repeat (4) @(posedge can_clk);
-                timeout = timeout + 1;
-            end
-
-            if (timeout >= 300000) begin
-                tests = tests + 1;
-                failed = failed + 1;
-                $display("[FAIL] Timeout waiting for sticky TX completion");
-            end
-        end
-    endtask
-
-    task check_rx_frame_b;
-        input [28:0] expected_id;
-        input expected_ide;
-        input expected_rtr;
-        input [3:0] expected_dlc;
-        input [63:0] expected_data;
-        begin
-            check32(dut_b.rx_identifier_can, {3'd0, expected_id}, "CAN-domain RX identifier");
-            checkbit(dut_b.rx_ide_can, expected_ide, "CAN-domain RX IDE");
-            checkbit(dut_b.rx_rtr_can, expected_rtr, "CAN-domain RX RTR");
-            check32({28'd0, dut_b.rx_dlc_can}, {28'd0, expected_dlc}, "CAN-domain RX DLC");
-            check32(dut_b.rx_data_can[31:0], expected_data[31:0], "CAN-domain RX data low");
-            check32(dut_b.rx_data_can[63:32], expected_data[63:32], "CAN-domain RX data high");
-        end
-    endtask
-
-    task pop_rx_b;
-        begin
-            apb_write_b(ADDR_RX_COMMAND, 32'h00000001, 4'h1);
-            repeat (8) @(posedge pclk);
-        end
-    endtask
-
-    task test_apb_and_reset;
-        begin
-            $display("");
-            $display("============================================================");
-            $display("TEST 1: RESET AND APB BASIC ACCESS");
-            $display("============================================================");
-
-            apb_read_a(ADDR_VERSION, rdata, rerr);
-            check32(rdata, 32'h01002001, "VERSION");
-            checkbit(rerr, 1'b0, "VERSION read no error");
-
-            apb_read_a(ADDR_CONTROL, rdata, rerr);
-            check32(rdata, 32'h00000000, "CONTROL reset");
-            checkbit(rerr, 1'b0, "CONTROL read no error");
-
-            apb_read_a(ADDR_STATUS, rdata, rerr);
-            checkbit(rdata[0], 1'b0, "STATUS CAN disabled");
-            checkbit(rerr, 1'b0, "STATUS read no error");
-
-            apb_read_a(ADDR_RX_STATUS, rdata, rerr);
-            checkbit(rdata[8], 1'b1, "RX FIFO empty after reset");
-            checkbit(rdata[9], 1'b0, "RX FIFO full after reset");
-            checkbit(rdata[10], 1'b0, "RX FIFO overflow clear after reset");
-            check32({24'd0, rdata[7:0]}, 32'd0, "RX FIFO count after reset");
-
-            apb_read_a(ADDR_TEC, rdata, rerr);
-            check32(rdata, 32'd0, "TEC reset");
-
-            apb_read_a(ADDR_REC, rdata, rerr);
-            check32(rdata, 32'd0, "REC reset");
-        end
-    endtask
-
-    task test_standard_frame;
-        begin
-            $display("");
-            $display("============================================================");
-            $display("TEST 2: STANDARD DATA FRAME THROUGH TOP LEVEL");
-            $display("============================================================");
-            $display("ID   = %h", STD_ID_A);
-            $display("DATA = %h", STD_DATA_A);
-
-            apb_write_a(ADDR_TX_ID, {18'd0, STD_ID_A}, 4'hF);
-            apb_write_a(ADDR_TX_CTRL, 32'h00000020, 4'h1);
-            apb_write_a(ADDR_TX_DATA_LO, STD_DATA_A[31:0], 4'hF);
-            apb_write_a(ADDR_TX_DATA_HI, STD_DATA_A[63:32], 4'hF);
-
-            apb_read_a(ADDR_TX_ID, rdata, rerr);
-            check32(rdata, {21'd0, STD_ID_A}, "STD TX ID readback");
-            checkbit(rerr, 1'b0, "STD TX ID read no error");
-
-            apb_read_a(ADDR_TX_CTRL, rdata, rerr);
-            check32(rdata, 32'h00000020, "STD TX CTRL readback");
-
-            apb_read_a(ADDR_TX_DATA_LO, rdata, rerr);
-            check32(rdata, STD_DATA_A[31:0], "STD TX DATA LOW readback");
-
-            apb_read_a(ADDR_TX_DATA_HI, rdata, rerr);
-            check32(rdata, STD_DATA_A[63:32], "STD TX DATA HIGH readback");
-
-            apb_write_a(ADDR_TX_COMMAND, 32'h00000001, 4'h1);
-
-            wait_rx_data_b;
-            wait_tx_complete_a;
-            repeat (20) @(posedge pclk);
-
-            check_rx_frame_b({18'd0, STD_ID_A}, 1'b0, 1'b0, 4'd8, STD_DATA_A);
-
-            apb_read_b(ADDR_RX_STATUS, rdata, rerr);
-            checkbit(rdata[8], 1'b0, "STD RX FIFO not empty");
-            checkbit(rdata[9], 1'b0, "STD RX FIFO not full");
-            checkbit(rdata[10], 1'b0, "STD RX FIFO overflow clear");
-            check32({24'd0, rdata[7:0]}, 32'd1, "STD RX FIFO count");
-
-            apb_read_b(ADDR_RX_ID, rdata, rerr);
-            check32(rdata, {3'd0, {18'd0, STD_ID_A}}, "STD RX ID APB read");
-
-            apb_read_b(ADDR_RX_CTRL, rdata, rerr);
-            check32(rdata, 32'h00000020, "STD RX CTRL APB read");
-
-            apb_read_b(ADDR_RX_DATA_LO, rdata, rerr);
-            check32(rdata, STD_DATA_A[31:0], "STD RX DATA LOW APB read");
-
-            apb_read_b(ADDR_RX_DATA_HI, rdata, rerr);
-            check32(rdata, STD_DATA_A[63:32], "STD RX DATA HIGH APB read");
-
-            pop_rx_b;
-
-            apb_read_b(ADDR_RX_STATUS, rdata, rerr);
-            checkbit(rdata[8], 1'b1, "STD RX FIFO empty after pop");
-            check32({24'd0, rdata[7:0]}, 32'd0, "STD RX FIFO count after pop");
-        end
-    endtask
-
-    task test_extended_frame;
-        begin
-            $display("");
-            $display("============================================================");
-            $display("TEST 3: EXTENDED DATA FRAME THROUGH TOP LEVEL");
-            $display("============================================================");
-            $display("ID   = %h", EXT_ID);
-            $display("DATA = %h", EXT_DATA);
-
-            apb_write_a(ADDR_TX_ID, {3'd0, EXT_ID}, 4'hF);
-            apb_write_a(ADDR_TX_CTRL, 32'h00000021, 4'h1);
-            apb_write_a(ADDR_TX_DATA_LO, EXT_DATA[31:0], 4'hF);
-            apb_write_a(ADDR_TX_DATA_HI, EXT_DATA[63:32], 4'hF);
-
-            apb_read_a(ADDR_TX_ID, rdata, rerr);
-            check32(rdata, {3'd0, EXT_ID}, "EXT TX ID readback");
-
-            apb_read_a(ADDR_TX_CTRL, rdata, rerr);
-            check32(rdata, 32'h00000021, "EXT TX CTRL readback");
-
-            apb_read_a(ADDR_TX_DATA_LO, rdata, rerr);
-            check32(rdata, EXT_DATA[31:0], "EXT TX DATA LOW readback");
-
-            apb_read_a(ADDR_TX_DATA_HI, rdata, rerr);
-            check32(rdata, EXT_DATA[63:32], "EXT TX DATA HIGH readback");
-
-            apb_write_a(ADDR_TX_COMMAND, 32'h00000001, 4'h1);
-
-            wait_rx_data_b;
-            wait_tx_complete_a;
-            repeat (20) @(posedge pclk);
-
-            check_rx_frame_b(EXT_ID, 1'b1, 1'b0, 4'd8, EXT_DATA);
-
-            apb_read_b(ADDR_RX_STATUS, rdata, rerr);
-            checkbit(rdata[8], 1'b0, "EXT RX FIFO not empty");
-            check32({24'd0, rdata[7:0]}, 32'd1, "EXT RX FIFO count");
-
-            apb_read_b(ADDR_RX_ID, rdata, rerr);
-            check32(rdata, {3'd0, EXT_ID}, "EXT RX ID APB read");
-
-            apb_read_b(ADDR_RX_CTRL, rdata, rerr);
-            check32(rdata, 32'h00000021, "EXT RX CTRL APB read");
-
-            apb_read_b(ADDR_RX_DATA_LO, rdata, rerr);
-            check32(rdata, EXT_DATA[31:0], "EXT RX DATA LOW APB read");
-
-            apb_read_b(ADDR_RX_DATA_HI, rdata, rerr);
-            check32(rdata, EXT_DATA[63:32], "EXT RX DATA HIGH APB read");
-
-            pop_rx_b;
-
-            apb_read_b(ADDR_RX_STATUS, rdata, rerr);
-            checkbit(rdata[8], 1'b1, "EXT RX FIFO empty after pop");
-            check32({24'd0, rdata[7:0]}, 32'd0, "EXT RX FIFO count after pop");
-        end
-    endtask
-
-    task test_back_to_back_frames;
-        begin
-            $display("");
-            $display("============================================================");
-            $display("TEST 4: TWO STANDARD FRAMES AND FIFO ORDER");
-            $display("============================================================");
-
-            apb_write_a(ADDR_TX_ID, {18'd0, STD_ID_A}, 4'hF);
-            apb_write_a(ADDR_TX_CTRL, 32'h00000020, 4'h1);
-            apb_write_a(ADDR_TX_DATA_LO, STD_DATA_A[31:0], 4'hF);
-            apb_write_a(ADDR_TX_DATA_HI, STD_DATA_A[63:32], 4'hF);
-            apb_write_a(ADDR_TX_COMMAND, 32'h00000001, 4'h1);
-
-            wait_rx_data_b;
-            wait_tx_complete_a;
-
-            repeat (20) @(posedge can_clk);
-
-            apb_write_a(ADDR_TX_ID, {18'd0, STD_ID_B}, 4'hF);
-            apb_write_a(ADDR_TX_CTRL, 32'h00000020, 4'h1);
-            apb_write_a(ADDR_TX_DATA_LO, STD_DATA_B[31:0], 4'hF);
-            apb_write_a(ADDR_TX_DATA_HI, STD_DATA_B[63:32], 4'hF);
-            apb_write_a(ADDR_TX_COMMAND, 32'h00000001, 4'h1);
-
-            timeout = 0;
-            while ((dut_b.rx_fifo_count < 2) && (timeout < 300000)) begin
-                @(posedge can_clk);
-                timeout = timeout + 1;
-            end
-
-            if (timeout >= 300000) begin
-                tests = tests + 1;
-                failed = failed + 1;
-                $display("[FAIL] Timeout waiting for second RX frame");
-            end
-            else begin
-                $display("[PASS] Two frames accumulated in RX FIFO");
-                tests = tests + 1;
-                passed = passed + 1;
-            end
-
-            apb_read_b(ADDR_RX_ID, rdata, rerr);
-            check32(rdata, {3'd0, {18'd0, STD_ID_A}}, "FIFO entry 0 ID");
-            apb_read_b(ADDR_RX_DATA_LO, rdata, rerr);
-            check32(rdata, STD_DATA_A[31:0], "FIFO entry 0 DATA LOW");
-            apb_read_b(ADDR_RX_DATA_HI, rdata, rerr);
-            check32(rdata, STD_DATA_A[63:32], "FIFO entry 0 DATA HIGH");
-            pop_rx_b;
-
-            apb_read_b(ADDR_RX_ID, rdata, rerr);
-            check32(rdata, {3'd0, {18'd0, STD_ID_B}}, "FIFO entry 1 ID");
-            apb_read_b(ADDR_RX_DATA_LO, rdata, rerr);
-            check32(rdata, STD_DATA_B[31:0], "FIFO entry 1 DATA LOW");
-            apb_read_b(ADDR_RX_DATA_HI, rdata, rerr);
-            check32(rdata, STD_DATA_B[63:32], "FIFO entry 1 DATA HIGH");
-            pop_rx_b;
-
-            apb_read_b(ADDR_RX_STATUS, rdata, rerr);
-            checkbit(rdata[8], 1'b1, "FIFO empty after draining two frames");
-            check32({24'd0, rdata[7:0]}, 32'd0, "FIFO count after draining two frames");
-        end
-    endtask
-
-    initial begin
-        tests = 0;
-        passed = 0;
-        failed = 0;
-        timeout = 0;
-
-        pclk = 1'b0;
-        can_clk = 1'b0;
-
-        PADDR_A = 12'd0;
-        PSEL_A = 1'b0;
-        PENABLE_A = 1'b0;
-        PWRITE_A = 1'b0;
-        PWDATA_A = 32'd0;
-        PSTRB_A = 4'd0;
-
-        PADDR_B = 12'd0;
-        PSEL_B = 1'b0;
-        PENABLE_B = 1'b0;
-        PWRITE_B = 1'b0;
-        PWDATA_B = 32'd0;
-        PSTRB_B = 4'd0;
-
-        p_rst_n_a = 1'b0;
-        can_rst_n_a = 1'b0;
-        p_rst_n_b = 1'b0;
-        can_rst_n_b = 1'b0;
-
-        $display("============================================================");
-        $display(" CAN 2.0B TOP-LEVEL BASIC FUNCTIONALITY TEST");
-        $display("============================================================");
-
-        reset_nodes;
-        test_apb_and_reset;
-
-        configure_timing;
-        enable_nodes;
-
-        test_standard_frame;
-
-        test_extended_frame;
-
-        test_back_to_back_frames;
-
-        $display("");
-        $display("============================================================");
-        $display(" FINAL RESULTS");
-        $display("============================================================");
-        $display("Tests  = %0d", tests);
-        $display("Passed = %0d", passed);
-        $display("Failed = %0d", failed);
-
-        if (failed == 0)
-            $display("RESULT: PASS");
-        else
-            $display("RESULT: FAIL");
-
-        $display("============================================================");
-        $finish;
+module tb_can_frame_controller;
+
+  reg clk;
+  reg rst_n;
+  reg bit_en;
+
+  reg        rx_bit;
+  reg        sof_detected;
+  reg        tx_request;
+  reg        tx_rtr;
+  reg        tx_ide;
+  reg  [3:0] tx_dlc;
+
+  reg        rx_request;
+  reg        rx_rtr;
+  reg        rx_ide;
+  reg  [3:0] rx_dlc;
+
+  reg        arbitration_loss;
+  reg        error_transmitting;
+  reg  [2:0] error_state;
+  reg        fifo_full;
+
+  reg        tx_stuffed;
+  reg        rx_valid;
+
+  wire       is_transmitting;
+  wire       line_busy;
+  wire       is_overload;
+  wire       tx_done;
+  wire       rx_done;
+  wire [4:0] frame_state;
+  wire [5:0] bit_count;
+  wire [2:0] byte_idx;
+
+  localparam IDLE                 = 5'd0;
+  localparam SOF                  = 5'd1;
+  localparam ARB_PHASE_1          = 5'd2;
+  localparam ARB_PHASE_2          = 5'd3;
+  localparam RX_ONLY_STD          = 5'd4;
+  localparam RX_ONLY_EXT          = 5'd5;
+  localparam CONTROL_STD          = 5'd6;
+  localparam CONTROL_EXT          = 5'd7;
+  localparam DATA                 = 5'd8;
+  localparam CRC                  = 5'd9;
+  localparam CRC_DELIM            = 5'd10;
+  localparam ACK                  = 5'd11;
+  localparam ACK_DELIM            = 5'd12;
+  localparam EOF                  = 5'd13;
+  localparam INTERMISSION         = 5'd14;
+  localparam ERROR_FLAG           = 5'd15;
+  localparam WAIT_RECESSIVE       = 5'd16;
+  localparam ERR_DELIM            = 5'd17;
+  localparam SUSPEND_TRANSMISSION = 5'd18;
+
+  localparam ERROR_ACTIVE  = 3'd0;
+  localparam ERROR_PASSIVE = 3'd1;
+  localparam BUS_OFF       = 3'd2;
+
+  integer errors;
+  reg [4:0] saved_state;
+  reg [5:0] saved_cnt;
+
+  can_frame_controller dut (
+    .clk                (clk),
+    .rst_n              (rst_n),
+    .bit_en             (bit_en),
+    .rx_bit             (rx_bit),
+    .sof_detected       (sof_detected),
+    .tx_request         (tx_request),
+    .tx_rtr             (tx_rtr),
+    .tx_ide             (tx_ide),
+    .tx_dlc             (tx_dlc),
+    .rx_rtr             (rx_rtr),
+    .rx_ide             (rx_ide),
+    .rx_dlc             (rx_dlc),
+    .arbitration_loss   (arbitration_loss),
+    .error_transmitting (error_transmitting),
+    .error_state        (error_state),
+    .fifo_full          (fifo_full),
+    .tx_stuffed         (tx_stuffed),
+    .rx_valid           (rx_valid),
+    .is_transmitting    (is_transmitting),
+    .line_busy          (line_busy),
+    .is_overload        (is_overload),
+    .tx_done            (tx_done),
+    .rx_done            (rx_done),
+    .frame_state        (frame_state),
+    .bit_count          (bit_count),
+    .byte_idx           (byte_idx)
+  );
+
+  initial clk = 1'b0;
+  always #5 clk = ~clk;
+
+  task step_bit;
+    input rx_val;
+    begin
+      @(negedge clk);
+      rx_bit = rx_val;
+      bit_en = 1'b1;
+      @(negedge clk);
+      bit_en = 1'b0;
+    end
+  endtask
+
+  task step_n_bits;
+    input integer n;
+    input rx_val;
+    integer k;
+    begin
+      for (k = 0; k < n; k = k + 1)
+        step_bit(rx_val);
+    end
+  endtask
+
+  task expect_state;
+    input [4:0] exp_state;
+    input [5:0] exp_cnt;
+    input [255:0] msg;
+    begin
+      if (frame_state !== exp_state || bit_count !== exp_cnt) begin
+        $display("[FAIL] %0s | Got state=%0d cnt=%0d, Expected state=%0d cnt=%0d @ %0t",
+                 msg, frame_state, bit_count, exp_state, exp_cnt, $time);
+        errors = errors + 1;
+      end
+    end
+  endtask
+
+  task reset_dut;
+    begin
+      rst_n              = 1'b0;
+      bit_en             = 1'b0;
+      rx_bit             = 1'b1;
+      sof_detected       = 1'b0;
+      tx_request         = 1'b0;
+      tx_rtr             = 1'b0;
+      tx_ide             = 1'b0;
+      tx_dlc             = 4'd0;
+      rx_request         = 1'b0;
+      rx_rtr             = 1'b0;
+      rx_ide             = 1'b0;
+      rx_dlc             = 4'd0;
+      arbitration_loss   = 1'b0;
+      error_transmitting = 1'b0;
+      error_state        = ERROR_ACTIVE;
+      fifo_full          = 1'b0;
+      tx_stuffed         = 1'b0;
+      rx_valid           = 1'b1;
+      repeat (3) @(negedge clk);
+      rst_n = 1'b1;
+      @(negedge clk);
+    end
+  endtask
+
+  initial begin
+    errors = 0;
+    reset_dut();
+
+    // =========================================================================
+    // TEST 1: Standard Data Frame TX (IDE=0, RTR=0, DLC=2) + Stuff Stall
+    // =========================================================================
+    $display("--- TEST 1: Standard Data Frame TX (DLC=2) ---");
+    tx_request = 1'b1;
+    tx_ide     = 1'b0;
+    tx_rtr     = 1'b0;
+    tx_dlc     = 4'd2;
+
+    step_bit(1'b0);
+    expect_state(SOF, 6'd0, "T1: Enter SOF");
+    if (!is_transmitting || !line_busy) begin
+      $display("[FAIL] T1: is_transmitting/line_busy not asserted in SOF");
+      errors = errors + 1;
+    end
+    tx_request = 1'b0;
+
+    step_bit(1'b0);
+    expect_state(ARB_PHASE_1, 6'd13, "T1: Enter ARB_PHASE_1");
+
+    saved_state = frame_state;
+    saved_cnt   = bit_count;
+    tx_stuffed  = 1'b1;
+    step_bit(1'b0);
+    expect_state(saved_state, saved_cnt, "T1: tx_stuffed stall check");
+    tx_stuffed  = 1'b0;
+
+    step_n_bits(13, 1'b0);
+    expect_state(CONTROL_STD, 6'd5, "T1: Enter CONTROL_STD");
+
+    step_n_bits(5, 1'b0);
+    expect_state(DATA, 6'd8, "T1: Enter DATA byte 0");
+    if (byte_idx !== 3'd0) begin
+      $display("[FAIL] T1: byte_idx expected 0, got %0d", byte_idx);
+      errors = errors + 1;
     end
 
-endmodule
+    step_n_bits(8, 1'b1);
+    expect_state(DATA, 6'd8, "T1: Enter DATA byte 1");
+    if (byte_idx !== 3'd1) begin
+      $display("[FAIL] T1: byte_idx expected 1, got %0d", byte_idx);
+      errors = errors + 1;
+    end
 
+    step_n_bits(8, 1'b0);
+    expect_state(CRC, 6'd15, "T1: Enter CRC");
+
+    step_n_bits(15, 1'b1);
+    expect_state(CRC_DELIM, 6'd0, "T1: Enter CRC_DELIM");
+    step_bit(1'b1);
+    expect_state(ACK, 6'd0, "T1: Enter ACK");
+    step_bit(1'b0);
+    expect_state(ACK_DELIM, 6'd0, "T1: Enter ACK_DELIM");
+    step_bit(1'b1);
+    expect_state(EOF, 6'd7, "T1: Enter EOF");
+
+    step_n_bits(6, 1'b1);
+    expect_state(EOF, 6'd1, "T1: EOF bit 7");
+
+    @(negedge clk);
+    rx_bit = 1'b1;
+    bit_en = 1'b1;
+    @(negedge clk);
+    bit_en = 1'b0;
+    if (tx_done !== 1'b1) begin
+      $display("[FAIL] T1: tx_done did not pulse on EOF bit 7");
+      errors = errors + 1;
+    end
+    expect_state(INTERMISSION, 6'd3, "T1: Enter INTERMISSION");
+    @(negedge clk);
+    if (tx_done !== 1'b0) begin
+      $display("[FAIL] T1: tx_done stayed high > 1 clock");
+      errors = errors + 1;
+    end
+
+    step_n_bits(3, 1'b1);
+    expect_state(IDLE, 6'd0, "T1: Return to IDLE");
+    if (is_transmitting !== 1'b0) begin
+      $display("[FAIL] T1: is_transmitting did not clear in IDLE");
+      errors = errors + 1;
+    end
+
+    // =========================================================================
+    // TEST 2: Extended Remote Frame RX (IDE=1, RTR=1, DLC=5 -> skips DATA)
+    // =========================================================================
+    $display("--- TEST 2: Extended Remote Frame RX ---");
+    rx_dlc = 4'd5;
+    rx_rtr = 1'b1;
+    rx_ide = 1'b1;
+
+    sof_detected = 1'b1;
+    step_bit(1'b0);
+    sof_detected = 1'b0;
+    expect_state(ARB_PHASE_1, 6'd13, "T2: RX Enter ARB_PHASE_1");
+    if (is_transmitting !== 1'b0) begin
+      $display("[FAIL] T2: is_transmitting should be 0 on RX");
+      errors = errors + 1;
+    end
+
+    rx_valid = 1'b0;
+    step_bit(1'b1);
+    expect_state(ARB_PHASE_1, 6'd13, "T2: rx_valid=0 stall check");
+    rx_valid = 1'b1;
+
+    step_n_bits(12, 1'b0);
+    step_bit(1'b1);
+    expect_state(ARB_PHASE_2, 6'd19, "T2: Enter ARB_PHASE_2");
+
+    step_n_bits(19, 1'b0);
+    expect_state(CONTROL_EXT, 6'd6, "T2: Enter CONTROL_EXT");
+
+    step_n_bits(6, 1'b1);
+    expect_state(CRC, 6'd15, "T2: Remote frame skips DATA -> CRC");
+
+    step_n_bits(15, 1'b1);
+    step_n_bits(3, 1'b1);
+    expect_state(EOF, 6'd7, "T2: RX Enter EOF");
+
+    step_n_bits(5, 1'b1);
+    expect_state(EOF, 6'd2, "T2: RX EOF bit 6");
+    @(negedge clk);
+    rx_bit = 1'b1;
+    bit_en = 1'b1;
+    @(negedge clk);
+    bit_en = 1'b0;
+    if (rx_done !== 1'b1) begin
+      $display("[FAIL] T2: rx_done did not pulse on EOF bit 6");
+      errors = errors + 1;
+    end
+    @(negedge clk);
+    if (rx_done !== 1'b0) begin
+      $display("[FAIL] T2: rx_done stayed high > 1 clock");
+      errors = errors + 1;
+    end
+    step_bit(1'b1);
+    step_n_bits(3, 1'b1);
+    expect_state(IDLE, 6'd0, "T2: Return to IDLE");
+
+    // =========================================================================
+    // TEST 3: Arbitration Loss in ARB_PHASE_1 -> RX_ONLY_STD
+    // =========================================================================
+    $display("--- TEST 3: Arbitration Loss ---");
+    rx_rtr = 1'b0;
+    rx_dlc = 4'd0;
+    tx_request = 1'b1;
+    tx_dlc     = 4'd4;
+    step_bit(1'b0);
+    tx_request = 1'b0;
+    step_bit(1'b0);
+    step_n_bits(4, 1'b0);
+
+    arbitration_loss = 1'b1;
+    step_bit(1'b0);
+    arbitration_loss = 1'b0;
+    expect_state(RX_ONLY_STD, 6'd8, "T3: Switch to RX_ONLY_STD");
+    if (is_transmitting !== 1'b0) begin
+      $display("[FAIL] T3: is_transmitting still 1 after arbitration_loss");
+      errors = errors + 1;
+    end
+
+    step_n_bits(8, 1'b0);
+    expect_state(CONTROL_STD, 6'd5, "T3: Enter CONTROL_STD as receiver");
+    step_n_bits(5 + 15 + 3 + 7 + 3, 1'b1);
+    expect_state(IDLE, 6'd0, "T3: Return to IDLE");
+
+    // =========================================================================
+    // TEST 4: Error Passive Transmitter -> SUSPEND_TRANSMISSION (8 bits)
+    // =========================================================================
+    $display("--- TEST 4: Error Passive SUSPEND_TRANSMISSION ---");
+    error_state = ERROR_PASSIVE;
+    tx_request  = 1'b1;
+    tx_dlc      = 4'd0;
+    step_bit(1'b0);
+    tx_request  = 1'b0;
+    step_bit(1'b0);
+    step_n_bits(13 + 5 + 15 + 3 + 7, 1'b1);
+    expect_state(INTERMISSION, 6'd3, "T4: Enter INTERMISSION as Error Passive TX");
+
+    step_n_bits(3, 1'b1);
+    expect_state(SUSPEND_TRANSMISSION, 6'd8, "T4: Enter SUSPEND_TRANSMISSION");
+
+    step_n_bits(8, 1'b1);
+    expect_state(IDLE, 6'd0, "T4: Exit SUSPEND_TRANSMISSION -> IDLE");
+
+    // =========================================================================
+    // TEST 5: Error Active & Error Passive Error Frame Handling
+    // =========================================================================
+    $display("--- TEST 5: Error Active & Error Passive Error Frames ---");
+    error_state = ERROR_ACTIVE;
+    sof_detected = 1'b1;
+    step_bit(1'b0);
+    sof_detected = 1'b0;
+
+    error_transmitting = 1'b1;
+    step_bit(1'b0);
+    error_transmitting = 1'b0;
+    expect_state(ERROR_FLAG, 6'd6, "T5a: Error Active ERROR_FLAG");
+
+    step_n_bits(6, 1'b0);
+    expect_state(WAIT_RECESSIVE, 6'd0, "T5a: Enter WAIT_RECESSIVE");
+
+    step_n_bits(3, 1'b0);
+    expect_state(WAIT_RECESSIVE, 6'd0, "T5a: Hold WAIT_RECESSIVE while rx_bit=0");
+    step_bit(1'b1);
+    expect_state(ERR_DELIM, 6'd8, "T5a: Exit WAIT_RECESSIVE -> ERR_DELIM");
+    step_n_bits(8 + 3, 1'b1);
+    expect_state(IDLE, 6'd0, "T5a: Return to IDLE");
+
+    error_state = ERROR_PASSIVE;
+    sof_detected = 1'b1;
+    step_bit(1'b0);
+    sof_detected = 1'b0;
+
+    error_transmitting = 1'b1;
+    step_bit(1'b0);
+    error_transmitting = 1'b0;
+    expect_state(ERROR_FLAG, 6'd6, "T5b: Error Passive ERROR_FLAG");
+
+    step_n_bits(2, 1'b0);
+    step_bit(1'b1);
+    expect_state(ERROR_FLAG, 6'd5, "T5b: Polarity flip reloads ERROR_FLAG to 5");
+    step_n_bits(5, 1'b1);
+    expect_state(ERR_DELIM, 6'd8, "T5b: 6 equal-polarity bits -> ERR_DELIM directly");
+    step_n_bits(8 + 3, 1'b1);
+    expect_state(IDLE, 6'd0, "T5b: Return to IDLE");
+
+    // =========================================================================
+    // TEST 6: Overload Frame Cap (Max 2 Consecutive on fifo_full)
+    // =========================================================================
+    $display("--- TEST 6: Overload Frame Max-2 Cap ---");
+    error_state  = ERROR_ACTIVE;
+    rx_dlc       = 4'd0;
+    rx_rtr       = 1'b0;
+    fifo_full    = 1'b1;
+    sof_detected = 1'b1;
+    step_bit(1'b0);
+    sof_detected = 1'b0;
+
+    // 13 bits of ARB_PHASE_1 with IDE=0 (Standard Frame), then CONTROL -> EOF bit 7
+    step_n_bits(13, 1'b0);
+    step_n_bits(5 + 15 + 3 + 6, 1'b1);
+    expect_state(EOF, 6'd1, "T6: At EOF bit 7 with fifo_full=1");
+
+    // Overload #1
+    step_bit(1'b1);
+    expect_state(ERROR_FLAG, 6'd6, "T6: Overload #1 ERROR_FLAG");
+    if (is_overload !== 1'b1) begin
+      $display("[FAIL] T6: is_overload not asserted on Overload #1");
+      errors = errors + 1;
+    end
+    step_n_bits(6, 1'b0); // -> WAIT_RECESSIVE
+    step_bit(1'b1);       // -> ERR_DELIM (8 bits)
+    step_n_bits(7, 1'b1); // cnt=1 of ERR_DELIM
+
+    // Overload #2
+    step_bit(1'b1);
+    expect_state(ERROR_FLAG, 6'd6, "T6: Overload #2 ERROR_FLAG");
+    step_n_bits(6, 1'b0); // -> WAIT_RECESSIVE
+    step_bit(1'b1);       // -> ERR_DELIM (8 bits)
+    step_n_bits(7, 1'b1); // cnt=1 of ERR_DELIM
+
+    // 3rd attempt must NOT trigger Overload #3 -> must enter INTERMISSION
+    step_bit(1'b1);
+    expect_state(INTERMISSION, 6'd3, "T6: Cap at 2 Overloads -> INTERMISSION");
+    if (is_overload !== 1'b0) begin
+      $display("[FAIL] T6: is_overload did not clear in INTERMISSION");
+      errors = errors + 1;
+    end
+    fifo_full = 1'b0;
+    step_n_bits(3, 1'b1);
+    expect_state(IDLE, 6'd0, "T6: Return to IDLE");
+
+    if (errors == 0)
+      $display("=== ALL TESTS PASSED ===");
+    else
+      $display("=== FAILED WITH %0d ERRORS ===", errors);
+
+    $finish;
+  end
+
+endmodule
