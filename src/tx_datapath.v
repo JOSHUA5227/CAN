@@ -1,200 +1,93 @@
 module tx_datapath(
-    input wire is_transmitting,
-    input wire [3:0] state,
-    input wire arb_phase,
+input wire [4:0] frame_state,
+input wire [2:0] error_state,
+input wire [5:0] bit_count,
 
-    input wire rtr,
-    input wire ide,
-    input wire [28:0] identifier,
-    input wire [3:0] dlc,
-    input wire [7:0] data,
+input wire rtr,ide,
+input wire [28:0] identifier,
+input wire [3:0] dlc,
+input wire [7:0] tx_byte,
 
-    input wire [5:0] bit_cnt,
+input wire is_transmitting, //send recessive and ACK or TX data
+input wire is_overload,
 
-    input wire [1:0] error_mode,
-
-    output reg tx_data
+output reg tx_raw_data
 );
 
-localparam IDLE            = 4'd0;
-localparam SOF             = 4'd1;
-localparam ARBITRATION     = 4'd2;
-localparam CONTROL         = 4'd3;
-localparam DATA            = 4'd4;
-localparam CRC             = 4'd5;
-localparam CRC_DELIM       = 4'd6;
-localparam ACK             = 4'd7;
-localparam ACK_DELIM       = 4'd8;
-localparam EOF             = 4'd9;
-localparam INTERMISSION    = 4'd10;
-localparam ERROR_FLAG      = 4'd11;
-localparam WAIT_RECESSIVE  = 4'd12;
-localparam ERROR_DELIM     = 4'd13;
-localparam RX_ONLY         = 4'd14;
+localparam IDLE = 5'd0;
+localparam SOF = 5'd1;
+localparam ARB_PHASE_1 = 5'd2;
+localparam ARB_PHASE_2 = 5'd3;
+localparam RX_ONLY_STD = 5'd4;
+localparam RX_ONLY_EXT = 5'd5;
+localparam CONTROL_STD = 5'd6;
+localparam CONTROL_EXT = 5'd7;
+localparam DATA = 5'd8;
+localparam CRC = 5'd9;
+localparam CRC_DELIM = 5'd10;
+localparam ACK = 5'd11;
+localparam ACK_DELIM = 5'd12;
+localparam EOF = 5'd13;
+localparam INTERMISSION = 5'd14;
+localparam ERROR_FLAG = 5'd15;
+localparam WAIT_RECESSIVE = 5'd16;
+localparam ERR_DELIM = 5'd17;
+localparam SUSPEND_TRANSMISSION = 5'd18;
 
-localparam ERROR_ACTIVE  = 2'd0;
-localparam ERROR_PASSIVE = 2'd1;
-localparam BUS_OFF       = 2'd2;
 
-always @*
+localparam ERROR_ACTIVE = 3'd0;
+localparam ERROR_PASSIVE = 3'd1;
+localparam BUS_OFF = 3'd2;
+
+always@(*)
 begin
-    tx_data = 1'b1;
-
-    if (state == ERROR_FLAG)
+  if(error_state == BUS_OFF)
+    tx_raw_data = 1;
+  else
+  begin
+    case(frame_state)
+    SOF: tx_raw_data = 0;
+    ARB_PHASE_1:
     begin
-        if (error_mode == ERROR_ACTIVE)
-            tx_data = 1'b0;
-        else
-            tx_data = 1'b1;
+      if(bit_count > 2)
+        tx_raw_data = identifier[bit_count[3:0] + 15];
+      else if(bit_count == 2)
+        tx_raw_data = (ide) ? 1 : rtr; //extended frame SRR, standard frame RTR
+      else
+        tx_raw_data = ide; //bit count 1 we transition 
     end
-    else if (is_transmitting)
+    ARB_PHASE_2:
     begin
-        case (state)
-
-            SOF:
-                tx_data = 1'b0;
-
-            ARBITRATION:
-            begin
-                if (!ide)
-                begin
-                    case (bit_cnt)
-                        6'd13: tx_data = identifier[10];
-                        6'd12: tx_data = identifier[9];
-                        6'd11: tx_data = identifier[8];
-                        6'd10: tx_data = identifier[7];
-                        6'd9 : tx_data = identifier[6];
-                        6'd8 : tx_data = identifier[5];
-                        6'd7 : tx_data = identifier[4];
-                        6'd6 : tx_data = identifier[3];
-                        6'd5 : tx_data = identifier[2];
-                        6'd4 : tx_data = identifier[1];
-                        6'd3 : tx_data = identifier[0];
-                        6'd2 : tx_data = rtr;
-                        6'd1 : tx_data = 1'b0;
-                        default: tx_data = 1'b1;
-                    endcase
-                end
-                else
-                begin
-                    if (!arb_phase)
-                    begin
-                        case (bit_cnt)
-                            6'd13: tx_data = identifier[28];
-                            6'd12: tx_data = identifier[27];
-                            6'd11: tx_data = identifier[26];
-                            6'd10: tx_data = identifier[25];
-                            6'd9 : tx_data = identifier[24];
-                            6'd8 : tx_data = identifier[23];
-                            6'd7 : tx_data = identifier[22];
-                            6'd6 : tx_data = identifier[21];
-                            6'd5 : tx_data = identifier[20];
-                            6'd4 : tx_data = identifier[19];
-                            6'd3 : tx_data = identifier[18];
-                            6'd2 : tx_data = 1'b1;
-                            6'd1 : tx_data = 1'b1;
-                            default: tx_data = 1'b1;
-                        endcase
-                    end
-                    else
-                    begin
-                        case (bit_cnt)
-                            6'd19: tx_data = identifier[17];
-                            6'd18: tx_data = identifier[16];
-                            6'd17: tx_data = identifier[15];
-                            6'd16: tx_data = identifier[14];
-                            6'd15: tx_data = identifier[13];
-                            6'd14: tx_data = identifier[12];
-                            6'd13: tx_data = identifier[11];
-                            6'd12: tx_data = identifier[10];
-                            6'd11: tx_data = identifier[9];
-                            6'd10: tx_data = identifier[8];
-                            6'd9 : tx_data = identifier[7];
-                            6'd8 : tx_data = identifier[6];
-                            6'd7 : tx_data = identifier[5];
-                            6'd6 : tx_data = identifier[4];
-                            6'd5 : tx_data = identifier[3];
-                            6'd4 : tx_data = identifier[2];
-                            6'd3 : tx_data = identifier[1];
-                            6'd2 : tx_data = identifier[0];
-                            6'd1 : tx_data = rtr;
-                            default: tx_data = 1'b1;
-                        endcase
-                    end
-                end
-            end
-
-            CONTROL:
-            begin
-                if (!ide)
-                begin
-                    case (bit_cnt)
-                        6'd5: tx_data = 1'b0;
-                        6'd4: tx_data = dlc[3];
-                        6'd3: tx_data = dlc[2];
-                        6'd2: tx_data = dlc[1];
-                        6'd1: tx_data = dlc[0];
-                        default: tx_data = 1'b1;
-                    endcase
-                end
-                else
-                begin
-                    case (bit_cnt)
-                        6'd6: tx_data = 1'b0;
-                        6'd5: tx_data = 1'b0;
-                        6'd4: tx_data = dlc[3];
-                        6'd3: tx_data = dlc[2];
-                        6'd2: tx_data = dlc[1];
-                        6'd1: tx_data = dlc[0];
-                        default: tx_data = 1'b1;
-                    endcase
-                end
-            end
-
-            DATA:
-            begin
-                case (bit_cnt)
-                    6'd8: tx_data = data[7];
-                    6'd7: tx_data = data[6];
-                    6'd6: tx_data = data[5];
-                    6'd5: tx_data = data[4];
-                    6'd4: tx_data = data[3];
-                    6'd3: tx_data = data[2];
-                    6'd2: tx_data = data[1];
-                    6'd1: tx_data = data[0];
-                    default: tx_data = 1'b1;
-                endcase
-            end
-
-            CRC:
-                tx_data = 1'b1;
-
-            CRC_DELIM:
-                tx_data = 1'b1;
-
-            ACK:
-                tx_data = 1'b1;
-
-            ACK_DELIM:
-                tx_data = 1'b1;
-
-            EOF:
-                tx_data = 1'b1;
-
-            INTERMISSION:
-                tx_data = 1'b1;
-
-            WAIT_RECESSIVE:
-                tx_data = 1'b1;
-
-            ERROR_DELIM:
-                tx_data = 1'b1;
-
-            default:
-                tx_data = 1'b1;
-
-        endcase
+      if(bit_count > 1)
+        tx_raw_data = identifier[bit_count[4:0] - 2];
+      else
+        tx_raw_data = rtr;
     end
+    CONTROL_STD:
+    begin
+      if(!is_transmitting)
+        tx_raw_data = 1;
+      else if(bit_count == 5)
+        tx_raw_data = 0; // reserved bit
+      else
+        tx_raw_data = dlc[bit_count - 1];
+    end
+    CONTROL_EXT:
+    begin
+      if(!is_transmitting)
+        tx_raw_data = 1;
+      else if(bit_count == 6)
+        tx_raw_data = 0; // reserved bit
+      else if(bit_count == 5)
+        tx_raw_data = 0; // reserved bit
+      else
+        tx_raw_data = dlc[bit_count - 1];
+    end
+    DATA: tx_raw_data = (!is_transmitting) ? 1 : tx_byte[bit_count - 1];
+    ACK: tx_raw_data = (!is_transmitting) ? 0 : 1; 
+    ERROR_FLAG: tx_raw_data = (is_overload || (error_state == ERROR_ACTIVE) ) ? 0 : 1;
+    default:tx_raw_data = 1; //all other states have to send recessive, CRC externally mux the crc_out to the stuffer
+    endcase
+  end
 end
-
 endmodule

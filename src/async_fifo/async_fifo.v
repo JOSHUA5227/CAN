@@ -11,7 +11,7 @@ input wire [WIDTH-1:0] w_data,
 output reg [WIDTH-1:0] r_data,
 
 output wire full,empty,
-output wire [ADDR_WIDTH:0] fifo_count, // Gray coded fifo count
+output wire [ADDR_WIDTH:0] fifo_count, // fifo count
 
 output wire r_full //APB side full pointer
 );
