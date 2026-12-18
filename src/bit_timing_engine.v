@@ -1,3 +1,4 @@
+
 module bit_timing_engine(
 input wire clk,rst_n,
 input wire rx_sync,
