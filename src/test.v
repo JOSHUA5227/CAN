@@ -1,236 +1,589 @@
 `timescale 1ns/1ps
 
-module tb_rx_datapath;
+module tb_can_controller_1mbps;
 
-  // Frame states (matching rx_datapath)
-  localparam IDLE                 = 5'd0;
-  localparam SOF                  = 5'd1;
-  localparam ARB_PHASE_1          = 5'd2;
-  localparam ARB_PHASE_2          = 5'd3;
-  localparam RX_ONLY_STD          = 5'd4;
-  localparam RX_ONLY_EXT          = 5'd5;
-  localparam CONTROL_STD          = 5'd6;
-  localparam CONTROL_EXT          = 5'd7;
-  localparam DATA                 = 5'd8;
-  localparam CRC                  = 5'd9;
-  localparam CRC_DELIM            = 5'd10;
-  localparam ACK                  = 5'd11;
-  localparam ACK_DELIM            = 5'd12;
-  localparam EOF                  = 5'd13;
-  localparam INTERMISSION         = 5'd14;
-  localparam ERROR_FLAG           = 5'd15;
-  localparam WAIT_RECESSIVE       = 5'd16;
-  localparam ERR_DELIM            = 5'd17;
-  localparam SUSPEND_TRANSMISSION = 5'd18;
+  reg clk;
+  reg rst_n;
 
-  // DUT inputs
-  reg        clk, rst_n;
-  reg        bit_en;
-  reg        rx_bit;
-  reg        rx_valid;
-  reg [4:0]  frame_state;
-  reg [5:0]  bit_count;
-  reg [2:0]  byte_idx;
+  // Bus injection controls
+  reg force_dom;       // 1 = force bus dominant (0) for error injection
+  reg disconnect_b;    // 1 = disconnect Node B from bus (for ACK error test)
 
-  // DUT outputs
-  wire        rx_rtr, rx_ide;
-  wire [28:0] rx_identifier;
-  wire [3:0]  rx_dlc;
-  wire [63:0] rx_data;
+  wire can_tx_a, can_tx_b;
+  wire can_bus_ab = can_tx_a & (disconnect_b ? 1'b1 : can_tx_b);
+  wire can_bus    = can_bus_ab & (force_dom ? 1'b0 : 1'b1);
 
-  integer pass_count = 0;
-  integer fail_count = 0;
+  // ------------------------------------------------------------------
+  // Constant Bit Timing Configuration for 1 Mbit/s @ 100 MHz clk
+  //   10 clk/TQ (brp = 9), 10 TQ/bit = 100 clk/bit = 1000 ns = 1 Mbit/s
+  //   SYNC=1, PROP=2 (1), PHASE1=5 (4), PHASE2=2 (1) -> 80% sample point
+  //   SJW=2 (1)
+  // ------------------------------------------------------------------
+  localparam [9:0] CFG_BRP    = 10'd9;
+  localparam [2:0] CFG_PROP   = 3'd1;
+  localparam [2:0] CFG_PHASE1 = 3'd4;
+  localparam [2:0] CFG_PHASE2 = 3'd1;
+  localparam [1:0] CFG_SJW    = 2'd1;
 
-  rx_datapath dut (
-    .clk           (clk),
-    .rst_n         (rst_n),
-    .bit_en        (bit_en),
-    .rx_bit        (rx_bit),
-    .rx_valid      (rx_valid),
-    .frame_state   (frame_state),
-    .bit_count     (bit_count),
-    .byte_idx      (byte_idx),
-    .rx_rtr        (rx_rtr),
-    .rx_ide        (rx_ide),
-    .rx_identifier (rx_identifier),
-    .rx_dlc        (rx_dlc),
-    .rx_data       (rx_data)
+  // Node A interface
+  reg         tx_req_a;
+  reg  [28:0] tx_id_a;
+  reg         tx_ide_a, tx_rtr_a;
+  reg  [3:0]  tx_dlc_a;
+  reg  [63:0] tx_data_a;
+  wire        tx_done_a;
+  wire [28:0] rx_id_a;
+  wire        rx_ide_a, rx_rtr_a;
+  wire [3:0]  rx_dlc_a;
+  wire [63:0] rx_data_a;
+  wire        rx_done_a;
+  reg         fifo_full_a;
+  wire        busy_a;
+  wire [2:0]  err_state_a;
+  wire [8:0]  tec_a, rec_a;
+  wire        arb_loss_a, crc_err_a, form_err_a, bit_err_a, stuff_err_a, ack_err_a;
+
+  // Node B interface
+  reg         tx_req_b;
+  reg  [28:0] tx_id_b;
+  reg         tx_ide_b, tx_rtr_b;
+  reg  [3:0]  tx_dlc_b;
+  reg  [63:0] tx_data_b;
+  wire        tx_done_b;
+  wire [28:0] rx_id_b;
+  wire        rx_ide_b, rx_rtr_b;
+  wire [3:0]  rx_dlc_b;
+  wire [63:0] rx_data_b;
+  wire        rx_done_b;
+  reg         fifo_full_b;
+  wire        busy_b;
+  wire [2:0]  err_state_b;
+  wire [8:0]  tec_b, rec_b;
+  wire        arb_loss_b, crc_err_b, form_err_b, bit_err_b, stuff_err_b, ack_err_b;
+
+  // Sticky pulse capture
+  reg got_tx_done_a, got_rx_done_a, got_arb_loss_a;
+  reg got_crc_err_a, got_form_err_a, got_bit_err_a, got_stuff_err_a, got_ack_err_a;
+  reg got_tx_done_b, got_rx_done_b, got_arb_loss_b;
+  reg got_crc_err_b, got_form_err_b, got_bit_err_b, got_stuff_err_b, got_ack_err_b;
+  reg got_overload_b;
+
+  wire got_any_err_a = got_crc_err_a | got_form_err_a | got_bit_err_a | got_stuff_err_a | got_ack_err_a;
+  wire got_any_err_b = got_crc_err_b | got_form_err_b | got_bit_err_b | got_stuff_err_b | got_ack_err_b;
+
+  integer pass_cnt, fail_cnt;
+  integer i;
+  integer rand_seed;
+
+  // ------------------------------------------------------------------
+  // DUT Instantiations (identical constant 1 Mbit/s bit timing)
+  // ------------------------------------------------------------------
+  can_controller u_node_a (
+    .clk              (clk),
+    .rst_n            (rst_n),
+    .can_rx           (can_bus),
+    .can_tx           (can_tx_a),
+    .brp              (CFG_BRP),
+    .prop_seg         (CFG_PROP),
+    .phase_seg1       (CFG_PHASE1),
+    .phase_seg2       (CFG_PHASE2),
+    .sjw              (CFG_SJW),
+    .tx_request       (tx_req_a),
+    .tx_id            (tx_id_a),
+    .tx_ide           (tx_ide_a),
+    .tx_rtr           (tx_rtr_a),
+    .tx_dlc           (tx_dlc_a),
+    .tx_data          (tx_data_a),
+    .tx_done          (tx_done_a),
+    .rx_id            (rx_id_a),
+    .rx_ide           (rx_ide_a),
+    .rx_rtr           (rx_rtr_a),
+    .rx_dlc           (rx_dlc_a),
+    .rx_data          (rx_data_a),
+    .rx_done          (rx_done_a),
+    .rx_fifo_full     (fifo_full_a),
+    .line_busy        (busy_a),
+    .error_state      (err_state_a),
+    .tec              (tec_a),
+    .rec              (rec_a),
+    .arbitration_loss (arb_loss_a),
+    .crc_error        (crc_err_a),
+    .form_error       (form_err_a),
+    .bit_error        (bit_err_a),
+    .stuff_error      (stuff_err_a),
+    .ack_error        (ack_err_a)
   );
 
-  // 100 MHz system clock
-  initial clk = 0;
+  can_controller u_node_b (
+    .clk              (clk),
+    .rst_n            (rst_n),
+    .can_rx           (disconnect_b ? 1'b1 : can_bus),
+    .can_tx           (can_tx_b),
+    .brp              (CFG_BRP),
+    .prop_seg         (CFG_PROP),
+    .phase_seg1       (CFG_PHASE1),
+    .phase_seg2       (CFG_PHASE2),
+    .sjw              (CFG_SJW),
+    .tx_request       (tx_req_b),
+    .tx_id            (tx_id_b),
+    .tx_ide           (tx_ide_b),
+    .tx_rtr           (tx_rtr_b),
+    .tx_dlc           (tx_dlc_b),
+    .tx_data          (tx_data_b),
+    .tx_done          (tx_done_b),
+    .rx_id            (rx_id_b),
+    .rx_ide           (rx_ide_b),
+    .rx_rtr           (rx_rtr_b),
+    .rx_dlc           (rx_dlc_b),
+    .rx_data          (rx_data_b),
+    .rx_done          (rx_done_b),
+    .rx_fifo_full     (fifo_full_b),
+    .line_busy        (busy_b),
+    .error_state      (err_state_b),
+    .tec              (tec_b),
+    .rec              (rec_b),
+    .arbitration_loss (arb_loss_b),
+    .crc_error        (crc_err_b),
+    .form_error       (form_err_b),
+    .bit_error        (bit_err_b),
+    .stuff_error      (stuff_err_b),
+    .ack_error        (ack_err_b)
+  );
+
+  // 100 MHz system clock (10 ns period)
+  initial clk = 1'b0;
   always #5 clk = ~clk;
 
-  task check;
-    input cond;
-    input [8*96-1:0] msg;
-    begin
-      if (cond) begin
-        $display("[PASS] %0s", msg);
-        pass_count = pass_count + 1;
-      end else begin
-        $display("[FAIL] %0s (id=%h, ide=%0b, rtr=%0b, dlc=%0d, data=%h)",
-                 msg, rx_identifier, rx_ide, rx_rtr, rx_dlc, rx_data);
-        fail_count = fail_count + 1;
-      end
-    end
-  endtask
+  // Latch single-cycle pulses
+  always @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      got_tx_done_a   <= 0; got_rx_done_a   <= 0; got_arb_loss_a <= 0;
+      got_crc_err_a   <= 0; got_form_err_a  <= 0; got_bit_err_a  <= 0;
+      got_stuff_err_a <= 0; got_ack_err_a   <= 0;
+      got_tx_done_b   <= 0; got_rx_done_b   <= 0; got_arb_loss_b <= 0;
+      got_crc_err_b   <= 0; got_form_err_b  <= 0; got_bit_err_b  <= 0;
+      got_stuff_err_b <= 0; got_ack_err_b   <= 0;
+      got_overload_b  <= 0;
+    end else begin
+      if (tx_done_a)   got_tx_done_a   <= 1;
+      if (rx_done_a)   got_rx_done_a   <= 1;
+      if (arb_loss_a)  got_arb_loss_a  <= 1;
+      if (crc_err_a)   got_crc_err_a   <= 1;
+      if (form_err_a)  got_form_err_a  <= 1;
+      if (bit_err_a)   got_bit_err_a   <= 1;
+      if (stuff_err_a) got_stuff_err_a <= 1;
+      if (ack_err_a)   got_ack_err_a   <= 1;
 
-  task reset_dut;
-    begin
-      rst_n       = 0;
-      bit_en      = 0;
-      rx_bit      = 1;
-      rx_valid    = 1;
-      frame_state = IDLE;
-      bit_count   = 0;
-      byte_idx    = 0;
-      repeat (3) @(posedge clk);
-      #1 rst_n = 1;
-      @(posedge clk);
-      #1;
+      if (tx_done_b)   got_tx_done_b   <= 1;
+      if (rx_done_b)   got_rx_done_b   <= 1;
+      if (arb_loss_b)  got_arb_loss_b  <= 1;
+      if (crc_err_b)   got_crc_err_b   <= 1;
+      if (form_err_b)  got_form_err_b  <= 1;
+      if (bit_err_b)   got_bit_err_b   <= 1;
+      if (stuff_err_b) got_stuff_err_b <= 1;
+      if (ack_err_b)   got_ack_err_b   <= 1;
+      if (u_node_b.u_frame_ctrl.is_overload) got_overload_b <= 1;
     end
-  endtask
+  end
 
-  task step_bit;
-    input [4:0] st;
-    input [5:0] bcnt;
-    input [2:0] bidx;
-    input       rbit;
-    input       valid;
+  // ------------------------------------------------------------------
+  // Helper Tasks
+  // ------------------------------------------------------------------
+  task automatic clear_flags;
     begin
       @(negedge clk);
-      frame_state = st;
-      bit_count   = bcnt;
-      byte_idx    = bidx;
-      rx_bit      = rbit;
-      rx_valid    = valid;
-      bit_en      = 1;
-      @(posedge clk);
-      #1 bit_en = 0;
-      @(posedge clk);
-      #1;
+      got_tx_done_a   = 0; got_rx_done_a   = 0; got_arb_loss_a = 0;
+      got_crc_err_a   = 0; got_form_err_a  = 0; got_bit_err_a  = 0;
+      got_stuff_err_a = 0; got_ack_err_a   = 0;
+      got_tx_done_b   = 0; got_rx_done_b   = 0; got_arb_loss_b = 0;
+      got_crc_err_b   = 0; got_form_err_b  = 0; got_bit_err_b  = 0;
+      got_stuff_err_b = 0; got_ack_err_b   = 0;
+      got_overload_b  = 0;
     end
   endtask
 
-  reg [10:0] std_id;
-  reg [28:0] ext_id;
-  reg [3:0]  exp_dlc;
-  reg [63:0] exp_data;
-  reg [12:0] arb1;
-  reg [18:0] arb2;
-  reg [7:0]  cur_byte;
-  integer i, b;
+  task automatic check_eq(
+    input [255:0] name,
+    input [63:0]  actual,
+    input [63:0]  expected
+  );
+    begin
+      if (actual === expected) begin
+        $display("[PASS] %0s | actual=0x%0h", name, actual);
+        pass_cnt = pass_cnt + 1;
+      end else begin
+        $display("[FAIL] %0s | actual=0x%0h expected=0x%0h (t=%0t)", name, actual, expected, $time);
+        fail_cnt = fail_cnt + 1;
+      end
+    end
+  endtask
+
+  task automatic apply_reset;
+    begin
+      rst_n        = 0;
+      force_dom    = 0;
+      disconnect_b = 0;
+      fifo_full_a  = 0;
+      fifo_full_b  = 0;
+      tx_req_a = 0; tx_id_a = 0; tx_ide_a = 0; tx_rtr_a = 0; tx_dlc_a = 0; tx_data_a = 0;
+      tx_req_b = 0; tx_id_b = 0; tx_ide_b = 0; tx_rtr_b = 0; tx_dlc_b = 0; tx_data_b = 0;
+      repeat (10) @(posedge clk);
+      rst_n = 1;
+      repeat (20) @(posedge clk);
+    end
+  endtask
+
+  task automatic wait_bus_idle(input integer max_clks);
+    integer k;
+    begin
+      for (k = 0; k < max_clks; k = k + 1) begin
+        @(posedge clk);
+        if (!busy_a && !busy_b && k > 120)
+          k = max_clks;
+      end
+      repeat (50) @(posedge clk);
+    end
+  endtask
+
+  // Hold tx_req until busy asserts so the request is never missed between bit_en ticks
+  task automatic send_a(
+    input [28:0] id, input ide, input rtr, input [3:0] dlc, input [63:0] data
+  );
+    begin
+      @(negedge clk);
+      tx_id_a = id; tx_ide_a = ide; tx_rtr_a = rtr; tx_dlc_a = dlc; tx_data_a = data;
+      tx_req_a = 1'b1;
+      wait (busy_a == 1'b1);
+      @(negedge clk);
+      tx_req_a = 1'b0;
+    end
+  endtask
+
+  task automatic send_b(
+    input [28:0] id, input ide, input rtr, input [3:0] dlc, input [63:0] data
+  );
+    begin
+      @(negedge clk);
+      tx_id_b = id; tx_ide_b = ide; tx_rtr_b = rtr; tx_dlc_b = dlc; tx_data_b = data;
+      tx_req_b = 1'b1;
+      wait (busy_b == 1'b1);
+      @(negedge clk);
+      tx_req_b = 1'b0;
+    end
+  endtask
+
+  task automatic send_both(
+    input [28:0] id_a, input ide_a, input rtr_a, input [3:0] dlc_a, input [63:0] data_a,
+    input [28:0] id_b, input ide_b, input rtr_b, input [3:0] dlc_b, input [63:0] data_b
+  );
+    begin
+      @(negedge clk);
+      tx_id_a = id_a; tx_ide_a = ide_a; tx_rtr_a = rtr_a; tx_dlc_a = dlc_a; tx_data_a = data_a;
+      tx_id_b = id_b; tx_ide_b = ide_b; tx_rtr_b = rtr_b; tx_dlc_b = dlc_b; tx_data_b = data_b;
+      tx_req_a = 1'b1;
+      tx_req_b = 1'b1;
+      wait (busy_a && busy_b);
+      @(negedge clk);
+      tx_req_a = 1'b0;
+      tx_req_b = 1'b0;
+    end
+  endtask
+
+  // Data-mask helper so we only compare the active DLC bytes (MSB-first)
+  function automatic [63:0] dlc_mask(input [3:0] dlc);
+    reg [3:0] eff;
+    begin
+      eff = (dlc > 8) ? 4'd8 : dlc;
+      case (eff)
+        4'd0: dlc_mask = 64'h0000_0000_0000_0000;
+        4'd1: dlc_mask = 64'hFF00_0000_0000_0000;
+        4'd2: dlc_mask = 64'hFFFF_0000_0000_0000;
+        4'd3: dlc_mask = 64'hFFFF_FF00_0000_0000;
+        4'd4: dlc_mask = 64'hFFFF_FFFF_0000_0000;
+        4'd5: dlc_mask = 64'hFFFF_FFFF_FF00_0000;
+        4'd6: dlc_mask = 64'hFFFF_FFFF_FFFF_0000;
+        4'd7: dlc_mask = 64'hFFFF_FFFF_FFFF_FF00;
+        default: dlc_mask = 64'hFFFF_FFFF_FFFF_FFFF;
+      endcase
+    end
+  endfunction
+
+  // ------------------------------------------------------------------
+  // Main Test Sequence (all timeouts scaled for 100 clk/bit @ 1 Mbit/s)
+  // ------------------------------------------------------------------
+  reg [28:0] r_id;
+  reg        r_ide, r_rtr;
+  reg [3:0]  r_dlc;
+  reg [63:0] r_data;
+  reg        dir_a_to_b;
+  reg [8:0]  tec_before, rec_before;
 
   initial begin
-    // =========================================================================
-    // TEST 1: Standard Frame (11-bit ID, RTR=1, IDE=0, DLC=4, 4 Data Bytes)
-    // =========================================================================
-    $display("\n--- TEST 1: Standard Frame Reception ---");
-    reset_dut();
-    std_id   = 11'h5C3;             // 101_1100_0011
-    exp_dlc  = 4'd4;
-    exp_data = 64'hDEADBEEF_00000000;
-    arb1     = {std_id, 1'b1, 1'b0}; // ID[10:0], RTR=1, IDE=0
+    $dumpfile("tb_can_controller_1mbps.vcd");
+    $dumpvars(0, tb_can_controller_1mbps);
 
-    // SOF clears registers
-    step_bit(SOF, 6'd1, 3'd0, 1'b0, 1'b1);
+    pass_cnt  = 0;
+    fail_cnt  = 0;
+    rand_seed = 32'h2026_C4A5;
 
-    // ARB_PHASE_1 / RX_ONLY_STD (13..1)
-    for (i = 13; i >= 1; i = i - 1) begin
-      step_bit(RX_ONLY_STD, i[5:0], 3'd0, arb1[i - 1], 1'b1);
-    end
-    check(rx_identifier == {std_id, 18'd0} && rx_rtr == 1'b1 && rx_ide == 1'b0,
-          "Std frame: rx_identifier left-aligned to [28:18], rx_rtr=1, rx_ide=0");
+    apply_reset();
 
-    // CONTROL_STD (r0=0 ignored, DLC=4 captured)
-    step_bit(CONTROL_STD, 6'd5, 3'd0, 1'b1, 1'b1); // r0 forced to 1 to verify it is ignored
-    for (i = 4; i >= 1; i = i - 1) begin
-      step_bit(CONTROL_STD, i[5:0], 3'd0, exp_dlc[i - 1], 1'b1);
-    end
-    check(rx_dlc == exp_dlc, "Std frame: CONTROL_STD captures DLC=4 and ignores r0");
+    // TEST 1: STD Data Frame (A -> B, DLC=4)
+    $display("\n--- TEST 1: STD Data Frame (A -> B, DLC=4) @ 1 Mbit/s ---");
+    clear_flags();
+    send_a(29'h0000_02A5, 0, 0, 4'd4, 64'hDEADBEEF_00000000);
+    wait_bus_idle(25000);
+    check_eq("T1_tx_done_a", got_tx_done_a, 1);
+    check_eq("T1_rx_done_b", got_rx_done_b, 1);
+    check_eq("T1_no_err_ab", got_any_err_a | got_any_err_b, 0);
+    check_eq("T1_rx_id_b",   rx_id_b[10:0], 11'h2A5);
+    check_eq("T1_rx_data_b", rx_data_b & dlc_mask(4), 64'hDEADBEEF_00000000);
 
-    // DATA (4 bytes, MSB-first per byte, byte 0 -> [63:56])
-    for (b = 0; b < 4; b = b + 1) begin
-      cur_byte = exp_data[63 - (b * 8) -: 8];
-      for (i = 8; i >= 1; i = i - 1) begin
-        step_bit(DATA, i[5:0], b[2:0], cur_byte[i - 1], 1'b1);
+    // TEST 2: STD Data Frame (DLC=0)
+    $display("\n--- TEST 2: STD Data Frame (DLC=0) ---");
+    clear_flags();
+    send_a(29'h0000_0111, 0, 0, 4'd0, 64'hCAFEBABE_12345678);
+    wait_bus_idle(20000);
+    check_eq("T2_tx_done_a", got_tx_done_a, 1);
+    check_eq("T2_rx_done_b", got_rx_done_b, 1);
+    check_eq("T2_no_err_ab", got_any_err_a | got_any_err_b, 0);
+    check_eq("T2_rx_dlc_b",  rx_dlc_b, 0);
+
+    // TEST 3: STD DLC Clamping (DLC=12 -> 8)
+    $display("\n--- TEST 3: STD DLC Clamping (DLC=12 -> 8) ---");
+    clear_flags();
+    send_a(29'h0000_0333, 0, 0, 4'd12, 64'h1122_3344_5566_7788);
+    wait_bus_idle(30000);
+    check_eq("T3_tx_done_a", got_tx_done_a, 1);
+    check_eq("T3_rx_done_b", got_rx_done_b, 1);
+    check_eq("T3_rx_dlc_b",  rx_dlc_b, 8);
+    check_eq("T3_rx_data_b", rx_data_b, 64'h1122_3344_5566_7788);
+
+    // TEST 4: EXT Data Frame (B -> A, 29-bit ID, DLC=8)
+    $display("\n--- TEST 4: EXT Data Frame (B -> A, DLC=8) ---");
+    clear_flags();
+    send_b(29'h1A2B_3C4D, 1, 0, 4'd8, 64'h0123_4567_89AB_CDEF);
+    wait_bus_idle(35000);
+    check_eq("T4_tx_done_b", got_tx_done_b, 1);
+    check_eq("T4_rx_done_a", got_rx_done_a, 1);
+    check_eq("T4_no_err_ab", got_any_err_a | got_any_err_b, 0);
+    check_eq("T4_rx_ide_a",  rx_ide_a, 1);
+    check_eq("T4_rx_id_a",   rx_id_a, 29'h1A2B_3C4D);
+    check_eq("T4_rx_data_a", rx_data_a, 64'h0123_4567_89AB_CDEF);
+
+    // TEST 5: EXT Remote Frame (B -> A, RTR=1, DLC=5)
+    $display("\n--- TEST 5: EXT Remote Frame (B -> A) ---");
+    clear_flags();
+    send_b(29'h0F0E_0D0C, 1, 1, 4'd5, 64'h0);
+    wait_bus_idle(25000);
+    check_eq("T5_tx_done_b", got_tx_done_b, 1);
+    check_eq("T5_rx_done_a", got_rx_done_a, 1);
+    check_eq("T5_rx_ide_a",  rx_ide_a, 1);
+    check_eq("T5_rx_rtr_a",  rx_rtr_a, 1);
+    check_eq("T5_rx_dlc_a",  rx_dlc_a, 5);
+
+    // TEST 6: Bit-Stuffing Stress (All-0s & All-1s alternating, DLC=8)
+    $display("\n--- TEST 6: Bit-Stuffing Stress ---");
+    clear_flags();
+    send_a(29'h0000_0000, 0, 0, 4'd8, 64'h00FF_00FF_00FF_00FF);
+    wait_bus_idle(35000);
+    check_eq("T6_tx_done_a", got_tx_done_a, 1);
+    check_eq("T6_rx_done_b", got_rx_done_b, 1);
+    check_eq("T6_no_err_ab", got_any_err_a | got_any_err_b, 0);
+    check_eq("T6_rx_data_b", rx_data_b, 64'h00FF_00FF_00FF_00FF);
+
+    // TEST 7: STD Simultaneous Arbitration (B wins: 0x105 < 0x123)
+    $display("\n--- TEST 7: STD Arbitration (B wins) ---");
+    clear_flags();
+    send_both(
+      29'h0000_0123, 0, 0, 4'd1, 64'hAA00_0000_0000_0000,
+      29'h0000_0105, 0, 0, 4'd1, 64'h5500_0000_0000_0000
+    );
+    wait_bus_idle(25000);
+    check_eq("T7_arb_loss_a", got_arb_loss_a, 1);
+    check_eq("T7_no_arb_b",   got_arb_loss_b, 0);
+    check_eq("T7_tx_done_b",  got_tx_done_b, 1);
+    check_eq("T7_rx_done_a",  got_rx_done_a, 1);
+    check_eq("T7_rx_id_a",    rx_id_a[10:0], 11'h105);
+
+    // Right after T7 wait_bus_idle:
+$display("DBG T7: err_a=%b%b%b%b%b err_b=%b%b%b%b%b",
+  got_crc_err_a, got_form_err_a, got_bit_err_a, got_stuff_err_a, got_ack_err_a,
+  got_crc_err_b, got_form_err_b, got_bit_err_b, got_stuff_err_b, got_ack_err_b);
+
+    // TEST 8: EXT vs STD Arbitration (Same Base ID 0x200 -> STD A wins on IDE bit)
+    $display("\n--- TEST 8: STD vs EXT Arbitration (STD A wins) ---");
+    clear_flags();
+    send_both(
+      29'h0000_0200, 0, 0, 4'd1, 64'hC100_0000_0000_0000,
+      {11'h200, 18'h00001}, 1, 0, 4'd1, 64'hD200_0000_0000_0000
+    );
+    wait_bus_idle(25000);
+    check_eq("T8_arb_loss_b", got_arb_loss_b, 1);
+    check_eq("T8_tx_done_a",  got_tx_done_a, 1);
+    check_eq("T8_rx_done_b",  got_rx_done_b, 1);
+    check_eq("T8_rx_ide_b",   rx_ide_b, 0);
+
+    // TEST 9: EXT vs EXT Arbitration (Differs in ARB_PHASE_2 -> A wins)
+    $display("\n--- TEST 9: EXT vs EXT Arbitration (A wins in Phase 2) ---");
+    clear_flags();
+    send_both(
+      {11'h300, 18'h00010}, 1, 0, 4'd1, 64'hE100_0000_0000_0000,
+      {11'h300, 18'h00020}, 1, 0, 4'd1, 64'hF200_0000_0000_0000
+    );
+    wait_bus_idle(30000);
+    check_eq("T9_arb_loss_b", got_arb_loss_b, 1);
+    check_eq("T9_tx_done_a",  got_tx_done_a, 1);
+    check_eq("T9_rx_done_b",  got_rx_done_b, 1);
+    check_eq("T9_rx_id_b",    rx_id_b, {11'h300, 18'h00010});
+
+    // TEST 10: No-ACK Error (disconnect Node B)
+    $display("\n--- TEST 10: No-ACK Error Injection ---");
+    clear_flags();
+    tec_before   = tec_a;
+    disconnect_b = 1;
+    send_a(29'h0000_0444, 0, 0, 4'd1, 64'h9900_0000_0000_0000);
+    wait_bus_idle(25000);
+    disconnect_b = 0;
+    check_eq("T10_ack_err_a", got_ack_err_a, 1);
+    check_eq("T10_tec_inc_a", (tec_a > tec_before), 1);
+
+    // TEST 11: Mid-Frame Dominant Glitch -> Error Detection & Recovery
+    $display("\n--- TEST 11: Dominant Glitch Error & Recovery ---");
+    clear_flags();
+    send_a(29'h0000_0222, 0, 0, 4'd2, 64'h1234_0000_0000_0000);
+    wait (u_node_a.u_frame_ctrl.frame_state == 5'd10); // CRC_DELIM
+    force_dom = 1;
+    repeat (120) @(posedge clk);
+    force_dom = 0;
+    wait_bus_idle(30000);
+    check_eq("T11_form_err_seen", (got_form_err_a | got_form_err_b), 1);
+
+    // Confirm bus recovers cleanly with a valid frame right after
+    clear_flags();
+    send_a(29'h0000_0223, 0, 0, 4'd2, 64'hABCD_0000_0000_0000);
+    wait_bus_idle(25000);
+    check_eq("T11_recover_rx_b",  got_rx_done_b, 1);
+    check_eq("T11_recover_noerr", (got_any_err_a | got_any_err_b), 0);
+
+    apply_reset();
+    // TEST 12: Overload Frame via rx_fifo_full on Node B
+    $display("\n--- TEST 12: Overload Frame (rx_fifo_full) ---");
+    clear_flags();
+    rec_before  = rec_b;
+    fifo_full_b = 1;
+    send_a(29'h0000_0155, 0, 0, 4'd1, 64'h7700_0000_0000_0000);
+    wait_bus_idle(35000);
+    fifo_full_b = 0;
+    check_eq("T12_overload_b",    got_overload_b, 1);
+    check_eq("T12_rec_unchanged", (rec_b <= rec_before), 1);
+
+// Right after T12 wait_bus_idle:
+$display("DBG T12: rec_before=%0d rec_b=%0d err_b=%b%b%b%b%b",
+  rec_before, rec_b,
+  got_crc_err_b, got_form_err_b, got_bit_err_b, got_stuff_err_b, got_ack_err_b);
+
+    // TEST 13: Back-to-Back Burst (5 Frames)
+    $display("\n--- TEST 13: Back-to-Back Burst (5 Frames) ---");
+    for (i = 0; i < 5; i = i + 1) begin
+      clear_flags();
+      send_a(29'h0000_0100 + i, 0, 0, 4'd2, {16'hA500 + i[15:0], 48'h0});
+      wait_bus_idle(25000);
+      if (!got_rx_done_b || got_any_err_a || got_any_err_b || rx_id_b[10:0] !== (11'h100 + i)) begin
+        $display("[FAIL] T13_burst_%0d | rx_done=%0b id=0x%0h", i, got_rx_done_b, rx_id_b[10:0]);
+        fail_cnt = fail_cnt + 1;
+      end else begin
+        pass_cnt = pass_cnt + 1;
       end
     end
-    check(rx_data == exp_data, "Std frame: DATA captures 4 bytes MSB-first into [63:32]");
+    $display("[INFO] T13 completed 5 back-to-back frames");
 
-    // =========================================================================
-    // TEST 2: Extended Frame (29-bit ID, SRR=1 overwritten by RTR=0, IDE=1, 8 Bytes)
-    // =========================================================================
-    $display("\n--- TEST 2: Extended Frame Reception (with Arbitration Loss) ---");
-    reset_dut();
-    ext_id   = 29'h1A5_3C9F1;
-    exp_dlc  = 4'd8;
-    exp_data = 64'h0123_4567_89AB_CDEF;
-    arb1     = {ext_id[28:18], 1'b1, 1'b1}; // Base ID, SRR=1, IDE=1
-    arb2     = {ext_id[17:0], 1'b0};        // Ext ID, RTR=0
+    // TEST 14: Randomized Stress (20 Frames)
+    $display("\n--- TEST 14: Randomized Stress (20 Frames) ---");
+    apply_reset();
+    for (i = 0; i < 20; i = i + 1) begin
+      clear_flags();
+      dir_a_to_b = $random(rand_seed) & 1'b1;
+      r_ide      = $random(rand_seed) & 1'b1;
+      r_rtr      = ($random(rand_seed) & 3'd7) == 0;
+      r_dlc      = {$random(rand_seed)} % 9;
+      r_id       = r_ide ? ({$random(rand_seed)} & 29'h1FFF_FFFF)
+                         : ({18'h0, ({$random(rand_seed)} & 11'h7FF)});
+      r_data     = {$random(rand_seed), $random(rand_seed)};
 
-    step_bit(SOF, 6'd1, 3'd0, 1'b0, 1'b1);
+      if (dir_a_to_b)
+        send_a(r_id, r_ide, r_rtr, r_dlc, r_data);
+      else
+        send_b(r_id, r_ide, r_rtr, r_dlc, r_data);
 
-    // Split across ARB_PHASE_1 (13..8) and RX_ONLY_STD (7..1) to simulate arb loss
-    for (i = 13; i >= 1; i = i - 1) begin
-      step_bit((i >= 8) ? ARB_PHASE_1 : RX_ONLY_STD, i[5:0], 3'd0, arb1[i - 1], 1'b1);
-    end
-    check(rx_ide == 1'b1 && rx_rtr == 1'b1 && rx_identifier[28:18] == ext_id[28:18],
-          "Ext frame Phase 1: captured Base ID, SRR=1, IDE=1 across arb loss");
+      wait_bus_idle(35000);
 
-    // ARB_PHASE_2 / RX_ONLY_EXT (19..1)
-    for (i = 19; i >= 1; i = i - 1) begin
-      step_bit(RX_ONLY_EXT, i[5:0], 3'd0, arb2[i - 1], 1'b1);
-    end
-    check(rx_identifier == ext_id && rx_rtr == 1'b0 && rx_ide == 1'b1,
-          "Ext frame Phase 2: full 29-bit ID captured and RTR=0 overwrote SRR=1");
-
-    // CONTROL_EXT (r1=1, r0=1 ignored, DLC=8)
-    step_bit(CONTROL_EXT, 6'd6, 3'd0, 1'b1, 1'b1);
-    step_bit(CONTROL_EXT, 6'd5, 3'd0, 1'b1, 1'b1);
-    for (i = 4; i >= 1; i = i - 1) begin
-      step_bit(CONTROL_EXT, i[5:0], 3'd0, exp_dlc[i - 1], 1'b1);
-    end
-    check(rx_dlc == 4'd8, "Ext frame: CONTROL_EXT captures DLC=8 and ignores r1/r0");
-
-    // DATA (all 8 bytes)
-    for (b = 0; b < 8; b = b + 1) begin
-      cur_byte = exp_data[63 - (b * 8) -: 8];
-      for (i = 8; i >= 1; i = i - 1) begin
-        step_bit(DATA, i[5:0], b[2:0], cur_byte[i - 1], 1'b1);
+      if (dir_a_to_b) begin
+        if (got_tx_done_a && got_rx_done_b && !(got_any_err_a | got_any_err_b) &&
+            rx_ide_b === r_ide && rx_rtr_b === r_rtr && rx_dlc_b === r_dlc &&
+            (r_ide ? (rx_id_b === r_id) : (rx_id_b[10:0] === r_id[10:0])) &&
+            (r_rtr || ((rx_data_b & dlc_mask(r_dlc)) === (r_data & dlc_mask(r_dlc))))) begin
+          pass_cnt = pass_cnt + 1;
+        end else begin
+          $display("[FAIL] T14_rand_%0d (A->B) ide=%0b rtr=%0b dlc=%0d id=0x%0h", i, r_ide, r_rtr, r_dlc, r_id);
+          fail_cnt = fail_cnt + 1;
+        end
+      end else begin
+        if (got_tx_done_b && got_rx_done_a && !(got_any_err_a | got_any_err_b) &&
+            rx_ide_a === r_ide && rx_rtr_a === r_rtr && rx_dlc_a === r_dlc &&
+            (r_ide ? (rx_id_a === r_id) : (rx_id_a[10:0] === r_id[10:0])) &&
+            (r_rtr || ((rx_data_a & dlc_mask(r_dlc)) === (r_data & dlc_mask(r_dlc))))) begin
+          pass_cnt = pass_cnt + 1;
+        end else begin
+          $display("[FAIL] T14_rand_%0d (B->A) ide=%0b rtr=%0b dlc=%0d id=0x%0h", i, r_ide, r_rtr, r_dlc, r_id);
+          fail_cnt = fail_cnt + 1;
+$display("  -> rx_done=%0b err=%0b ide=%0b rtr=%0b dlc=%0d id=0x%0h data=0x%0h exp_data=0x%0h",
+  dir_a_to_b ? got_rx_done_b : got_rx_done_a,
+  got_any_err_a | got_any_err_b,
+  dir_a_to_b ? rx_ide_b : rx_ide_a,
+  dir_a_to_b ? rx_rtr_b : rx_rtr_a,
+  dir_a_to_b ? rx_dlc_b : rx_dlc_a,
+  dir_a_to_b ? rx_id_b : rx_id_a,
+  dir_a_to_b ? (rx_data_b & dlc_mask(r_dlc)) : (rx_data_a & dlc_mask(r_dlc)),
+  r_data & dlc_mask(r_dlc));
+        end
       end
     end
-    check(rx_data == exp_data, "Ext frame: all 8 DATA bytes match 0x0123456789ABCDEF");
-
-    // =========================================================================
-    // TEST 3: Stuffed Bit Ignored (rx_valid = 0) & Values Held in CRC/EOF
-    // =========================================================================
-    $display("\n--- TEST 3: Destuffing Mask (rx_valid=0) & Hold Behavior ---");
-    // Corrupt bit 63 with rx_valid=0 -> must be ignored
-    step_bit(DATA, 6'd8, 3'd0, 1'b1, 1'b0);
-    check(rx_data == exp_data, "Stuffed bit (rx_valid=0) ignored without corrupting rx_data");
-
-    // Advance through CRC/ACK/EOF -> captured fields must remain held for RX FIFO latch
-    step_bit(CRC, 6'd15, 3'd0, 1'b1, 1'b1);
-    step_bit(ACK, 6'd1,  3'd0, 1'b0, 1'b1);
-    step_bit(EOF, 6'd7,  3'd0, 1'b1, 1'b1);
-    check(rx_identifier == ext_id && rx_dlc == 4'd8 && rx_data == exp_data,
-          "Captured ID/DLC/DATA held steady through CRC, ACK, and EOF");
-
-    // =========================================================================
-    // TEST 4: SOF Clears Previous Extended Frame Before New Standard Frame
-    // =========================================================================
-    $display("\n--- TEST 4: Clean Clear on New Frame SOF ---");
-    step_bit(SOF, 6'd1, 3'd0, 1'b0, 1'b1);
-    check(rx_identifier == 29'd0 && rx_ide == 1'b0 && rx_rtr == 1'b0 &&
-          rx_dlc == 4'd0 && rx_data == 64'd0,
-          "SOF clears all RX fields so no stale Extended ID bits linger");
-
-    $display("\n==========================================");
-    $display("SUMMARY: %0d PASSED, %0d FAILED", pass_count, fail_count);
-    $display("==========================================\n");
+    $display("[INFO] T14 completed 20 randomized frames");
+// Inside T14 failure display:
+    // ------------------------------------------------------------------
+    // Summary
+    // ------------------------------------------------------------------
+    $display("\n========================================");
+    $display("TOTAL: %0d PASSED, %0d FAILED", pass_cnt, fail_cnt);
+    $display("========================================");
     $finish;
   end
 
+integer dbg_cnt = 0;
+  always @(posedge clk) begin
+    if (rst_n && u_node_a.u_frame_ctrl.frame_state == 5'd8 && (u_node_a.bit_en || u_node_b.bit_en) && dbg_cnt < 40) begin
+      $display("[t=%0t] A(bc=%2d idx=%0d tx=%0b txs=%0b rxs=%0b stf=%0b rv=%0b) | B(bc=%2d idx=%0d rxs=%0b stf=%0b rv=%0b)",
+        $time,
+        u_node_a.u_frame_ctrl.bit_count, u_node_a.u_frame_ctrl.byte_idx,
+        u_node_a.tx_bit, u_node_a.tx_bit_sampled, u_node_a.rx_sampled_bit,
+        u_node_a.tx_stuffed, u_node_a.rx_valid,
+        u_node_b.u_frame_ctrl.bit_count, u_node_b.u_frame_ctrl.byte_idx,
+        u_node_b.rx_sampled_bit, u_node_b.tx_stuffed, u_node_b.rx_valid);
+      dbg_cnt = dbg_cnt + 1;
+    end
+  end
+  always @(posedge clk) begin
+    if (rst_n && fifo_full_b && (u_node_a.bit_en || u_node_b.bit_en) &&
+        u_node_b.u_frame_ctrl.frame_state >= 5'd9) begin // CRC through EOF/ERROR
+      $display("[T12 t=%0t] A(st=%2d bc=%2d tx=%0b rxs=%0b stf=%0b) | B(st=%2d bc=%2d rxs=%0b stf=%0b rv=%0b ovl=%0b crc=%04h crc_e=%0b err=%0b)",
+        $time,
+        u_node_a.u_frame_ctrl.frame_state, u_node_a.u_frame_ctrl.bit_count,
+        u_node_a.tx_bit, u_node_a.rx_sampled_bit, u_node_a.tx_stuffed,
+        u_node_b.u_frame_ctrl.frame_state, u_node_b.u_frame_ctrl.bit_count,
+        u_node_b.rx_sampled_bit, u_node_b.tx_stuffed, u_node_b.rx_valid,
+        u_node_b.u_frame_ctrl.is_overload, u_node_b.u_bus_monitor.crc,
+        crc_err_b, u_node_b.error_transmitting);
+    end
+  end
 endmodule

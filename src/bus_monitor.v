@@ -171,13 +171,13 @@ begin
 
     if(frame_state > IDLE && frame_state <= DATA) // till data we caculate CRC
     begin
-      if(rx_valid && !tx_stuffed) // crc stays same while not stuffed
+      if( is_transmitting ? !tx_stuffed : rx_valid) // crc stays same while not stuffed
         crc_next = crc_next_bit ? ( {crc[13:0],1'b0} ^ (15'h4599)) : {crc[13:0],1'b0};
     end
     else if(frame_state == CRC)
     begin
       if(is_transmitting)
-        crc_next = (rx_valid && !tx_stuffed) ? {crc[13:0],1'b0} : crc ; // as a tx start shifting out the caculated crc bits
+        crc_next = (!tx_stuffed) ? {crc[13:0],1'b0} : crc ; // as a tx start shifting out the caculated crc bits
       else if(rx_valid)
         crc_next = crc_next_bit ? ( {crc[13:0],1'b0} ^ (15'h4599)) : {crc[13:0],1'b0}; // as rx calculate the remainder
     end

@@ -134,8 +134,8 @@ begin
 
     if(arbitration_loss || next_state == IDLE || next_state == RX_ONLY_STD) // if my frame is done transmitting or if arbitraiton loss then no longer transmitting
       is_transmitting <= 0;
-    else if(present_state == IDLE && sof_detected) // if detected an SOF then default is a reciever
-      is_transmitting <= 0;
+    else if(present_state == IDLE && sof_detected ) // if detected an SOF then default is a reciever
+      is_transmitting <= tx_request ? 1 : 0;
     else if( (present_state == IDLE && next_state == SOF ) || (present_state == INTERMISSION && next_state == ARB_PHASE_1)) // 2 entries for tx
       is_transmitting <= 1;
 
@@ -157,24 +157,24 @@ begin
   byte_idx_next = byte_idx;
   overload_count_next = overload_count;
 
-  if(bit_en)
+  if(present_state == IDLE && sof_detected)
+  begin
+    next_state = tx_request ? ARB_PHASE_1 : RX_ONLY_STD; 
+    bit_count_next = ARB_PHASE_1_LEN + 1;  //account for SOF 
+  end
+  else if(bit_en)
   begin
     if(error_transmitting)
     begin
       next_state = ERROR_FLAG;
       bit_count_next = ERROR_FLAG_LEN;
     end
-    else if( (rx_valid && !tx_stuffed) || !stuff_active)
+    else if( ( is_transmitting? !tx_stuffed : rx_valid) || !stuff_active)
     begin
       case(present_state)
         IDLE:
         begin
-          if(sof_detected)
-          begin
-            next_state = ARB_PHASE_1;
-            bit_count_next = ARB_PHASE_1_LEN;
-          end
-          else if(tx_request)
+          if(tx_request)
             next_state = SOF;
         end
         SOF:
@@ -264,7 +264,7 @@ begin
 
           if(bit_count == 1)
           begin
-            if( (active_dlc == 0) || (active_rtr == 1)) // no data to be sent or a remote frame 
+            if( (is_transmitting ? (tx_dlc == 0) : ({rx_dlc[3:1],rx_bit} == 0)) || (active_rtr == 1)) // no data to be sent or a remote frame 
             begin
               next_state = CRC;
               bit_count_next = CRC_LEN;
@@ -283,7 +283,7 @@ begin
 
           if(bit_count == 1)
           begin
-            if( (active_dlc == 0) || (active_rtr == 1)) // no data to be sent or a remote frame 
+            if( (is_transmitting ? (tx_dlc == 0) : ({rx_dlc[3:1],rx_bit} == 0)) || (active_rtr == 1)) // no data to be sent or a remote frame 
             begin
               next_state = CRC;
               bit_count_next = CRC_LEN;
