@@ -60,7 +60,7 @@ begin
         ARB_PHASE_1,RX_ONLY_STD:
         begin
           if(bit_count > 2)
-          rx_identifier[15 + bit_count[4:0]] <= rx_bit; 
+          rx_identifier[15 + bit_count[3:0]] <= rx_bit; 
           else if(bit_count == 2)
             rx_rtr <= rx_bit;
           else

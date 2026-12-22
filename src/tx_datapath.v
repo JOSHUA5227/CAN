@@ -70,7 +70,7 @@ begin
       else if(bit_count == 5)
         tx_raw_data = 0; // reserved bit
       else
-        tx_raw_data = dlc[bit_count - 1];
+        tx_raw_data = dlc[bit_count[2:0] - 1];
     end
     CONTROL_EXT:
     begin
@@ -81,9 +81,9 @@ begin
       else if(bit_count == 5)
         tx_raw_data = 0; // reserved bit
       else
-        tx_raw_data = dlc[bit_count - 1];
+        tx_raw_data = dlc[bit_count[2:0] - 1];
     end
-    DATA: tx_raw_data = (!is_transmitting) ? 1 : tx_byte[bit_count - 1];
+    DATA: tx_raw_data = (!is_transmitting) ? 1 : tx_byte[bit_count[3:0] - 1];
     ACK: tx_raw_data = (!is_transmitting) ? 0 : 1; 
     ERROR_FLAG: tx_raw_data = (is_overload || (error_state == ERROR_ACTIVE) ) ? 0 : 1;
     default:tx_raw_data = 1; //all other states have to send recessive, CRC externally mux the crc_out to the stuffer

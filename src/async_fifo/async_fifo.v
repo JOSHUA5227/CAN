@@ -89,7 +89,10 @@ assign full = (w_g_ptr == {~sync_r_ptr[PTR_WIDTH-1:PTR_WIDTH-2],sync_r_ptr[PTR_W
 assign empty = (r_g_ptr == sync_w_ptr) ? 1: 0;
 
 g2b #(.WIDTH(PTR_WIDTH)) u_g2b (.inp(sync_w_ptr),.outp(sync_w_ptr_binary));
-assign fifo_count = sync_w_ptr_binary - r_ptr;
+
+wire [ADDR_WIDTH + 1 : 0] fifo_count_r;
+assign fifo_count_r = sync_w_ptr_binary - r_ptr;
+assign fifo_count = fifo_count_r[ADDR_WIDTH:0];
 
 assign r_full = (fifo_count == DEPTH);
 endmodule
