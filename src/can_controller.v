@@ -179,6 +179,7 @@ module can_controller (
     .rst_n        (rst_n),
     .rx_sync      (rx_sync_bit),
     .frame_state  (frame_state),
+    .is_transmitting (is_transmitting),
     .brp          (brp),
     .prop_seg     (prop_seg),
     .phase_seg1   (phase_seg1),

@@ -1,8 +1,8 @@
-
 module bit_timing_engine(
 input wire clk,rst_n,
 input wire rx_sync,
 input wire [4:0] frame_state,
+input wire is_transmitting,
 
 input wire [9:0] brp,
 input wire [2:0] prop_seg,phase_seg1,phase_seg2, //0-7 -> 1-8
@@ -98,7 +98,7 @@ begin
   end
   else if(falling_edge && !resync_done) //resync done will assert next cycle so new will be calculated only once not for both phases
   begin
-    if(present_state == SEG_PROP || present_state == SEG_PHASE1)
+    if (!is_transmitting && (present_state == SEG_PROP || present_state == SEG_PHASE1))
       new_phase1_next = phase_seg1 + late_jump;
     else if (present_state == SEG_PHASE2)
       new_phase2_next =  (phase_seg2 > early_jump) ? phase_seg2 - early_jump : 0;

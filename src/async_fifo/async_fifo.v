@@ -74,10 +74,10 @@ begin
     mem[w_ptr[ADDR_WIDTH-1:0]] <= w_data;
 end
 
-always@(posedge rclk)
+always@(*)
 begin
   if(!empty)
-    r_data <= mem[r_ptr[ADDR_WIDTH-1:0]];
+    r_data = mem[r_ptr[ADDR_WIDTH-1:0]];
 end
 
 // WRITE POINTER CROSSING
