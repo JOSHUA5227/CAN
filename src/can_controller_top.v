@@ -211,7 +211,7 @@ module can_controller_top #(
 
     .p_error_state      (p_error_state),
     .p_tec              (p_tec),
-    .p_rec              (p_rec),
+    .p_rec              (p_rec[7:0]),
 
     .p_tx_done          (p_tx_done),
     .p_arbitration_loss (p_arbitration_loss),
@@ -374,13 +374,6 @@ module can_controller_top #(
     .tx_data          (c_tx_data),
     .tx_done          (c_tx_done),
 
-    // Parsed fields are packed into rx_fifo_wdata by acceptance_filter
-    .rx_id            (),
-    .rx_ide           (),
-    .rx_rtr           (),
-    .rx_dlc           (),
-    .rx_data          (),
-    .rx_done          (),
     .rx_fifo_full     (c_rx_fifo_full),
     .rx_fifo_wr_en    (c_rx_fifo_wr_en),
     .rx_fifo_wdata    (c_rx_fifo_wdata),

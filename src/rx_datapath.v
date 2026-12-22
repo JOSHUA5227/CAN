@@ -7,7 +7,6 @@ input wire rx_valid, // wether to ignore current bit or not
 
 input wire [4:0] frame_state,
 input wire [5:0] bit_count,
-input wire [2:0] byte_idx,
 
 output reg rx_rtr,rx_ide,
 output reg [28:0] rx_identifier,

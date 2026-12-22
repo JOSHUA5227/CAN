@@ -9,7 +9,7 @@ input wire tx_request,
 input wire tx_rtr,tx_ide,
 input wire [3:0] tx_dlc,
 
-input wire rx_rtr,rx_ide,
+input wire rx_rtr,
 input wire [3:0] rx_dlc,
 
 input wire arbitration_loss, // bus monitor module should tell me if arbitration loss has occured
@@ -394,16 +394,15 @@ begin
         begin
           if(error_state == ERROR_PASSIVE && !is_overload)
           begin
-            if(prev_bit == rx_bit || (bit_count == ERROR_FLAG_LEN)) //need to add previous bit logic for error passive exit condition
-              bit_count_next = bit_count - 1;
-            else
-              bit_count_next = ERROR_FLAG_LEN -1;
-
             if(bit_count == 1 && (prev_bit == rx_bit))
             begin
               next_state = ERR_DELIM;
               bit_count_next = ERROR_DELIM_LEN;
             end
+            else if(prev_bit == rx_bit || (bit_count == ERROR_FLAG_LEN)) //need to add previous bit logic for error passive exit condition
+              bit_count_next = bit_count - 1;
+            else
+              bit_count_next = ERROR_FLAG_LEN -1;
           end
           else
           begin

@@ -44,12 +44,6 @@ module can_controller (
   // ------------------------------------------------------------------
   // 5. RX Frame & FIFO Write Interface (to async_fifo)
   // ------------------------------------------------------------------
-  output wire [28:0]  rx_id,          // parsed 11-bit / 29-bit ID
-  output wire         rx_ide,
-  output wire         rx_rtr,
-  output wire [3:0]   rx_dlc,
-  output wire [63:0]  rx_data,        // unpacked payload bytes
-  output wire         rx_done,        // 1-cycle pulse at 2nd-last bit of valid RX EOF
   input  wire         rx_fifo_full,   // from async_fifo full (triggers overload & overflow)
   output wire         rx_fifo_wr_en,  // to async_fifo w_en
   output wire [130:0] rx_fifo_wdata,  // to async_fifo w_data ({id,ide,rtr,dlc,data,ts})
@@ -114,6 +108,12 @@ module can_controller (
   reg         tx_bit_sampled;
   wire [28:0] rx_id_raw;
 
+  wire [28:0]  rx_id;         // parsed 11-bit / 29-bit ID
+  wire         rx_ide;
+  wire         rx_rtr;
+  wire [3:0]   rx_dlc;
+  wire [63:0]  rx_data;        // unpacked payload bytes
+  wire         rx_done;        // 1-cycle pulse at 2nd-last bit of valid RX EOF
   // Mode helpers
   wire is_loopback    = (can_mode == LOOPBACK);
   wire is_listen_only = (can_mode == LISTEN_ONLY);
@@ -126,7 +126,7 @@ module can_controller (
   assign rx_id = rx_ide ? rx_id_raw : {18'b0, rx_id_raw[28:18]};
 
   // Physical TX pin: recessive in LISTEN_ONLY and internal LOOPBACK
-  assign can_tx = (is_listen_only || is_loopback) ? 1'b1 : tx_bit;
+  assign can_tx = (is_listen_only || is_loopback) ? 1'b1 : ( (!is_transmitting && tx_stuffed) ? 1 : tx_bit);
 
   // Internal RX input: route tx_bit (with self-ACK) in LOOPBACK, else external can_rx
   wire rx_mux_in = is_loopback ? ((frame_state == FRAME_ACK) ? 1'b0 : tx_bit) : can_rx;
@@ -204,7 +204,6 @@ module can_controller (
     .tx_ide             (buf_ide),
     .tx_dlc             (buf_dlc),
     .rx_rtr             (rx_rtr),
-    .rx_ide             (rx_ide),
     .rx_dlc             (rx_dlc),
     .arbitration_loss   (arbitration_loss),
     .error_transmitting (error_transmitting),
@@ -300,7 +299,6 @@ module can_controller (
     .rx_valid      (rx_valid),
     .frame_state   (frame_state),
     .bit_count     (bit_count),
-    .byte_idx      (byte_idx),
     .rx_rtr        (rx_rtr),
     .rx_ide        (rx_ide),
     .rx_identifier (rx_id_raw),

@@ -101,7 +101,7 @@ begin
     if (!is_transmitting && (present_state == SEG_PROP || present_state == SEG_PHASE1))
       new_phase1_next = phase_seg1 + late_jump;
     else if (present_state == SEG_PHASE2)
-      new_phase2_next =  (phase_seg2 > early_jump) ? phase_seg2 - early_jump : 0;
+      new_phase2_next =  ({2'b00,phase_seg2} > early_jump) ? {2'b00,phase_seg2} - early_jump : 0;
   end
 
   if(sof_detected)

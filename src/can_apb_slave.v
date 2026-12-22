@@ -65,7 +65,7 @@ module can_apb_slave #(
 
   input  wire [2:0]                  p_error_state,
   input  wire [8:0]                  p_tec,
-  input  wire [8:0]                  p_rec,
+  input  wire [7:0]                  p_rec,
 
   input  wire                        p_tx_done,
   input  wire                        p_arbitration_loss,
@@ -505,7 +505,7 @@ module can_apb_slave #(
   // Key = {base_id[10:0], srr_or_rtr, ide, ext_id[17:0], rtr_ext}
   // Lowest unsigned value wins; exact ties break MB0 > MB1 > MB2.
   // ------------------------------------------------------------------
-  function [31:0] can_arb_key;
+  function automatic [31:0] can_arb_key;
     input [28:0] id;
     input        ide;
     input        rtr;
@@ -523,27 +523,23 @@ module can_apb_slave #(
 
   reg        arb_valid;
   reg [1:0]  win_mb;
-  reg [31:0] win_key;
+  wire mb0_beats_1 = !mb_pending[1] || (mb0_key <= mb1_key);
+  wire mb0_beats_2 = !mb_pending[2] || (mb0_key <= mb2_key);
+  wire mb1_beats_2 = !mb_pending[2] || (mb1_key <= mb2_key);
 
   always @(*) begin
-    arb_valid = 1'b0;
-    win_mb    = 2'd0;
-    win_key   = 32'hFFFF_FFFF;
-
-    if (mb_pending[0]) begin
+    if (mb_pending[0] && mb0_beats_1 && mb0_beats_2) begin
       arb_valid = 1'b1;
       win_mb    = 2'd0;
-      win_key   = mb0_key;
-    end
-    if (mb_pending[1] && (!arb_valid || (mb1_key < win_key))) begin
+    end else if (mb_pending[1] && mb1_beats_2) begin
       arb_valid = 1'b1;
       win_mb    = 2'd1;
-      win_key   = mb1_key;
-    end
-    if (mb_pending[2] && (!arb_valid || (mb2_key < win_key))) begin
+    end else if (mb_pending[2]) begin
       arb_valid = 1'b1;
       win_mb    = 2'd2;
-      win_key   = mb2_key;
+    end else begin
+      arb_valid = 1'b0;
+      win_mb    = 2'd0;
     end
   end
 
@@ -671,7 +667,14 @@ module can_apb_slave #(
           mb_tx_done_next[2] = 1'b0;
           mb_dropped_next[2] = 1'b0;
         end
-        default: ;
+        default:
+        begin
+          mb_pending_next       = mb_pending;
+          mb_active_next        = mb_active;
+          active_mb_next        = active_mb;
+          mb_tx_done_next       = mb_tx_done;
+          mb_dropped_next       = mb_dropped;
+        end
       endcase
     end
   end
@@ -885,7 +888,6 @@ module can_apb_slave #(
           ADDR_MB2_DATA_LO: mb2_data_lo <= wr_next_data;
           ADDR_MB2_DATA_HI: mb2_data_hi <= wr_next_data;
 
-          default: ;
         endcase
       end
     end
