@@ -76,6 +76,7 @@ end
 
 always@(posedge rclk)
 begin
+  if(!empty)
     r_data <= mem[r_ptr[ADDR_WIDTH-1:0]];
 end
 
@@ -91,8 +92,6 @@ assign empty = (r_g_ptr == sync_w_ptr) ? 1: 0;
 g2b #(.WIDTH(PTR_WIDTH)) u_g2b (.inp(sync_w_ptr),.outp(sync_w_ptr_binary));
 assign fifo_count = sync_w_ptr_binary - r_ptr;
 
-// FULL FOR APB
-sync_multi #(.WIDTH(1)) u_full_sync (.clk(rclk),.rst_n(r_rst_n),.din(full),.dout(r_full));
-
+assign r_full = (fifo_count == DEPTH);
 endmodule
 
