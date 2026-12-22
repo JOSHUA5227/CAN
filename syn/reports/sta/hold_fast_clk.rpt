@@ -1,0 +1,135 @@
+****************************************
+Report : timing
+	-path_type full
+	-delay_type min
+	-nworst 20
+	-slack_lesser_than 0.00
+	-max_paths 20
+	-sort_by slack
+Design : can_controller_top
+Version: S-2021.06-SP2
+Date   : Wed Dec 23 01:04:59 2026
+****************************************
+
+
+  Startpoint: u_can_reset_sync/sync2_reg
+               (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_apb_can_cdc/c_filter0_en_reg
+               (removal check against rising-edge clock can_clk)
+  Path Group: **async_default**
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_can_reset_sync/sync2_reg/CLK (DFFARX1_RVT)            0.00       0.00 r
+  u_can_reset_sync/sync2_reg/Q (DFFARX1_RVT)              0.51       0.51 r
+  u_apb_can_cdc/c_filter0_en_reg/RSTB (DFFARX1_RVT)       0.00       0.51 r
+  data arrival time                                                  0.51
+
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock reconvergence pessimism                           0.00       0.00
+  clock uncertainty                                       0.14       0.14
+  u_apb_can_cdc/c_filter0_en_reg/CLK (DFFARX1_RVT)                   0.14 r
+  library removal time                                    0.39       0.53
+  data required time                                                 0.53
+  ------------------------------------------------------------------------------
+  data required time                                                 0.53
+  data arrival time                                                 -0.51
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.02
+
+
+  Startpoint: u_can_reset_sync/sync2_reg
+               (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_apb_can_cdc/c_sjw_reg[0]
+               (removal check against rising-edge clock can_clk)
+  Path Group: **async_default**
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_can_reset_sync/sync2_reg/CLK (DFFARX1_RVT)            0.00       0.00 r
+  u_can_reset_sync/sync2_reg/Q (DFFARX1_RVT)              0.51       0.51 r
+  u_apb_can_cdc/c_sjw_reg[0]/RSTB (DFFARX1_RVT)           0.00       0.51 r
+  data arrival time                                                  0.51
+
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock reconvergence pessimism                           0.00       0.00
+  clock uncertainty                                       0.14       0.14
+  u_apb_can_cdc/c_sjw_reg[0]/CLK (DFFARX1_RVT)                       0.14 r
+  library removal time                                    0.39       0.53
+  data required time                                                 0.53
+  ------------------------------------------------------------------------------
+  data required time                                                 0.53
+  data arrival time                                                 -0.51
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.02
+
+
+  Startpoint: u_can_reset_sync/sync2_reg
+               (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_apb_can_cdc/c_sjw_reg[1]
+               (removal check against rising-edge clock can_clk)
+  Path Group: **async_default**
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_can_reset_sync/sync2_reg/CLK (DFFARX1_RVT)            0.00       0.00 r
+  u_can_reset_sync/sync2_reg/Q (DFFARX1_RVT)              0.51       0.51 r
+  u_apb_can_cdc/c_sjw_reg[1]/RSTB (DFFARX1_RVT)           0.00       0.51 r
+  data arrival time                                                  0.51
+
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock reconvergence pessimism                           0.00       0.00
+  clock uncertainty                                       0.14       0.14
+  u_apb_can_cdc/c_sjw_reg[1]/CLK (DFFARX1_RVT)                       0.14 r
+  library removal time                                    0.39       0.53
+  data required time                                                 0.53
+  ------------------------------------------------------------------------------
+  data required time                                                 0.53
+  data arrival time                                                 -0.51
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.02
+
+
+  Startpoint: u_can_reset_sync/sync2_reg
+               (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_apb_can_cdc/c_filter1_en_reg
+               (removal check against rising-edge clock can_clk)
+  Path Group: **async_default**
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_can_reset_sync/sync2_reg/CLK (DFFARX1_RVT)            0.00       0.00 r
+  u_can_reset_sync/sync2_reg/Q (DFFARX1_RVT)              0.51       0.51 r
+  u_apb_can_cdc/c_filter1_en_reg/RSTB (DFFARX1_RVT)       0.00       0.51 r
+  data arrival time                                                  0.51
+
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock reconvergence pessimism                           0.00       0.00
+  clock uncertainty                                       0.14       0.14
+  u_apb_can_cdc/c_filter1_en_reg/CLK (DFFARX1_RVT)                   0.14 r
+  library removal time                                    0.39       0.53
+  data required time                                                 0.53
+  ------------------------------------------------------------------------------
+  data required time                                                 0.53
+  data arrival time                                                 -0.51
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.02
+
+
+1

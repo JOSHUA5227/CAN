@@ -1,0 +1,2283 @@
+Warning: Design 'can_controller_top' has '1' unresolved references. For more detailed information, use the "link" command. (UID-341)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 20
+Design : can_controller_top
+Version: S-2021.06-SP4
+Date   : Wed Dec 23 01:03:29 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: ss0p75v25c   Library: saed32rvt_ss0p75v25c
+Wire Load Model Mode: enclosed
+
+  Startpoint: u_can_controller/u_frame_ctrl/byte_idx_reg[1]
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: can_tx (output port clocked by can_clk)
+  Path Group: can_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_controller     8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_can_controller/u_frame_ctrl/byte_idx_reg[1]/CLK (DFFARX1_RVT)
+                                                          0.00 #     0.00 r
+  u_can_controller/u_frame_ctrl/byte_idx_reg[1]/Q (DFFARX1_RVT)
+                                                          0.47       0.47 r
+  u_can_controller/U1103/Y (NAND2X0_RVT)                  0.12       0.59 f
+  u_can_controller/U1105/Y (OA21X1_RVT)                   0.21       0.80 f
+  u_can_controller/U1108/CO (FADDX1_RVT)                  0.24       1.04 f
+  u_can_controller/U1107/S (FADDX1_RVT)                   0.42       1.46 r
+  u_can_controller/U17/Y (INVX0_RVT)                      0.07       1.53 f
+  u_can_controller/U37/Y (AND2X1_RVT)                     0.21       1.74 f
+  u_can_controller/U1137/Y (AOI22X1_RVT)                  0.24       1.99 r
+  u_can_controller/U1139/Y (NAND3X0_RVT)                  0.10       2.09 f
+  u_can_controller/U1144/Y (OA221X1_RVT)                  0.36       2.44 f
+  u_can_controller/U1147/Y (MUX41X1_RVT)                  0.46       2.91 f
+  u_can_controller/U1151/Y (OA22X1_RVT)                   0.27       3.18 f
+  u_can_controller/U1185/Y (AO221X1_RVT)                  0.32       3.49 f
+  u_can_controller/U1209/Y (AO221X1_RVT)                  0.27       3.77 f
+  u_can_controller/U1211/Y (OA22X1_RVT)                   0.25       4.01 f
+  u_can_controller/U1212/Y (AO22X1_RVT)                   0.18       4.19 f
+  u_can_controller/U24/Y (INVX0_RVT)                      0.08       4.27 r
+  u_can_controller/U1238/Y (NAND4X0_RVT)                  0.11       4.39 f
+  u_can_controller/can_tx (can_controller)                0.00       4.39 f
+  can_tx (out)                                            0.00       4.39 f
+  data arrival time                                                  4.39
+
+  clock can_clk (rise edge)                              14.29      14.29
+  clock network delay (ideal)                             0.00      14.29
+  clock uncertainty                                      -0.14      14.14
+  output external delay                                  -7.14       7.00
+  data required time                                                 7.00
+  --------------------------------------------------------------------------
+  data required time                                                 7.00
+  data arrival time                                                 -4.39
+  --------------------------------------------------------------------------
+  slack (MET)                                                        2.61
+
+
+  Startpoint: u_apb_can_cdc/c_prop_seg_reg[0]
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_can_controller/u_bus_monitor/rec_reg[8]
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_controller     8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/c_prop_seg_reg[0]/CLK (DFFARX1_RVT)       0.00 #     0.00 r
+  u_apb_can_cdc/c_prop_seg_reg[0]/Q (DFFARX1_RVT)         0.50       0.50 r
+  u_apb_can_cdc/c_prop_seg[0] (apb_can_cdc)               0.00       0.50 r
+  u_can_controller/prop_seg[0] (can_controller)           0.00       0.50 r
+  u_can_controller/U110/Y (NAND2X0_RVT)                   0.12       0.61 f
+  u_can_controller/U111/Y (INVX0_RVT)                     0.12       0.73 r
+  u_can_controller/U112/S (FADDX1_RVT)                    0.40       1.13 f
+  u_can_controller/intadd_1/U5/S (FADDX1_RVT)             0.49       1.62 r
+  u_can_controller/U114/Y (INVX0_RVT)                     0.11       1.72 f
+  u_can_controller/U119/Y (NAND2X0_RVT)                   0.15       1.88 r
+  u_can_controller/U122/Y (INVX0_RVT)                     0.09       1.96 f
+  u_can_controller/U123/SO (HADDX1_RVT)                   0.27       2.23 f
+  u_can_controller/U124/Y (AO222X1_RVT)                   0.28       2.50 f
+  u_can_controller/U131/Y (OA22X1_RVT)                    0.19       2.69 f
+  u_can_controller/U133/Y (AO22X1_RVT)                    0.16       2.85 f
+  u_can_controller/U139/Y (AO222X1_RVT)                   0.32       3.17 f
+  u_can_controller/U142/Y (OR2X1_RVT)                     0.15       3.32 f
+  u_can_controller/U143/Y (AO22X1_RVT)                    0.15       3.47 f
+  u_can_controller/U185/Y (OA21X1_RVT)                    0.22       3.69 f
+  u_can_controller/U21/Y (NAND3X0_RVT)                    0.23       3.92 r
+  u_can_controller/U186/Y (INVX2_RVT)                     0.19       4.12 f
+  u_can_controller/U187/Y (OA221X1_RVT)                   0.27       4.39 f
+  u_can_controller/U233/Y (AND3X1_RVT)                    0.21       4.61 f
+  u_can_controller/U252/Y (NOR4X0_RVT)                    0.45       5.06 r
+  u_can_controller/U22/Y (INVX0_RVT)                      0.11       5.17 f
+  u_can_controller/U253/Y (AND2X1_RVT)                    0.18       5.35 f
+  u_can_controller/U415/Y (OR2X1_RVT)                     0.18       5.53 f
+  u_can_controller/U416/Y (INVX0_RVT)                     0.07       5.60 r
+  u_can_controller/U417/Y (NAND3X0_RVT)                   0.15       5.74 f
+  u_can_controller/U418/Y (INVX0_RVT)                     0.12       5.87 r
+  u_can_controller/U424/Y (AND3X2_RVT)                    0.29       6.16 r
+  u_can_controller/U835/Y (AO21X1_RVT)                    0.20       6.35 r
+  u_can_controller/U836/Y (XOR2X1_RVT)                    0.37       6.73 f
+  u_can_controller/DP_OP_596J1_135_1305/U10/CO (FADDX1_RVT)
+                                                          0.26       6.99 f
+  u_can_controller/DP_OP_596J1_135_1305/U9/CO (FADDX1_RVT)
+                                                          0.26       7.25 f
+  u_can_controller/DP_OP_596J1_135_1305/U8/CO (FADDX1_RVT)
+                                                          0.26       7.51 f
+  u_can_controller/DP_OP_596J1_135_1305/U7/CO (FADDX1_RVT)
+                                                          0.26       7.76 f
+  u_can_controller/DP_OP_596J1_135_1305/U6/CO (FADDX1_RVT)
+                                                          0.26       8.02 f
+  u_can_controller/DP_OP_596J1_135_1305/U5/CO (FADDX1_RVT)
+                                                          0.26       8.28 f
+  u_can_controller/DP_OP_596J1_135_1305/U4/CO (FADDX1_RVT)
+                                                          0.26       8.53 f
+  u_can_controller/DP_OP_596J1_135_1305/U3/CO (FADDX1_RVT)
+                                                          0.24       8.77 f
+  u_can_controller/U76/Y (XOR2X1_RVT)                     0.26       9.03 r
+  u_can_controller/U961/Y (AO22X1_RVT)                    0.16       9.20 r
+  u_can_controller/u_bus_monitor/rec_reg[8]/D (DFFARX1_RVT)
+                                                          0.00       9.20 r
+  data arrival time                                                  9.20
+
+  clock can_clk (rise edge)                              14.29      14.29
+  clock network delay (ideal)                             0.00      14.29
+  clock uncertainty                                      -0.14      14.14
+  u_can_controller/u_bus_monitor/rec_reg[8]/CLK (DFFARX1_RVT)
+                                                          0.00      14.14 r
+  library setup time                                     -0.18      13.97
+  data required time                                                13.97
+  --------------------------------------------------------------------------
+  data required time                                                13.97
+  data arrival time                                                 -9.20
+  --------------------------------------------------------------------------
+  slack (MET)                                                        4.77
+
+
+  Startpoint: u_apb_can_cdc/c_prop_seg_reg[0]
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_can_controller/u_bus_monitor/rec_reg[7]
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_controller     8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/c_prop_seg_reg[0]/CLK (DFFARX1_RVT)       0.00 #     0.00 r
+  u_apb_can_cdc/c_prop_seg_reg[0]/Q (DFFARX1_RVT)         0.50       0.50 r
+  u_apb_can_cdc/c_prop_seg[0] (apb_can_cdc)               0.00       0.50 r
+  u_can_controller/prop_seg[0] (can_controller)           0.00       0.50 r
+  u_can_controller/U110/Y (NAND2X0_RVT)                   0.12       0.61 f
+  u_can_controller/U111/Y (INVX0_RVT)                     0.12       0.73 r
+  u_can_controller/U112/S (FADDX1_RVT)                    0.40       1.13 f
+  u_can_controller/intadd_1/U5/S (FADDX1_RVT)             0.49       1.62 r
+  u_can_controller/U114/Y (INVX0_RVT)                     0.11       1.72 f
+  u_can_controller/U119/Y (NAND2X0_RVT)                   0.15       1.88 r
+  u_can_controller/U122/Y (INVX0_RVT)                     0.09       1.96 f
+  u_can_controller/U123/SO (HADDX1_RVT)                   0.27       2.23 f
+  u_can_controller/U124/Y (AO222X1_RVT)                   0.28       2.50 f
+  u_can_controller/U131/Y (OA22X1_RVT)                    0.19       2.69 f
+  u_can_controller/U133/Y (AO22X1_RVT)                    0.16       2.85 f
+  u_can_controller/U139/Y (AO222X1_RVT)                   0.32       3.17 f
+  u_can_controller/U142/Y (OR2X1_RVT)                     0.15       3.32 f
+  u_can_controller/U143/Y (AO22X1_RVT)                    0.15       3.47 f
+  u_can_controller/U185/Y (OA21X1_RVT)                    0.22       3.69 f
+  u_can_controller/U21/Y (NAND3X0_RVT)                    0.23       3.92 r
+  u_can_controller/U186/Y (INVX2_RVT)                     0.19       4.12 f
+  u_can_controller/U187/Y (OA221X1_RVT)                   0.27       4.39 f
+  u_can_controller/U233/Y (AND3X1_RVT)                    0.21       4.61 f
+  u_can_controller/U252/Y (NOR4X0_RVT)                    0.45       5.06 r
+  u_can_controller/U22/Y (INVX0_RVT)                      0.11       5.17 f
+  u_can_controller/U253/Y (AND2X1_RVT)                    0.18       5.35 f
+  u_can_controller/U415/Y (OR2X1_RVT)                     0.18       5.53 f
+  u_can_controller/U416/Y (INVX0_RVT)                     0.07       5.60 r
+  u_can_controller/U417/Y (NAND3X0_RVT)                   0.15       5.74 f
+  u_can_controller/U418/Y (INVX0_RVT)                     0.12       5.87 r
+  u_can_controller/U424/Y (AND3X2_RVT)                    0.29       6.16 r
+  u_can_controller/U835/Y (AO21X1_RVT)                    0.20       6.35 r
+  u_can_controller/U836/Y (XOR2X1_RVT)                    0.37       6.73 f
+  u_can_controller/DP_OP_596J1_135_1305/U10/CO (FADDX1_RVT)
+                                                          0.26       6.99 f
+  u_can_controller/DP_OP_596J1_135_1305/U9/CO (FADDX1_RVT)
+                                                          0.26       7.25 f
+  u_can_controller/DP_OP_596J1_135_1305/U8/CO (FADDX1_RVT)
+                                                          0.26       7.51 f
+  u_can_controller/DP_OP_596J1_135_1305/U7/CO (FADDX1_RVT)
+                                                          0.26       7.76 f
+  u_can_controller/DP_OP_596J1_135_1305/U6/CO (FADDX1_RVT)
+                                                          0.26       8.02 f
+  u_can_controller/DP_OP_596J1_135_1305/U5/CO (FADDX1_RVT)
+                                                          0.26       8.28 f
+  u_can_controller/DP_OP_596J1_135_1305/U4/CO (FADDX1_RVT)
+                                                          0.26       8.53 f
+  u_can_controller/DP_OP_596J1_135_1305/U3/S (FADDX1_RVT)
+                                                          0.31       8.84 f
+  u_can_controller/U959/Y (AO21X1_RVT)                    0.23       9.08 f
+  u_can_controller/u_bus_monitor/rec_reg[7]/D (DFFARX1_RVT)
+                                                          0.00       9.08 f
+  data arrival time                                                  9.08
+
+  clock can_clk (rise edge)                              14.29      14.29
+  clock network delay (ideal)                             0.00      14.29
+  clock uncertainty                                      -0.14      14.14
+  u_can_controller/u_bus_monitor/rec_reg[7]/CLK (DFFARX1_RVT)
+                                                          0.00      14.14 r
+  library setup time                                     -0.21      13.93
+  data required time                                                13.93
+  --------------------------------------------------------------------------
+  data required time                                                13.93
+  data arrival time                                                 -9.08
+  --------------------------------------------------------------------------
+  slack (MET)                                                        4.85
+
+
+  Startpoint: u_apb_can_cdc/c_prop_seg_reg[0]
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_can_controller/u_bus_monitor/rec_reg[6]
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_controller     8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/c_prop_seg_reg[0]/CLK (DFFARX1_RVT)       0.00 #     0.00 r
+  u_apb_can_cdc/c_prop_seg_reg[0]/Q (DFFARX1_RVT)         0.50       0.50 r
+  u_apb_can_cdc/c_prop_seg[0] (apb_can_cdc)               0.00       0.50 r
+  u_can_controller/prop_seg[0] (can_controller)           0.00       0.50 r
+  u_can_controller/U110/Y (NAND2X0_RVT)                   0.12       0.61 f
+  u_can_controller/U111/Y (INVX0_RVT)                     0.12       0.73 r
+  u_can_controller/U112/S (FADDX1_RVT)                    0.40       1.13 f
+  u_can_controller/intadd_1/U5/S (FADDX1_RVT)             0.49       1.62 r
+  u_can_controller/U114/Y (INVX0_RVT)                     0.11       1.72 f
+  u_can_controller/U119/Y (NAND2X0_RVT)                   0.15       1.88 r
+  u_can_controller/U122/Y (INVX0_RVT)                     0.09       1.96 f
+  u_can_controller/U123/SO (HADDX1_RVT)                   0.27       2.23 f
+  u_can_controller/U124/Y (AO222X1_RVT)                   0.28       2.50 f
+  u_can_controller/U131/Y (OA22X1_RVT)                    0.19       2.69 f
+  u_can_controller/U133/Y (AO22X1_RVT)                    0.16       2.85 f
+  u_can_controller/U139/Y (AO222X1_RVT)                   0.32       3.17 f
+  u_can_controller/U142/Y (OR2X1_RVT)                     0.15       3.32 f
+  u_can_controller/U143/Y (AO22X1_RVT)                    0.15       3.47 f
+  u_can_controller/U185/Y (OA21X1_RVT)                    0.22       3.69 f
+  u_can_controller/U21/Y (NAND3X0_RVT)                    0.23       3.92 r
+  u_can_controller/U186/Y (INVX2_RVT)                     0.19       4.12 f
+  u_can_controller/U187/Y (OA221X1_RVT)                   0.27       4.39 f
+  u_can_controller/U233/Y (AND3X1_RVT)                    0.21       4.61 f
+  u_can_controller/U252/Y (NOR4X0_RVT)                    0.45       5.06 r
+  u_can_controller/U22/Y (INVX0_RVT)                      0.11       5.17 f
+  u_can_controller/U253/Y (AND2X1_RVT)                    0.18       5.35 f
+  u_can_controller/U415/Y (OR2X1_RVT)                     0.18       5.53 f
+  u_can_controller/U416/Y (INVX0_RVT)                     0.07       5.60 r
+  u_can_controller/U417/Y (NAND3X0_RVT)                   0.15       5.74 f
+  u_can_controller/U418/Y (INVX0_RVT)                     0.12       5.87 r
+  u_can_controller/U424/Y (AND3X2_RVT)                    0.29       6.16 r
+  u_can_controller/U835/Y (AO21X1_RVT)                    0.20       6.35 r
+  u_can_controller/U836/Y (XOR2X1_RVT)                    0.37       6.73 f
+  u_can_controller/DP_OP_596J1_135_1305/U10/CO (FADDX1_RVT)
+                                                          0.26       6.99 f
+  u_can_controller/DP_OP_596J1_135_1305/U9/CO (FADDX1_RVT)
+                                                          0.26       7.25 f
+  u_can_controller/DP_OP_596J1_135_1305/U8/CO (FADDX1_RVT)
+                                                          0.26       7.51 f
+  u_can_controller/DP_OP_596J1_135_1305/U7/CO (FADDX1_RVT)
+                                                          0.26       7.76 f
+  u_can_controller/DP_OP_596J1_135_1305/U6/CO (FADDX1_RVT)
+                                                          0.26       8.02 f
+  u_can_controller/DP_OP_596J1_135_1305/U5/CO (FADDX1_RVT)
+                                                          0.26       8.28 f
+  u_can_controller/DP_OP_596J1_135_1305/U4/S (FADDX1_RVT)
+                                                          0.31       8.59 f
+  u_can_controller/U953/Y (AO21X1_RVT)                    0.23       8.82 f
+  u_can_controller/u_bus_monitor/rec_reg[6]/D (DFFARX1_RVT)
+                                                          0.00       8.82 f
+  data arrival time                                                  8.82
+
+  clock can_clk (rise edge)                              14.29      14.29
+  clock network delay (ideal)                             0.00      14.29
+  clock uncertainty                                      -0.14      14.14
+  u_can_controller/u_bus_monitor/rec_reg[6]/CLK (DFFARX1_RVT)
+                                                          0.00      14.14 r
+  library setup time                                     -0.21      13.93
+  data required time                                                13.93
+  --------------------------------------------------------------------------
+  data required time                                                13.93
+  data arrival time                                                 -8.82
+  --------------------------------------------------------------------------
+  slack (MET)                                                        5.11
+
+
+  Startpoint: u_apb_can_cdc/c_prop_seg_reg[0]
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_can_controller/u_bus_monitor/rec_reg[5]
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_controller     8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/c_prop_seg_reg[0]/CLK (DFFARX1_RVT)       0.00 #     0.00 r
+  u_apb_can_cdc/c_prop_seg_reg[0]/Q (DFFARX1_RVT)         0.50       0.50 r
+  u_apb_can_cdc/c_prop_seg[0] (apb_can_cdc)               0.00       0.50 r
+  u_can_controller/prop_seg[0] (can_controller)           0.00       0.50 r
+  u_can_controller/U110/Y (NAND2X0_RVT)                   0.12       0.61 f
+  u_can_controller/U111/Y (INVX0_RVT)                     0.12       0.73 r
+  u_can_controller/U112/S (FADDX1_RVT)                    0.40       1.13 f
+  u_can_controller/intadd_1/U5/S (FADDX1_RVT)             0.49       1.62 r
+  u_can_controller/U114/Y (INVX0_RVT)                     0.11       1.72 f
+  u_can_controller/U119/Y (NAND2X0_RVT)                   0.15       1.88 r
+  u_can_controller/U122/Y (INVX0_RVT)                     0.09       1.96 f
+  u_can_controller/U123/SO (HADDX1_RVT)                   0.27       2.23 f
+  u_can_controller/U124/Y (AO222X1_RVT)                   0.28       2.50 f
+  u_can_controller/U131/Y (OA22X1_RVT)                    0.19       2.69 f
+  u_can_controller/U133/Y (AO22X1_RVT)                    0.16       2.85 f
+  u_can_controller/U139/Y (AO222X1_RVT)                   0.32       3.17 f
+  u_can_controller/U142/Y (OR2X1_RVT)                     0.15       3.32 f
+  u_can_controller/U143/Y (AO22X1_RVT)                    0.15       3.47 f
+  u_can_controller/U185/Y (OA21X1_RVT)                    0.22       3.69 f
+  u_can_controller/U21/Y (NAND3X0_RVT)                    0.23       3.92 r
+  u_can_controller/U186/Y (INVX2_RVT)                     0.19       4.12 f
+  u_can_controller/U187/Y (OA221X1_RVT)                   0.27       4.39 f
+  u_can_controller/U233/Y (AND3X1_RVT)                    0.21       4.61 f
+  u_can_controller/U252/Y (NOR4X0_RVT)                    0.45       5.06 r
+  u_can_controller/U22/Y (INVX0_RVT)                      0.11       5.17 f
+  u_can_controller/U253/Y (AND2X1_RVT)                    0.18       5.35 f
+  u_can_controller/U415/Y (OR2X1_RVT)                     0.18       5.53 f
+  u_can_controller/U416/Y (INVX0_RVT)                     0.07       5.60 r
+  u_can_controller/U417/Y (NAND3X0_RVT)                   0.15       5.74 f
+  u_can_controller/U418/Y (INVX0_RVT)                     0.12       5.87 r
+  u_can_controller/U424/Y (AND3X2_RVT)                    0.29       6.16 r
+  u_can_controller/U835/Y (AO21X1_RVT)                    0.20       6.35 r
+  u_can_controller/U836/Y (XOR2X1_RVT)                    0.37       6.73 f
+  u_can_controller/DP_OP_596J1_135_1305/U10/CO (FADDX1_RVT)
+                                                          0.26       6.99 f
+  u_can_controller/DP_OP_596J1_135_1305/U9/CO (FADDX1_RVT)
+                                                          0.26       7.25 f
+  u_can_controller/DP_OP_596J1_135_1305/U8/CO (FADDX1_RVT)
+                                                          0.26       7.51 f
+  u_can_controller/DP_OP_596J1_135_1305/U7/CO (FADDX1_RVT)
+                                                          0.26       7.76 f
+  u_can_controller/DP_OP_596J1_135_1305/U6/CO (FADDX1_RVT)
+                                                          0.26       8.02 f
+  u_can_controller/DP_OP_596J1_135_1305/U5/S (FADDX1_RVT)
+                                                          0.31       8.33 f
+  u_can_controller/U951/Y (AO21X1_RVT)                    0.23       8.56 f
+  u_can_controller/u_bus_monitor/rec_reg[5]/D (DFFARX1_RVT)
+                                                          0.00       8.56 f
+  data arrival time                                                  8.56
+
+  clock can_clk (rise edge)                              14.29      14.29
+  clock network delay (ideal)                             0.00      14.29
+  clock uncertainty                                      -0.14      14.14
+  u_can_controller/u_bus_monitor/rec_reg[5]/CLK (DFFARX1_RVT)
+                                                          0.00      14.14 r
+  library setup time                                     -0.21      13.93
+  data required time                                                13.93
+  --------------------------------------------------------------------------
+  data required time                                                13.93
+  data arrival time                                                 -8.56
+  --------------------------------------------------------------------------
+  slack (MET)                                                        5.37
+
+
+  Startpoint: u_apb_can_cdc/c_prop_seg_reg[0]
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_can_controller/u_bus_monitor/tec_reg[8]
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_controller     8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/c_prop_seg_reg[0]/CLK (DFFARX1_RVT)       0.00 #     0.00 r
+  u_apb_can_cdc/c_prop_seg_reg[0]/Q (DFFARX1_RVT)         0.50       0.50 r
+  u_apb_can_cdc/c_prop_seg[0] (apb_can_cdc)               0.00       0.50 r
+  u_can_controller/prop_seg[0] (can_controller)           0.00       0.50 r
+  u_can_controller/U110/Y (NAND2X0_RVT)                   0.12       0.61 f
+  u_can_controller/U111/Y (INVX0_RVT)                     0.12       0.73 r
+  u_can_controller/U112/S (FADDX1_RVT)                    0.40       1.13 f
+  u_can_controller/intadd_1/U5/S (FADDX1_RVT)             0.49       1.62 r
+  u_can_controller/U114/Y (INVX0_RVT)                     0.11       1.72 f
+  u_can_controller/U119/Y (NAND2X0_RVT)                   0.15       1.88 r
+  u_can_controller/U122/Y (INVX0_RVT)                     0.09       1.96 f
+  u_can_controller/U123/SO (HADDX1_RVT)                   0.27       2.23 f
+  u_can_controller/U124/Y (AO222X1_RVT)                   0.28       2.50 f
+  u_can_controller/U131/Y (OA22X1_RVT)                    0.19       2.69 f
+  u_can_controller/U133/Y (AO22X1_RVT)                    0.16       2.85 f
+  u_can_controller/U139/Y (AO222X1_RVT)                   0.32       3.17 f
+  u_can_controller/U142/Y (OR2X1_RVT)                     0.15       3.32 f
+  u_can_controller/U143/Y (AO22X1_RVT)                    0.15       3.47 f
+  u_can_controller/U185/Y (OA21X1_RVT)                    0.22       3.69 f
+  u_can_controller/U21/Y (NAND3X0_RVT)                    0.23       3.92 r
+  u_can_controller/U186/Y (INVX2_RVT)                     0.19       4.12 f
+  u_can_controller/U187/Y (OA221X1_RVT)                   0.27       4.39 f
+  u_can_controller/U233/Y (AND3X1_RVT)                    0.21       4.61 f
+  u_can_controller/U252/Y (NOR4X0_RVT)                    0.45       5.06 r
+  u_can_controller/U22/Y (INVX0_RVT)                      0.11       5.17 f
+  u_can_controller/U253/Y (AND2X1_RVT)                    0.18       5.35 f
+  u_can_controller/U261/Y (NOR4X0_RVT)                    0.40       5.75 r
+  u_can_controller/U266/Y (AND2X2_RVT)                    0.23       5.98 r
+  u_can_controller/U896/Y (AND2X1_RVT)                    0.19       6.16 r
+  u_can_controller/DP_OP_568J1_132_1049/U9/CO (FADDX1_RVT)
+                                                          0.24       6.41 r
+  u_can_controller/DP_OP_568J1_132_1049/U8/CO (FADDX1_RVT)
+                                                          0.26       6.67 r
+  u_can_controller/DP_OP_568J1_132_1049/U7/CO (FADDX1_RVT)
+                                                          0.26       6.93 r
+  u_can_controller/DP_OP_568J1_132_1049/U6/CO (FADDX1_RVT)
+                                                          0.26       7.19 r
+  u_can_controller/DP_OP_568J1_132_1049/U5/CO (FADDX1_RVT)
+                                                          0.26       7.45 r
+  u_can_controller/DP_OP_568J1_132_1049/U4/CO (FADDX1_RVT)
+                                                          0.26       7.71 r
+  u_can_controller/DP_OP_568J1_132_1049/U3/CO (FADDX1_RVT)
+                                                          0.25       7.96 r
+  u_can_controller/U822/Y (XNOR2X1_RVT)                   0.27       8.23 f
+  u_can_controller/U85/Y (OAI21X1_RVT)                    0.34       8.57 r
+  u_can_controller/u_bus_monitor/tec_reg[8]/D (DFFARX1_RVT)
+                                                          0.00       8.57 r
+  data arrival time                                                  8.57
+
+  clock can_clk (rise edge)                              14.29      14.29
+  clock network delay (ideal)                             0.00      14.29
+  clock uncertainty                                      -0.14      14.14
+  u_can_controller/u_bus_monitor/tec_reg[8]/CLK (DFFARX1_RVT)
+                                                          0.00      14.14 r
+  library setup time                                     -0.17      13.97
+  data required time                                                13.97
+  --------------------------------------------------------------------------
+  data required time                                                13.97
+  data arrival time                                                 -8.57
+  --------------------------------------------------------------------------
+  slack (MET)                                                        5.40
+
+
+  Startpoint: u_apb_can_cdc/c_prop_seg_reg[0]
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_can_controller/u_bus_monitor/tec_reg[7]
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_controller     8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/c_prop_seg_reg[0]/CLK (DFFARX1_RVT)       0.00 #     0.00 r
+  u_apb_can_cdc/c_prop_seg_reg[0]/Q (DFFARX1_RVT)         0.50       0.50 r
+  u_apb_can_cdc/c_prop_seg[0] (apb_can_cdc)               0.00       0.50 r
+  u_can_controller/prop_seg[0] (can_controller)           0.00       0.50 r
+  u_can_controller/U110/Y (NAND2X0_RVT)                   0.12       0.61 f
+  u_can_controller/U111/Y (INVX0_RVT)                     0.12       0.73 r
+  u_can_controller/U112/S (FADDX1_RVT)                    0.40       1.13 f
+  u_can_controller/intadd_1/U5/S (FADDX1_RVT)             0.49       1.62 r
+  u_can_controller/U114/Y (INVX0_RVT)                     0.11       1.72 f
+  u_can_controller/U119/Y (NAND2X0_RVT)                   0.15       1.88 r
+  u_can_controller/U122/Y (INVX0_RVT)                     0.09       1.96 f
+  u_can_controller/U123/SO (HADDX1_RVT)                   0.27       2.23 f
+  u_can_controller/U124/Y (AO222X1_RVT)                   0.28       2.50 f
+  u_can_controller/U131/Y (OA22X1_RVT)                    0.19       2.69 f
+  u_can_controller/U133/Y (AO22X1_RVT)                    0.16       2.85 f
+  u_can_controller/U139/Y (AO222X1_RVT)                   0.32       3.17 f
+  u_can_controller/U142/Y (OR2X1_RVT)                     0.15       3.32 f
+  u_can_controller/U143/Y (AO22X1_RVT)                    0.15       3.47 f
+  u_can_controller/U185/Y (OA21X1_RVT)                    0.22       3.69 f
+  u_can_controller/U21/Y (NAND3X0_RVT)                    0.23       3.92 r
+  u_can_controller/U186/Y (INVX2_RVT)                     0.19       4.12 f
+  u_can_controller/U187/Y (OA221X1_RVT)                   0.27       4.39 f
+  u_can_controller/U233/Y (AND3X1_RVT)                    0.21       4.61 f
+  u_can_controller/U252/Y (NOR4X0_RVT)                    0.45       5.06 r
+  u_can_controller/U22/Y (INVX0_RVT)                      0.11       5.17 f
+  u_can_controller/U253/Y (AND2X1_RVT)                    0.18       5.35 f
+  u_can_controller/U261/Y (NOR4X0_RVT)                    0.40       5.75 r
+  u_can_controller/U266/Y (AND2X2_RVT)                    0.23       5.98 r
+  u_can_controller/U896/Y (AND2X1_RVT)                    0.19       6.16 r
+  u_can_controller/DP_OP_568J1_132_1049/U9/CO (FADDX1_RVT)
+                                                          0.24       6.41 r
+  u_can_controller/DP_OP_568J1_132_1049/U8/CO (FADDX1_RVT)
+                                                          0.26       6.67 r
+  u_can_controller/DP_OP_568J1_132_1049/U7/CO (FADDX1_RVT)
+                                                          0.26       6.93 r
+  u_can_controller/DP_OP_568J1_132_1049/U6/CO (FADDX1_RVT)
+                                                          0.26       7.19 r
+  u_can_controller/DP_OP_568J1_132_1049/U5/CO (FADDX1_RVT)
+                                                          0.26       7.45 r
+  u_can_controller/DP_OP_568J1_132_1049/U4/CO (FADDX1_RVT)
+                                                          0.26       7.71 r
+  u_can_controller/DP_OP_568J1_132_1049/U3/S (FADDX1_RVT)
+                                                          0.37       8.09 f
+  u_can_controller/U817/Y (INVX0_RVT)                     0.09       8.17 r
+  u_can_controller/U820/Y (OAI21X1_RVT)                   0.26       8.44 f
+  u_can_controller/u_bus_monitor/tec_reg[7]/D (DFFARX1_RVT)
+                                                          0.00       8.44 f
+  data arrival time                                                  8.44
+
+  clock can_clk (rise edge)                              14.29      14.29
+  clock network delay (ideal)                             0.00      14.29
+  clock uncertainty                                      -0.14      14.14
+  u_can_controller/u_bus_monitor/tec_reg[7]/CLK (DFFARX1_RVT)
+                                                          0.00      14.14 r
+  library setup time                                     -0.22      13.92
+  data required time                                                13.92
+  --------------------------------------------------------------------------
+  data required time                                                13.92
+  data arrival time                                                 -8.44
+  --------------------------------------------------------------------------
+  slack (MET)                                                        5.49
+
+
+  Startpoint: u_apb_can_cdc/c_prop_seg_reg[0]
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_can_controller/u_bus_monitor/rec_reg[4]
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_controller     8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/c_prop_seg_reg[0]/CLK (DFFARX1_RVT)       0.00 #     0.00 r
+  u_apb_can_cdc/c_prop_seg_reg[0]/Q (DFFARX1_RVT)         0.50       0.50 r
+  u_apb_can_cdc/c_prop_seg[0] (apb_can_cdc)               0.00       0.50 r
+  u_can_controller/prop_seg[0] (can_controller)           0.00       0.50 r
+  u_can_controller/U110/Y (NAND2X0_RVT)                   0.12       0.61 f
+  u_can_controller/U111/Y (INVX0_RVT)                     0.12       0.73 r
+  u_can_controller/U112/S (FADDX1_RVT)                    0.40       1.13 f
+  u_can_controller/intadd_1/U5/S (FADDX1_RVT)             0.49       1.62 r
+  u_can_controller/U114/Y (INVX0_RVT)                     0.11       1.72 f
+  u_can_controller/U119/Y (NAND2X0_RVT)                   0.15       1.88 r
+  u_can_controller/U122/Y (INVX0_RVT)                     0.09       1.96 f
+  u_can_controller/U123/SO (HADDX1_RVT)                   0.27       2.23 f
+  u_can_controller/U124/Y (AO222X1_RVT)                   0.28       2.50 f
+  u_can_controller/U131/Y (OA22X1_RVT)                    0.19       2.69 f
+  u_can_controller/U133/Y (AO22X1_RVT)                    0.16       2.85 f
+  u_can_controller/U139/Y (AO222X1_RVT)                   0.32       3.17 f
+  u_can_controller/U142/Y (OR2X1_RVT)                     0.15       3.32 f
+  u_can_controller/U143/Y (AO22X1_RVT)                    0.15       3.47 f
+  u_can_controller/U185/Y (OA21X1_RVT)                    0.22       3.69 f
+  u_can_controller/U21/Y (NAND3X0_RVT)                    0.23       3.92 r
+  u_can_controller/U186/Y (INVX2_RVT)                     0.19       4.12 f
+  u_can_controller/U187/Y (OA221X1_RVT)                   0.27       4.39 f
+  u_can_controller/U233/Y (AND3X1_RVT)                    0.21       4.61 f
+  u_can_controller/U252/Y (NOR4X0_RVT)                    0.45       5.06 r
+  u_can_controller/U22/Y (INVX0_RVT)                      0.11       5.17 f
+  u_can_controller/U253/Y (AND2X1_RVT)                    0.18       5.35 f
+  u_can_controller/U415/Y (OR2X1_RVT)                     0.18       5.53 f
+  u_can_controller/U416/Y (INVX0_RVT)                     0.07       5.60 r
+  u_can_controller/U417/Y (NAND3X0_RVT)                   0.15       5.74 f
+  u_can_controller/U418/Y (INVX0_RVT)                     0.12       5.87 r
+  u_can_controller/U424/Y (AND3X2_RVT)                    0.29       6.16 r
+  u_can_controller/U835/Y (AO21X1_RVT)                    0.20       6.35 r
+  u_can_controller/U836/Y (XOR2X1_RVT)                    0.37       6.73 f
+  u_can_controller/DP_OP_596J1_135_1305/U10/CO (FADDX1_RVT)
+                                                          0.26       6.99 f
+  u_can_controller/DP_OP_596J1_135_1305/U9/CO (FADDX1_RVT)
+                                                          0.26       7.25 f
+  u_can_controller/DP_OP_596J1_135_1305/U8/CO (FADDX1_RVT)
+                                                          0.26       7.51 f
+  u_can_controller/DP_OP_596J1_135_1305/U7/CO (FADDX1_RVT)
+                                                          0.26       7.76 f
+  u_can_controller/DP_OP_596J1_135_1305/U6/S (FADDX1_RVT)
+                                                          0.31       8.07 f
+  u_can_controller/U949/Y (AO21X1_RVT)                    0.23       8.30 f
+  u_can_controller/u_bus_monitor/rec_reg[4]/D (DFFARX1_RVT)
+                                                          0.00       8.30 f
+  data arrival time                                                  8.30
+
+  clock can_clk (rise edge)                              14.29      14.29
+  clock network delay (ideal)                             0.00      14.29
+  clock uncertainty                                      -0.14      14.14
+  u_can_controller/u_bus_monitor/rec_reg[4]/CLK (DFFARX1_RVT)
+                                                          0.00      14.14 r
+  library setup time                                     -0.21      13.93
+  data required time                                                13.93
+  --------------------------------------------------------------------------
+  data required time                                                13.93
+  data arrival time                                                 -8.30
+  --------------------------------------------------------------------------
+  slack (MET)                                                        5.63
+
+
+  Startpoint: u_apb_can_cdc/c_prop_seg_reg[0]
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_can_controller/u_bus_monitor/tec_reg[6]
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_controller     8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/c_prop_seg_reg[0]/CLK (DFFARX1_RVT)       0.00 #     0.00 r
+  u_apb_can_cdc/c_prop_seg_reg[0]/Q (DFFARX1_RVT)         0.50       0.50 r
+  u_apb_can_cdc/c_prop_seg[0] (apb_can_cdc)               0.00       0.50 r
+  u_can_controller/prop_seg[0] (can_controller)           0.00       0.50 r
+  u_can_controller/U110/Y (NAND2X0_RVT)                   0.12       0.61 f
+  u_can_controller/U111/Y (INVX0_RVT)                     0.12       0.73 r
+  u_can_controller/U112/S (FADDX1_RVT)                    0.40       1.13 f
+  u_can_controller/intadd_1/U5/S (FADDX1_RVT)             0.49       1.62 r
+  u_can_controller/U114/Y (INVX0_RVT)                     0.11       1.72 f
+  u_can_controller/U119/Y (NAND2X0_RVT)                   0.15       1.88 r
+  u_can_controller/U122/Y (INVX0_RVT)                     0.09       1.96 f
+  u_can_controller/U123/SO (HADDX1_RVT)                   0.27       2.23 f
+  u_can_controller/U124/Y (AO222X1_RVT)                   0.28       2.50 f
+  u_can_controller/U131/Y (OA22X1_RVT)                    0.19       2.69 f
+  u_can_controller/U133/Y (AO22X1_RVT)                    0.16       2.85 f
+  u_can_controller/U139/Y (AO222X1_RVT)                   0.32       3.17 f
+  u_can_controller/U142/Y (OR2X1_RVT)                     0.15       3.32 f
+  u_can_controller/U143/Y (AO22X1_RVT)                    0.15       3.47 f
+  u_can_controller/U185/Y (OA21X1_RVT)                    0.22       3.69 f
+  u_can_controller/U21/Y (NAND3X0_RVT)                    0.23       3.92 r
+  u_can_controller/U186/Y (INVX2_RVT)                     0.19       4.12 f
+  u_can_controller/U187/Y (OA221X1_RVT)                   0.27       4.39 f
+  u_can_controller/U233/Y (AND3X1_RVT)                    0.21       4.61 f
+  u_can_controller/U252/Y (NOR4X0_RVT)                    0.45       5.06 r
+  u_can_controller/U22/Y (INVX0_RVT)                      0.11       5.17 f
+  u_can_controller/U253/Y (AND2X1_RVT)                    0.18       5.35 f
+  u_can_controller/U261/Y (NOR4X0_RVT)                    0.40       5.75 r
+  u_can_controller/U266/Y (AND2X2_RVT)                    0.23       5.98 r
+  u_can_controller/U896/Y (AND2X1_RVT)                    0.19       6.16 r
+  u_can_controller/DP_OP_568J1_132_1049/U9/CO (FADDX1_RVT)
+                                                          0.24       6.41 r
+  u_can_controller/DP_OP_568J1_132_1049/U8/CO (FADDX1_RVT)
+                                                          0.26       6.67 r
+  u_can_controller/DP_OP_568J1_132_1049/U7/CO (FADDX1_RVT)
+                                                          0.26       6.93 r
+  u_can_controller/DP_OP_568J1_132_1049/U6/CO (FADDX1_RVT)
+                                                          0.26       7.19 r
+  u_can_controller/DP_OP_568J1_132_1049/U5/CO (FADDX1_RVT)
+                                                          0.26       7.45 r
+  u_can_controller/DP_OP_568J1_132_1049/U4/S (FADDX1_RVT)
+                                                          0.37       7.83 f
+  u_can_controller/U75/Y (INVX0_RVT)                      0.09       7.91 r
+  u_can_controller/U816/Y (OAI21X1_RVT)                   0.26       8.18 f
+  u_can_controller/u_bus_monitor/tec_reg[6]/D (DFFARX1_RVT)
+                                                          0.00       8.18 f
+  data arrival time                                                  8.18
+
+  clock can_clk (rise edge)                              14.29      14.29
+  clock network delay (ideal)                             0.00      14.29
+  clock uncertainty                                      -0.14      14.14
+  u_can_controller/u_bus_monitor/tec_reg[6]/CLK (DFFARX1_RVT)
+                                                          0.00      14.14 r
+  library setup time                                     -0.22      13.92
+  data required time                                                13.92
+  --------------------------------------------------------------------------
+  data required time                                                13.92
+  data arrival time                                                 -8.18
+  --------------------------------------------------------------------------
+  slack (MET)                                                        5.75
+
+
+  Startpoint: u_apb_can_cdc/c_prop_seg_reg[0]
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_can_controller/u_bus_monitor/rec_reg[3]
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_controller     8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/c_prop_seg_reg[0]/CLK (DFFARX1_RVT)       0.00 #     0.00 r
+  u_apb_can_cdc/c_prop_seg_reg[0]/Q (DFFARX1_RVT)         0.50       0.50 r
+  u_apb_can_cdc/c_prop_seg[0] (apb_can_cdc)               0.00       0.50 r
+  u_can_controller/prop_seg[0] (can_controller)           0.00       0.50 r
+  u_can_controller/U110/Y (NAND2X0_RVT)                   0.12       0.61 f
+  u_can_controller/U111/Y (INVX0_RVT)                     0.12       0.73 r
+  u_can_controller/U112/S (FADDX1_RVT)                    0.40       1.13 f
+  u_can_controller/intadd_1/U5/S (FADDX1_RVT)             0.49       1.62 r
+  u_can_controller/U114/Y (INVX0_RVT)                     0.11       1.72 f
+  u_can_controller/U119/Y (NAND2X0_RVT)                   0.15       1.88 r
+  u_can_controller/U122/Y (INVX0_RVT)                     0.09       1.96 f
+  u_can_controller/U123/SO (HADDX1_RVT)                   0.27       2.23 f
+  u_can_controller/U124/Y (AO222X1_RVT)                   0.28       2.50 f
+  u_can_controller/U131/Y (OA22X1_RVT)                    0.19       2.69 f
+  u_can_controller/U133/Y (AO22X1_RVT)                    0.16       2.85 f
+  u_can_controller/U139/Y (AO222X1_RVT)                   0.32       3.17 f
+  u_can_controller/U142/Y (OR2X1_RVT)                     0.15       3.32 f
+  u_can_controller/U143/Y (AO22X1_RVT)                    0.15       3.47 f
+  u_can_controller/U185/Y (OA21X1_RVT)                    0.22       3.69 f
+  u_can_controller/U21/Y (NAND3X0_RVT)                    0.23       3.92 r
+  u_can_controller/U186/Y (INVX2_RVT)                     0.19       4.12 f
+  u_can_controller/U187/Y (OA221X1_RVT)                   0.27       4.39 f
+  u_can_controller/U233/Y (AND3X1_RVT)                    0.21       4.61 f
+  u_can_controller/U252/Y (NOR4X0_RVT)                    0.45       5.06 r
+  u_can_controller/U22/Y (INVX0_RVT)                      0.11       5.17 f
+  u_can_controller/U253/Y (AND2X1_RVT)                    0.18       5.35 f
+  u_can_controller/U415/Y (OR2X1_RVT)                     0.18       5.53 f
+  u_can_controller/U416/Y (INVX0_RVT)                     0.07       5.60 r
+  u_can_controller/U417/Y (NAND3X0_RVT)                   0.15       5.74 f
+  u_can_controller/U418/Y (INVX0_RVT)                     0.12       5.87 r
+  u_can_controller/U424/Y (AND3X2_RVT)                    0.29       6.16 r
+  u_can_controller/U835/Y (AO21X1_RVT)                    0.20       6.35 r
+  u_can_controller/U836/Y (XOR2X1_RVT)                    0.37       6.73 f
+  u_can_controller/DP_OP_596J1_135_1305/U10/CO (FADDX1_RVT)
+                                                          0.26       6.99 f
+  u_can_controller/DP_OP_596J1_135_1305/U9/CO (FADDX1_RVT)
+                                                          0.26       7.25 f
+  u_can_controller/DP_OP_596J1_135_1305/U8/CO (FADDX1_RVT)
+                                                          0.26       7.51 f
+  u_can_controller/DP_OP_596J1_135_1305/U7/S (FADDX1_RVT)
+                                                          0.31       7.81 f
+  u_can_controller/U947/Y (AO21X1_RVT)                    0.23       8.05 f
+  u_can_controller/u_bus_monitor/rec_reg[3]/D (DFFARX1_RVT)
+                                                          0.00       8.05 f
+  data arrival time                                                  8.05
+
+  clock can_clk (rise edge)                              14.29      14.29
+  clock network delay (ideal)                             0.00      14.29
+  clock uncertainty                                      -0.14      14.14
+  u_can_controller/u_bus_monitor/rec_reg[3]/CLK (DFFARX1_RVT)
+                                                          0.00      14.14 r
+  library setup time                                     -0.21      13.93
+  data required time                                                13.93
+  --------------------------------------------------------------------------
+  data required time                                                13.93
+  data arrival time                                                 -8.05
+  --------------------------------------------------------------------------
+  slack (MET)                                                        5.88
+
+
+  Startpoint: u_apb_can_cdc/c_prop_seg_reg[0]
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_can_controller/u_bus_monitor/tec_reg[5]
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_controller     8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/c_prop_seg_reg[0]/CLK (DFFARX1_RVT)       0.00 #     0.00 r
+  u_apb_can_cdc/c_prop_seg_reg[0]/Q (DFFARX1_RVT)         0.50       0.50 r
+  u_apb_can_cdc/c_prop_seg[0] (apb_can_cdc)               0.00       0.50 r
+  u_can_controller/prop_seg[0] (can_controller)           0.00       0.50 r
+  u_can_controller/U110/Y (NAND2X0_RVT)                   0.12       0.61 f
+  u_can_controller/U111/Y (INVX0_RVT)                     0.12       0.73 r
+  u_can_controller/U112/S (FADDX1_RVT)                    0.40       1.13 f
+  u_can_controller/intadd_1/U5/S (FADDX1_RVT)             0.49       1.62 r
+  u_can_controller/U114/Y (INVX0_RVT)                     0.11       1.72 f
+  u_can_controller/U119/Y (NAND2X0_RVT)                   0.15       1.88 r
+  u_can_controller/U122/Y (INVX0_RVT)                     0.09       1.96 f
+  u_can_controller/U123/SO (HADDX1_RVT)                   0.27       2.23 f
+  u_can_controller/U124/Y (AO222X1_RVT)                   0.28       2.50 f
+  u_can_controller/U131/Y (OA22X1_RVT)                    0.19       2.69 f
+  u_can_controller/U133/Y (AO22X1_RVT)                    0.16       2.85 f
+  u_can_controller/U139/Y (AO222X1_RVT)                   0.32       3.17 f
+  u_can_controller/U142/Y (OR2X1_RVT)                     0.15       3.32 f
+  u_can_controller/U143/Y (AO22X1_RVT)                    0.15       3.47 f
+  u_can_controller/U185/Y (OA21X1_RVT)                    0.22       3.69 f
+  u_can_controller/U21/Y (NAND3X0_RVT)                    0.23       3.92 r
+  u_can_controller/U186/Y (INVX2_RVT)                     0.19       4.12 f
+  u_can_controller/U187/Y (OA221X1_RVT)                   0.27       4.39 f
+  u_can_controller/U233/Y (AND3X1_RVT)                    0.21       4.61 f
+  u_can_controller/U252/Y (NOR4X0_RVT)                    0.45       5.06 r
+  u_can_controller/U22/Y (INVX0_RVT)                      0.11       5.17 f
+  u_can_controller/U253/Y (AND2X1_RVT)                    0.18       5.35 f
+  u_can_controller/U261/Y (NOR4X0_RVT)                    0.40       5.75 r
+  u_can_controller/U266/Y (AND2X2_RVT)                    0.23       5.98 r
+  u_can_controller/U896/Y (AND2X1_RVT)                    0.19       6.16 r
+  u_can_controller/DP_OP_568J1_132_1049/U9/CO (FADDX1_RVT)
+                                                          0.24       6.41 r
+  u_can_controller/DP_OP_568J1_132_1049/U8/CO (FADDX1_RVT)
+                                                          0.26       6.67 r
+  u_can_controller/DP_OP_568J1_132_1049/U7/CO (FADDX1_RVT)
+                                                          0.26       6.93 r
+  u_can_controller/DP_OP_568J1_132_1049/U6/CO (FADDX1_RVT)
+                                                          0.26       7.19 r
+  u_can_controller/DP_OP_568J1_132_1049/U5/S (FADDX1_RVT)
+                                                          0.37       7.56 f
+  u_can_controller/U810/Y (INVX0_RVT)                     0.09       7.65 r
+  u_can_controller/U813/Y (OAI21X1_RVT)                   0.26       7.92 f
+  u_can_controller/u_bus_monitor/tec_reg[5]/D (DFFARX1_RVT)
+                                                          0.00       7.92 f
+  data arrival time                                                  7.92
+
+  clock can_clk (rise edge)                              14.29      14.29
+  clock network delay (ideal)                             0.00      14.29
+  clock uncertainty                                      -0.14      14.14
+  u_can_controller/u_bus_monitor/tec_reg[5]/CLK (DFFARX1_RVT)
+                                                          0.00      14.14 r
+  library setup time                                     -0.22      13.92
+  data required time                                                13.92
+  --------------------------------------------------------------------------
+  data required time                                                13.92
+  data arrival time                                                 -7.92
+  --------------------------------------------------------------------------
+  slack (MET)                                                        6.01
+
+
+  Startpoint: u_apb_can_cdc/c_prop_seg_reg[0]
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_can_controller/u_bus_monitor/rec_reg[2]
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_controller     8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/c_prop_seg_reg[0]/CLK (DFFARX1_RVT)       0.00 #     0.00 r
+  u_apb_can_cdc/c_prop_seg_reg[0]/Q (DFFARX1_RVT)         0.50       0.50 r
+  u_apb_can_cdc/c_prop_seg[0] (apb_can_cdc)               0.00       0.50 r
+  u_can_controller/prop_seg[0] (can_controller)           0.00       0.50 r
+  u_can_controller/U110/Y (NAND2X0_RVT)                   0.12       0.61 f
+  u_can_controller/U111/Y (INVX0_RVT)                     0.12       0.73 r
+  u_can_controller/U112/S (FADDX1_RVT)                    0.40       1.13 f
+  u_can_controller/intadd_1/U5/S (FADDX1_RVT)             0.49       1.62 r
+  u_can_controller/U114/Y (INVX0_RVT)                     0.11       1.72 f
+  u_can_controller/U119/Y (NAND2X0_RVT)                   0.15       1.88 r
+  u_can_controller/U122/Y (INVX0_RVT)                     0.09       1.96 f
+  u_can_controller/U123/SO (HADDX1_RVT)                   0.27       2.23 f
+  u_can_controller/U124/Y (AO222X1_RVT)                   0.28       2.50 f
+  u_can_controller/U131/Y (OA22X1_RVT)                    0.19       2.69 f
+  u_can_controller/U133/Y (AO22X1_RVT)                    0.16       2.85 f
+  u_can_controller/U139/Y (AO222X1_RVT)                   0.32       3.17 f
+  u_can_controller/U142/Y (OR2X1_RVT)                     0.15       3.32 f
+  u_can_controller/U143/Y (AO22X1_RVT)                    0.15       3.47 f
+  u_can_controller/U185/Y (OA21X1_RVT)                    0.22       3.69 f
+  u_can_controller/U21/Y (NAND3X0_RVT)                    0.23       3.92 r
+  u_can_controller/U186/Y (INVX2_RVT)                     0.19       4.12 f
+  u_can_controller/U187/Y (OA221X1_RVT)                   0.27       4.39 f
+  u_can_controller/U233/Y (AND3X1_RVT)                    0.21       4.61 f
+  u_can_controller/U252/Y (NOR4X0_RVT)                    0.45       5.06 r
+  u_can_controller/U22/Y (INVX0_RVT)                      0.11       5.17 f
+  u_can_controller/U253/Y (AND2X1_RVT)                    0.18       5.35 f
+  u_can_controller/U415/Y (OR2X1_RVT)                     0.18       5.53 f
+  u_can_controller/U416/Y (INVX0_RVT)                     0.07       5.60 r
+  u_can_controller/U417/Y (NAND3X0_RVT)                   0.15       5.74 f
+  u_can_controller/U418/Y (INVX0_RVT)                     0.12       5.87 r
+  u_can_controller/U424/Y (AND3X2_RVT)                    0.29       6.16 r
+  u_can_controller/U835/Y (AO21X1_RVT)                    0.20       6.35 r
+  u_can_controller/U836/Y (XOR2X1_RVT)                    0.37       6.73 f
+  u_can_controller/DP_OP_596J1_135_1305/U10/CO (FADDX1_RVT)
+                                                          0.26       6.99 f
+  u_can_controller/DP_OP_596J1_135_1305/U9/CO (FADDX1_RVT)
+                                                          0.26       7.25 f
+  u_can_controller/DP_OP_596J1_135_1305/U8/S (FADDX1_RVT)
+                                                          0.31       7.56 f
+  u_can_controller/U957/Y (AO21X1_RVT)                    0.23       7.79 f
+  u_can_controller/u_bus_monitor/rec_reg[2]/D (DFFARX1_RVT)
+                                                          0.00       7.79 f
+  data arrival time                                                  7.79
+
+  clock can_clk (rise edge)                              14.29      14.29
+  clock network delay (ideal)                             0.00      14.29
+  clock uncertainty                                      -0.14      14.14
+  u_can_controller/u_bus_monitor/rec_reg[2]/CLK (DFFARX1_RVT)
+                                                          0.00      14.14 r
+  library setup time                                     -0.21      13.93
+  data required time                                                13.93
+  --------------------------------------------------------------------------
+  data required time                                                13.93
+  data arrival time                                                 -7.79
+  --------------------------------------------------------------------------
+  slack (MET)                                                        6.14
+
+
+  Startpoint: u_apb_can_cdc/c_prop_seg_reg[0]
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_can_controller/u_bus_monitor/tec_reg[4]
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_controller     8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/c_prop_seg_reg[0]/CLK (DFFARX1_RVT)       0.00 #     0.00 r
+  u_apb_can_cdc/c_prop_seg_reg[0]/Q (DFFARX1_RVT)         0.50       0.50 r
+  u_apb_can_cdc/c_prop_seg[0] (apb_can_cdc)               0.00       0.50 r
+  u_can_controller/prop_seg[0] (can_controller)           0.00       0.50 r
+  u_can_controller/U110/Y (NAND2X0_RVT)                   0.12       0.61 f
+  u_can_controller/U111/Y (INVX0_RVT)                     0.12       0.73 r
+  u_can_controller/U112/S (FADDX1_RVT)                    0.40       1.13 f
+  u_can_controller/intadd_1/U5/S (FADDX1_RVT)             0.49       1.62 r
+  u_can_controller/U114/Y (INVX0_RVT)                     0.11       1.72 f
+  u_can_controller/U119/Y (NAND2X0_RVT)                   0.15       1.88 r
+  u_can_controller/U122/Y (INVX0_RVT)                     0.09       1.96 f
+  u_can_controller/U123/SO (HADDX1_RVT)                   0.27       2.23 f
+  u_can_controller/U124/Y (AO222X1_RVT)                   0.28       2.50 f
+  u_can_controller/U131/Y (OA22X1_RVT)                    0.19       2.69 f
+  u_can_controller/U133/Y (AO22X1_RVT)                    0.16       2.85 f
+  u_can_controller/U139/Y (AO222X1_RVT)                   0.32       3.17 f
+  u_can_controller/U142/Y (OR2X1_RVT)                     0.15       3.32 f
+  u_can_controller/U143/Y (AO22X1_RVT)                    0.15       3.47 f
+  u_can_controller/U185/Y (OA21X1_RVT)                    0.22       3.69 f
+  u_can_controller/U21/Y (NAND3X0_RVT)                    0.23       3.92 r
+  u_can_controller/U186/Y (INVX2_RVT)                     0.19       4.12 f
+  u_can_controller/U187/Y (OA221X1_RVT)                   0.27       4.39 f
+  u_can_controller/U233/Y (AND3X1_RVT)                    0.21       4.61 f
+  u_can_controller/U252/Y (NOR4X0_RVT)                    0.45       5.06 r
+  u_can_controller/U22/Y (INVX0_RVT)                      0.11       5.17 f
+  u_can_controller/U253/Y (AND2X1_RVT)                    0.18       5.35 f
+  u_can_controller/U261/Y (NOR4X0_RVT)                    0.40       5.75 r
+  u_can_controller/U266/Y (AND2X2_RVT)                    0.23       5.98 r
+  u_can_controller/U896/Y (AND2X1_RVT)                    0.19       6.16 r
+  u_can_controller/DP_OP_568J1_132_1049/U9/CO (FADDX1_RVT)
+                                                          0.24       6.41 r
+  u_can_controller/DP_OP_568J1_132_1049/U8/CO (FADDX1_RVT)
+                                                          0.26       6.67 r
+  u_can_controller/DP_OP_568J1_132_1049/U7/CO (FADDX1_RVT)
+                                                          0.26       6.93 r
+  u_can_controller/DP_OP_568J1_132_1049/U6/S (FADDX1_RVT)
+                                                          0.37       7.30 f
+  u_can_controller/U807/Y (INVX0_RVT)                     0.09       7.39 r
+  u_can_controller/U86/Y (OAI21X1_RVT)                    0.26       7.66 f
+  u_can_controller/u_bus_monitor/tec_reg[4]/D (DFFARX1_RVT)
+                                                          0.00       7.66 f
+  data arrival time                                                  7.66
+
+  clock can_clk (rise edge)                              14.29      14.29
+  clock network delay (ideal)                             0.00      14.29
+  clock uncertainty                                      -0.14      14.14
+  u_can_controller/u_bus_monitor/tec_reg[4]/CLK (DFFARX1_RVT)
+                                                          0.00      14.14 r
+  library setup time                                     -0.22      13.92
+  data required time                                                13.92
+  --------------------------------------------------------------------------
+  data required time                                                13.92
+  data arrival time                                                 -7.66
+  --------------------------------------------------------------------------
+  slack (MET)                                                        6.27
+
+
+  Startpoint: u_apb_can_cdc/c_prop_seg_reg[0]
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_can_controller/u_bus_monitor/rec_reg[1]
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_controller     8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/c_prop_seg_reg[0]/CLK (DFFARX1_RVT)       0.00 #     0.00 r
+  u_apb_can_cdc/c_prop_seg_reg[0]/Q (DFFARX1_RVT)         0.50       0.50 r
+  u_apb_can_cdc/c_prop_seg[0] (apb_can_cdc)               0.00       0.50 r
+  u_can_controller/prop_seg[0] (can_controller)           0.00       0.50 r
+  u_can_controller/U110/Y (NAND2X0_RVT)                   0.12       0.61 f
+  u_can_controller/U111/Y (INVX0_RVT)                     0.12       0.73 r
+  u_can_controller/U112/S (FADDX1_RVT)                    0.40       1.13 f
+  u_can_controller/intadd_1/U5/S (FADDX1_RVT)             0.49       1.62 r
+  u_can_controller/U114/Y (INVX0_RVT)                     0.11       1.72 f
+  u_can_controller/U119/Y (NAND2X0_RVT)                   0.15       1.88 r
+  u_can_controller/U122/Y (INVX0_RVT)                     0.09       1.96 f
+  u_can_controller/U123/SO (HADDX1_RVT)                   0.27       2.23 f
+  u_can_controller/U124/Y (AO222X1_RVT)                   0.28       2.50 f
+  u_can_controller/U131/Y (OA22X1_RVT)                    0.19       2.69 f
+  u_can_controller/U133/Y (AO22X1_RVT)                    0.16       2.85 f
+  u_can_controller/U139/Y (AO222X1_RVT)                   0.32       3.17 f
+  u_can_controller/U142/Y (OR2X1_RVT)                     0.15       3.32 f
+  u_can_controller/U143/Y (AO22X1_RVT)                    0.15       3.47 f
+  u_can_controller/U185/Y (OA21X1_RVT)                    0.22       3.69 f
+  u_can_controller/U21/Y (NAND3X0_RVT)                    0.23       3.92 r
+  u_can_controller/U186/Y (INVX2_RVT)                     0.19       4.12 f
+  u_can_controller/U187/Y (OA221X1_RVT)                   0.27       4.39 f
+  u_can_controller/U233/Y (AND3X1_RVT)                    0.21       4.61 f
+  u_can_controller/U252/Y (NOR4X0_RVT)                    0.45       5.06 r
+  u_can_controller/U22/Y (INVX0_RVT)                      0.11       5.17 f
+  u_can_controller/U253/Y (AND2X1_RVT)                    0.18       5.35 f
+  u_can_controller/U415/Y (OR2X1_RVT)                     0.18       5.53 f
+  u_can_controller/U416/Y (INVX0_RVT)                     0.07       5.60 r
+  u_can_controller/U417/Y (NAND3X0_RVT)                   0.15       5.74 f
+  u_can_controller/U418/Y (INVX0_RVT)                     0.12       5.87 r
+  u_can_controller/U424/Y (AND3X2_RVT)                    0.29       6.16 r
+  u_can_controller/U835/Y (AO21X1_RVT)                    0.20       6.35 r
+  u_can_controller/U836/Y (XOR2X1_RVT)                    0.37       6.73 f
+  u_can_controller/DP_OP_596J1_135_1305/U10/CO (FADDX1_RVT)
+                                                          0.26       6.99 f
+  u_can_controller/DP_OP_596J1_135_1305/U9/S (FADDX1_RVT)
+                                                          0.31       7.30 f
+  u_can_controller/U955/Y (AO21X1_RVT)                    0.23       7.53 f
+  u_can_controller/u_bus_monitor/rec_reg[1]/D (DFFARX1_RVT)
+                                                          0.00       7.53 f
+  data arrival time                                                  7.53
+
+  clock can_clk (rise edge)                              14.29      14.29
+  clock network delay (ideal)                             0.00      14.29
+  clock uncertainty                                      -0.14      14.14
+  u_can_controller/u_bus_monitor/rec_reg[1]/CLK (DFFARX1_RVT)
+                                                          0.00      14.14 r
+  library setup time                                     -0.21      13.93
+  data required time                                                13.93
+  --------------------------------------------------------------------------
+  data required time                                                13.93
+  data arrival time                                                 -7.53
+  --------------------------------------------------------------------------
+  slack (MET)                                                        6.40
+
+
+  Startpoint: u_apb_can_cdc/c_prop_seg_reg[0]
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_can_controller/u_bus_monitor/tec_reg[3]
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_controller     8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/c_prop_seg_reg[0]/CLK (DFFARX1_RVT)       0.00 #     0.00 r
+  u_apb_can_cdc/c_prop_seg_reg[0]/Q (DFFARX1_RVT)         0.50       0.50 r
+  u_apb_can_cdc/c_prop_seg[0] (apb_can_cdc)               0.00       0.50 r
+  u_can_controller/prop_seg[0] (can_controller)           0.00       0.50 r
+  u_can_controller/U110/Y (NAND2X0_RVT)                   0.12       0.61 f
+  u_can_controller/U111/Y (INVX0_RVT)                     0.12       0.73 r
+  u_can_controller/U112/S (FADDX1_RVT)                    0.40       1.13 f
+  u_can_controller/intadd_1/U5/S (FADDX1_RVT)             0.49       1.62 r
+  u_can_controller/U114/Y (INVX0_RVT)                     0.11       1.72 f
+  u_can_controller/U119/Y (NAND2X0_RVT)                   0.15       1.88 r
+  u_can_controller/U122/Y (INVX0_RVT)                     0.09       1.96 f
+  u_can_controller/U123/SO (HADDX1_RVT)                   0.27       2.23 f
+  u_can_controller/U124/Y (AO222X1_RVT)                   0.28       2.50 f
+  u_can_controller/U131/Y (OA22X1_RVT)                    0.19       2.69 f
+  u_can_controller/U133/Y (AO22X1_RVT)                    0.16       2.85 f
+  u_can_controller/U139/Y (AO222X1_RVT)                   0.32       3.17 f
+  u_can_controller/U142/Y (OR2X1_RVT)                     0.15       3.32 f
+  u_can_controller/U143/Y (AO22X1_RVT)                    0.15       3.47 f
+  u_can_controller/U185/Y (OA21X1_RVT)                    0.22       3.69 f
+  u_can_controller/U21/Y (NAND3X0_RVT)                    0.23       3.92 r
+  u_can_controller/U186/Y (INVX2_RVT)                     0.19       4.12 f
+  u_can_controller/U187/Y (OA221X1_RVT)                   0.27       4.39 f
+  u_can_controller/U233/Y (AND3X1_RVT)                    0.21       4.61 f
+  u_can_controller/U252/Y (NOR4X0_RVT)                    0.45       5.06 r
+  u_can_controller/U22/Y (INVX0_RVT)                      0.11       5.17 f
+  u_can_controller/U253/Y (AND2X1_RVT)                    0.18       5.35 f
+  u_can_controller/U261/Y (NOR4X0_RVT)                    0.40       5.75 r
+  u_can_controller/U266/Y (AND2X2_RVT)                    0.23       5.98 r
+  u_can_controller/U896/Y (AND2X1_RVT)                    0.19       6.16 r
+  u_can_controller/DP_OP_568J1_132_1049/U9/CO (FADDX1_RVT)
+                                                          0.24       6.41 r
+  u_can_controller/DP_OP_568J1_132_1049/U8/CO (FADDX1_RVT)
+                                                          0.26       6.67 r
+  u_can_controller/DP_OP_568J1_132_1049/U7/S (FADDX1_RVT)
+                                                          0.37       7.04 f
+  u_can_controller/U803/Y (INVX0_RVT)                     0.09       7.13 r
+  u_can_controller/U806/Y (OAI21X1_RVT)                   0.26       7.39 f
+  u_can_controller/u_bus_monitor/tec_reg[3]/D (DFFARX1_RVT)
+                                                          0.00       7.39 f
+  data arrival time                                                  7.39
+
+  clock can_clk (rise edge)                              14.29      14.29
+  clock network delay (ideal)                             0.00      14.29
+  clock uncertainty                                      -0.14      14.14
+  u_can_controller/u_bus_monitor/tec_reg[3]/CLK (DFFARX1_RVT)
+                                                          0.00      14.14 r
+  library setup time                                     -0.22      13.92
+  data required time                                                13.92
+  --------------------------------------------------------------------------
+  data required time                                                13.92
+  data arrival time                                                 -7.39
+  --------------------------------------------------------------------------
+  slack (MET)                                                        6.53
+
+
+  Startpoint: can_rx (input port clocked by can_clk)
+  Endpoint: u_can_controller/u_rx_sample/q0_reg
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_controller     8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    7.14       7.14 f
+  can_rx (in)                                             0.00       7.14 f
+  u_can_controller/can_rx (can_controller)                0.00       7.14 f
+  u_can_controller/U1213/Y (OA222X1_RVT)                  0.20       7.34 f
+  u_can_controller/u_rx_sample/q0_reg/D (DFFASX1_RVT)     0.00       7.34 f
+  data arrival time                                                  7.34
+
+  clock can_clk (rise edge)                              14.29      14.29
+  clock network delay (ideal)                             0.00      14.29
+  clock uncertainty                                      -0.14      14.14
+  u_can_controller/u_rx_sample/q0_reg/CLK (DFFASX1_RVT)
+                                                          0.00      14.14 r
+  library setup time                                     -0.24      13.90
+  data required time                                                13.90
+  --------------------------------------------------------------------------
+  data required time                                                13.90
+  data arrival time                                                 -7.34
+  --------------------------------------------------------------------------
+  slack (MET)                                                        6.56
+
+
+  Startpoint: u_apb_can_cdc/c_prop_seg_reg[0]
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_can_controller/u_frame_ctrl/bit_count_reg[5]
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_controller     8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/c_prop_seg_reg[0]/CLK (DFFARX1_RVT)       0.00 #     0.00 r
+  u_apb_can_cdc/c_prop_seg_reg[0]/Q (DFFARX1_RVT)         0.50       0.50 r
+  u_apb_can_cdc/c_prop_seg[0] (apb_can_cdc)               0.00       0.50 r
+  u_can_controller/prop_seg[0] (can_controller)           0.00       0.50 r
+  u_can_controller/U110/Y (NAND2X0_RVT)                   0.12       0.61 f
+  u_can_controller/U111/Y (INVX0_RVT)                     0.12       0.73 r
+  u_can_controller/U112/S (FADDX1_RVT)                    0.40       1.13 f
+  u_can_controller/intadd_1/U5/S (FADDX1_RVT)             0.49       1.62 r
+  u_can_controller/U114/Y (INVX0_RVT)                     0.11       1.72 f
+  u_can_controller/U119/Y (NAND2X0_RVT)                   0.15       1.88 r
+  u_can_controller/U122/Y (INVX0_RVT)                     0.09       1.96 f
+  u_can_controller/U123/SO (HADDX1_RVT)                   0.29       2.25 r
+  u_can_controller/U124/Y (AO222X1_RVT)                   0.25       2.50 r
+  u_can_controller/U131/Y (OA22X1_RVT)                    0.16       2.66 r
+  u_can_controller/U133/Y (AO22X1_RVT)                    0.15       2.82 r
+  u_can_controller/U139/Y (AO222X1_RVT)                   0.29       3.10 r
+  u_can_controller/U142/Y (OR2X1_RVT)                     0.14       3.24 r
+  u_can_controller/U143/Y (AO22X1_RVT)                    0.16       3.40 r
+  u_can_controller/U185/Y (OA21X1_RVT)                    0.18       3.58 r
+  u_can_controller/U21/Y (NAND3X0_RVT)                    0.31       3.89 f
+  u_can_controller/U186/Y (INVX2_RVT)                     0.32       4.21 r
+  u_can_controller/U187/Y (OA221X1_RVT)                   0.25       4.46 r
+  u_can_controller/U201/Y (NAND4X0_RVT)                   0.20       4.66 f
+  u_can_controller/U280/Y (AO22X1_RVT)                    0.26       4.92 f
+  u_can_controller/U281/Y (NAND2X0_RVT)                   0.12       5.04 r
+  u_can_controller/U373/Y (OA21X1_RVT)                    0.18       5.21 r
+  u_can_controller/U390/Y (NAND3X0_RVT)                   0.42       5.64 f
+  u_can_controller/intadd_3/U6/CO (FADDX1_RVT)            0.48       6.11 f
+  u_can_controller/intadd_3/U5/CO (FADDX1_RVT)            0.28       6.39 f
+  u_can_controller/intadd_3/U4/CO (FADDX1_RVT)            0.28       6.67 f
+  u_can_controller/intadd_3/U3/CO (FADDX1_RVT)            0.24       6.91 f
+  u_can_controller/U926/Y (XOR2X1_RVT)                    0.27       7.18 r
+  u_can_controller/U927/Y (AO22X1_RVT)                    0.16       7.34 r
+  u_can_controller/u_frame_ctrl/bit_count_reg[5]/D (DFFARX1_RVT)
+                                                          0.00       7.34 r
+  data arrival time                                                  7.34
+
+  clock can_clk (rise edge)                              14.29      14.29
+  clock network delay (ideal)                             0.00      14.29
+  clock uncertainty                                      -0.14      14.14
+  u_can_controller/u_frame_ctrl/bit_count_reg[5]/CLK (DFFARX1_RVT)
+                                                          0.00      14.14 r
+  library setup time                                     -0.18      13.97
+  data required time                                                13.97
+  --------------------------------------------------------------------------
+  data required time                                                13.97
+  data arrival time                                                 -7.34
+  --------------------------------------------------------------------------
+  slack (MET)                                                        6.63
+
+
+  Startpoint: u_apb_can_cdc/c_prop_seg_reg[0]
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_can_controller/u_bus_monitor/rec_reg[0]
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_controller     8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/c_prop_seg_reg[0]/CLK (DFFARX1_RVT)       0.00 #     0.00 r
+  u_apb_can_cdc/c_prop_seg_reg[0]/Q (DFFARX1_RVT)         0.50       0.50 r
+  u_apb_can_cdc/c_prop_seg[0] (apb_can_cdc)               0.00       0.50 r
+  u_can_controller/prop_seg[0] (can_controller)           0.00       0.50 r
+  u_can_controller/U110/Y (NAND2X0_RVT)                   0.12       0.61 f
+  u_can_controller/U111/Y (INVX0_RVT)                     0.12       0.73 r
+  u_can_controller/U112/S (FADDX1_RVT)                    0.40       1.13 f
+  u_can_controller/intadd_1/U5/S (FADDX1_RVT)             0.49       1.62 r
+  u_can_controller/U114/Y (INVX0_RVT)                     0.11       1.72 f
+  u_can_controller/U119/Y (NAND2X0_RVT)                   0.15       1.88 r
+  u_can_controller/U122/Y (INVX0_RVT)                     0.09       1.96 f
+  u_can_controller/U123/SO (HADDX1_RVT)                   0.27       2.23 f
+  u_can_controller/U124/Y (AO222X1_RVT)                   0.28       2.50 f
+  u_can_controller/U131/Y (OA22X1_RVT)                    0.19       2.69 f
+  u_can_controller/U133/Y (AO22X1_RVT)                    0.16       2.85 f
+  u_can_controller/U139/Y (AO222X1_RVT)                   0.32       3.17 f
+  u_can_controller/U142/Y (OR2X1_RVT)                     0.15       3.32 f
+  u_can_controller/U143/Y (AO22X1_RVT)                    0.15       3.47 f
+  u_can_controller/U185/Y (OA21X1_RVT)                    0.22       3.69 f
+  u_can_controller/U21/Y (NAND3X0_RVT)                    0.23       3.92 r
+  u_can_controller/U186/Y (INVX2_RVT)                     0.19       4.12 f
+  u_can_controller/U187/Y (OA221X1_RVT)                   0.27       4.39 f
+  u_can_controller/U233/Y (AND3X1_RVT)                    0.21       4.61 f
+  u_can_controller/U252/Y (NOR4X0_RVT)                    0.45       5.06 r
+  u_can_controller/U22/Y (INVX0_RVT)                      0.11       5.17 f
+  u_can_controller/U253/Y (AND2X1_RVT)                    0.18       5.35 f
+  u_can_controller/U415/Y (OR2X1_RVT)                     0.18       5.53 f
+  u_can_controller/U416/Y (INVX0_RVT)                     0.07       5.60 r
+  u_can_controller/U417/Y (NAND3X0_RVT)                   0.15       5.74 f
+  u_can_controller/U418/Y (INVX0_RVT)                     0.12       5.87 r
+  u_can_controller/U424/Y (AND3X2_RVT)                    0.29       6.16 r
+  u_can_controller/U835/Y (AO21X1_RVT)                    0.20       6.35 r
+  u_can_controller/U836/Y (XOR2X1_RVT)                    0.37       6.73 f
+  u_can_controller/DP_OP_596J1_135_1305/U10/S (FADDX1_RVT)
+                                                          0.32       7.05 f
+  u_can_controller/U866/Y (AO21X1_RVT)                    0.23       7.28 f
+  u_can_controller/u_bus_monitor/rec_reg[0]/D (DFFARX1_RVT)
+                                                          0.00       7.28 f
+  data arrival time                                                  7.28
+
+  clock can_clk (rise edge)                              14.29      14.29
+  clock network delay (ideal)                             0.00      14.29
+  clock uncertainty                                      -0.14      14.14
+  u_can_controller/u_bus_monitor/rec_reg[0]/CLK (DFFARX1_RVT)
+                                                          0.00      14.14 r
+  library setup time                                     -0.21      13.93
+  data required time                                                13.93
+  --------------------------------------------------------------------------
+  data required time                                                13.93
+  data arrival time                                                 -7.28
+  --------------------------------------------------------------------------
+  slack (MET)                                                        6.65
+
+
+  Startpoint: u_apb_can_cdc/c_prop_seg_reg[0]
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_can_controller/u_frame_ctrl/bit_count_reg[4]
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_controller     8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/c_prop_seg_reg[0]/CLK (DFFARX1_RVT)       0.00 #     0.00 r
+  u_apb_can_cdc/c_prop_seg_reg[0]/Q (DFFARX1_RVT)         0.50       0.50 r
+  u_apb_can_cdc/c_prop_seg[0] (apb_can_cdc)               0.00       0.50 r
+  u_can_controller/prop_seg[0] (can_controller)           0.00       0.50 r
+  u_can_controller/U110/Y (NAND2X0_RVT)                   0.12       0.61 f
+  u_can_controller/U111/Y (INVX0_RVT)                     0.12       0.73 r
+  u_can_controller/U112/S (FADDX1_RVT)                    0.40       1.13 f
+  u_can_controller/intadd_1/U5/S (FADDX1_RVT)             0.49       1.62 r
+  u_can_controller/U114/Y (INVX0_RVT)                     0.11       1.72 f
+  u_can_controller/U119/Y (NAND2X0_RVT)                   0.15       1.88 r
+  u_can_controller/U122/Y (INVX0_RVT)                     0.09       1.96 f
+  u_can_controller/U123/SO (HADDX1_RVT)                   0.29       2.25 r
+  u_can_controller/U124/Y (AO222X1_RVT)                   0.25       2.50 r
+  u_can_controller/U131/Y (OA22X1_RVT)                    0.16       2.66 r
+  u_can_controller/U133/Y (AO22X1_RVT)                    0.15       2.82 r
+  u_can_controller/U139/Y (AO222X1_RVT)                   0.29       3.10 r
+  u_can_controller/U142/Y (OR2X1_RVT)                     0.14       3.24 r
+  u_can_controller/U143/Y (AO22X1_RVT)                    0.16       3.40 r
+  u_can_controller/U185/Y (OA21X1_RVT)                    0.18       3.58 r
+  u_can_controller/U21/Y (NAND3X0_RVT)                    0.31       3.89 f
+  u_can_controller/U186/Y (INVX2_RVT)                     0.32       4.21 r
+  u_can_controller/U187/Y (OA221X1_RVT)                   0.25       4.46 r
+  u_can_controller/U201/Y (NAND4X0_RVT)                   0.20       4.66 f
+  u_can_controller/U280/Y (AO22X1_RVT)                    0.26       4.92 f
+  u_can_controller/U281/Y (NAND2X0_RVT)                   0.12       5.04 r
+  u_can_controller/U373/Y (OA21X1_RVT)                    0.18       5.21 r
+  u_can_controller/U390/Y (NAND3X0_RVT)                   0.42       5.64 f
+  u_can_controller/intadd_3/U6/CO (FADDX1_RVT)            0.48       6.11 f
+  u_can_controller/intadd_3/U5/CO (FADDX1_RVT)            0.28       6.39 f
+  u_can_controller/intadd_3/U4/CO (FADDX1_RVT)            0.28       6.67 f
+  u_can_controller/intadd_3/U3/S (FADDX1_RVT)             0.39       7.06 r
+  u_can_controller/U944/Y (AO222X1_RVT)                   0.20       7.26 r
+  u_can_controller/u_frame_ctrl/bit_count_reg[4]/D (DFFARX1_RVT)
+                                                          0.00       7.26 r
+  data arrival time                                                  7.26
+
+  clock can_clk (rise edge)                              14.29      14.29
+  clock network delay (ideal)                             0.00      14.29
+  clock uncertainty                                      -0.14      14.14
+  u_can_controller/u_frame_ctrl/bit_count_reg[4]/CLK (DFFARX1_RVT)
+                                                          0.00      14.14 r
+  library setup time                                     -0.19      13.95
+  data required time                                                13.95
+  --------------------------------------------------------------------------
+  data required time                                                13.95
+  data arrival time                                                 -7.26
+  --------------------------------------------------------------------------
+  slack (MET)                                                        6.69
+
+
+  Startpoint: u_apb_can_cdc/c_prop_seg_reg[0]
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_can_controller/u_bus_monitor/tec_reg[2]
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_controller     8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/c_prop_seg_reg[0]/CLK (DFFARX1_RVT)       0.00 #     0.00 r
+  u_apb_can_cdc/c_prop_seg_reg[0]/Q (DFFARX1_RVT)         0.50       0.50 r
+  u_apb_can_cdc/c_prop_seg[0] (apb_can_cdc)               0.00       0.50 r
+  u_can_controller/prop_seg[0] (can_controller)           0.00       0.50 r
+  u_can_controller/U110/Y (NAND2X0_RVT)                   0.12       0.61 f
+  u_can_controller/U111/Y (INVX0_RVT)                     0.12       0.73 r
+  u_can_controller/U112/S (FADDX1_RVT)                    0.40       1.13 f
+  u_can_controller/intadd_1/U5/S (FADDX1_RVT)             0.49       1.62 r
+  u_can_controller/U114/Y (INVX0_RVT)                     0.11       1.72 f
+  u_can_controller/U119/Y (NAND2X0_RVT)                   0.15       1.88 r
+  u_can_controller/U122/Y (INVX0_RVT)                     0.09       1.96 f
+  u_can_controller/U123/SO (HADDX1_RVT)                   0.27       2.23 f
+  u_can_controller/U124/Y (AO222X1_RVT)                   0.28       2.50 f
+  u_can_controller/U131/Y (OA22X1_RVT)                    0.19       2.69 f
+  u_can_controller/U133/Y (AO22X1_RVT)                    0.16       2.85 f
+  u_can_controller/U139/Y (AO222X1_RVT)                   0.32       3.17 f
+  u_can_controller/U142/Y (OR2X1_RVT)                     0.15       3.32 f
+  u_can_controller/U143/Y (AO22X1_RVT)                    0.15       3.47 f
+  u_can_controller/U185/Y (OA21X1_RVT)                    0.22       3.69 f
+  u_can_controller/U21/Y (NAND3X0_RVT)                    0.23       3.92 r
+  u_can_controller/U186/Y (INVX2_RVT)                     0.19       4.12 f
+  u_can_controller/U187/Y (OA221X1_RVT)                   0.27       4.39 f
+  u_can_controller/U233/Y (AND3X1_RVT)                    0.21       4.61 f
+  u_can_controller/U252/Y (NOR4X0_RVT)                    0.45       5.06 r
+  u_can_controller/U22/Y (INVX0_RVT)                      0.11       5.17 f
+  u_can_controller/U253/Y (AND2X1_RVT)                    0.18       5.35 f
+  u_can_controller/U261/Y (NOR4X0_RVT)                    0.40       5.75 r
+  u_can_controller/U266/Y (AND2X2_RVT)                    0.23       5.98 r
+  u_can_controller/U896/Y (AND2X1_RVT)                    0.19       6.16 r
+  u_can_controller/DP_OP_568J1_132_1049/U9/CO (FADDX1_RVT)
+                                                          0.24       6.41 r
+  u_can_controller/DP_OP_568J1_132_1049/U8/S (FADDX1_RVT)
+                                                          0.37       6.78 f
+  u_can_controller/U799/Y (INVX0_RVT)                     0.09       6.87 r
+  u_can_controller/U802/Y (OAI21X1_RVT)                   0.26       7.13 f
+  u_can_controller/u_bus_monitor/tec_reg[2]/D (DFFARX1_RVT)
+                                                          0.00       7.13 f
+  data arrival time                                                  7.13
+
+  clock can_clk (rise edge)                              14.29      14.29
+  clock network delay (ideal)                             0.00      14.29
+  clock uncertainty                                      -0.14      14.14
+  u_can_controller/u_bus_monitor/tec_reg[2]/CLK (DFFARX1_RVT)
+                                                          0.00      14.14 r
+  library setup time                                     -0.22      13.92
+  data required time                                                13.92
+  --------------------------------------------------------------------------
+  data required time                                                13.92
+  data arrival time                                                 -7.13
+  --------------------------------------------------------------------------
+  slack (MET)                                                        6.79
+
+
+  Startpoint: u_apb_can_cdc/p_tx_req_tog_reg
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_apb_can_cdc/p_tx_hold_reg[97]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  apb_can_cdc        8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/p_tx_req_tog_reg/CLK (DFFARX1_RVT)        0.00       0.00 r
+  u_apb_can_cdc/p_tx_req_tog_reg/Q (DFFARX1_RVT)          0.38       0.38 f
+  u_apb_can_cdc/U40/SO (HADDX1_RVT)                       0.27       0.65 r
+  u_apb_can_cdc/U41/Y (INVX0_RVT)                         0.04       0.70 f
+  u_apb_can_cdc/U16/Y (NAND2X0_RVT)                       0.38       1.07 r
+  u_apb_can_cdc/U3/Y (INVX0_RVT)                          0.42       1.50 f
+  u_apb_can_cdc/U459/Y (INVX2_RVT)                        0.35       1.84 r
+  u_apb_can_cdc/U4/Y (INVX0_RVT)                          0.28       2.13 f
+  u_apb_can_cdc/U454/Y (AO22X1_RVT)                       0.34       2.47 f
+  u_apb_can_cdc/p_tx_hold_reg[97]/D (DFFARX1_RVT)         0.00       2.47 f
+  data arrival time                                                  2.47
+
+  clock pclk (rise edge)                                  6.67       6.67
+  clock network delay (ideal)                             0.00       6.67
+  clock uncertainty                                      -0.07       6.60
+  u_apb_can_cdc/p_tx_hold_reg[97]/CLK (DFFARX1_RVT)       0.00       6.60 r
+  library setup time                                     -0.23       6.37
+  data required time                                                 6.37
+  --------------------------------------------------------------------------
+  data required time                                                 6.37
+  data arrival time                                                 -2.47
+  --------------------------------------------------------------------------
+  slack (MET)                                                        3.91
+
+
+  Startpoint: u_apb_can_cdc/p_tx_req_tog_reg
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_apb_can_cdc/p_tx_hold_reg[64]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  apb_can_cdc        8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/p_tx_req_tog_reg/CLK (DFFARX1_RVT)        0.00       0.00 r
+  u_apb_can_cdc/p_tx_req_tog_reg/Q (DFFARX1_RVT)          0.38       0.38 f
+  u_apb_can_cdc/U40/SO (HADDX1_RVT)                       0.27       0.65 r
+  u_apb_can_cdc/U41/Y (INVX0_RVT)                         0.04       0.70 f
+  u_apb_can_cdc/U16/Y (NAND2X0_RVT)                       0.38       1.07 r
+  u_apb_can_cdc/U3/Y (INVX0_RVT)                          0.42       1.50 f
+  u_apb_can_cdc/U459/Y (INVX2_RVT)                        0.35       1.84 r
+  u_apb_can_cdc/U4/Y (INVX0_RVT)                          0.28       2.13 f
+  u_apb_can_cdc/U490/Y (AO22X1_RVT)                       0.34       2.47 f
+  u_apb_can_cdc/p_tx_hold_reg[64]/D (DFFARX1_RVT)         0.00       2.47 f
+  data arrival time                                                  2.47
+
+  clock pclk (rise edge)                                  6.67       6.67
+  clock network delay (ideal)                             0.00       6.67
+  clock uncertainty                                      -0.07       6.60
+  u_apb_can_cdc/p_tx_hold_reg[64]/CLK (DFFARX1_RVT)       0.00       6.60 r
+  library setup time                                     -0.23       6.37
+  data required time                                                 6.37
+  --------------------------------------------------------------------------
+  data required time                                                 6.37
+  data arrival time                                                 -2.47
+  --------------------------------------------------------------------------
+  slack (MET)                                                        3.91
+
+
+  Startpoint: u_apb_can_cdc/p_tx_req_tog_reg
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_apb_can_cdc/p_tx_hold_reg[63]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  apb_can_cdc        8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/p_tx_req_tog_reg/CLK (DFFARX1_RVT)        0.00       0.00 r
+  u_apb_can_cdc/p_tx_req_tog_reg/Q (DFFARX1_RVT)          0.38       0.38 f
+  u_apb_can_cdc/U40/SO (HADDX1_RVT)                       0.27       0.65 r
+  u_apb_can_cdc/U41/Y (INVX0_RVT)                         0.04       0.70 f
+  u_apb_can_cdc/U16/Y (NAND2X0_RVT)                       0.38       1.07 r
+  u_apb_can_cdc/U3/Y (INVX0_RVT)                          0.42       1.50 f
+  u_apb_can_cdc/U459/Y (INVX2_RVT)                        0.35       1.84 r
+  u_apb_can_cdc/U4/Y (INVX0_RVT)                          0.28       2.13 f
+  u_apb_can_cdc/U491/Y (AO22X1_RVT)                       0.34       2.47 f
+  u_apb_can_cdc/p_tx_hold_reg[63]/D (DFFARX1_RVT)         0.00       2.47 f
+  data arrival time                                                  2.47
+
+  clock pclk (rise edge)                                  6.67       6.67
+  clock network delay (ideal)                             0.00       6.67
+  clock uncertainty                                      -0.07       6.60
+  u_apb_can_cdc/p_tx_hold_reg[63]/CLK (DFFARX1_RVT)       0.00       6.60 r
+  library setup time                                     -0.23       6.37
+  data required time                                                 6.37
+  --------------------------------------------------------------------------
+  data required time                                                 6.37
+  data arrival time                                                 -2.47
+  --------------------------------------------------------------------------
+  slack (MET)                                                        3.91
+
+
+  Startpoint: u_apb_can_cdc/p_tx_req_tog_reg
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_apb_can_cdc/p_tx_hold_reg[65]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  apb_can_cdc        8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/p_tx_req_tog_reg/CLK (DFFARX1_RVT)        0.00       0.00 r
+  u_apb_can_cdc/p_tx_req_tog_reg/Q (DFFARX1_RVT)          0.38       0.38 f
+  u_apb_can_cdc/U40/SO (HADDX1_RVT)                       0.27       0.65 r
+  u_apb_can_cdc/U41/Y (INVX0_RVT)                         0.04       0.70 f
+  u_apb_can_cdc/U16/Y (NAND2X0_RVT)                       0.38       1.07 r
+  u_apb_can_cdc/U3/Y (INVX0_RVT)                          0.42       1.50 f
+  u_apb_can_cdc/U459/Y (INVX2_RVT)                        0.35       1.84 r
+  u_apb_can_cdc/U4/Y (INVX0_RVT)                          0.28       2.13 f
+  u_apb_can_cdc/U489/Y (AO22X1_RVT)                       0.34       2.47 f
+  u_apb_can_cdc/p_tx_hold_reg[65]/D (DFFARX1_RVT)         0.00       2.47 f
+  data arrival time                                                  2.47
+
+  clock pclk (rise edge)                                  6.67       6.67
+  clock network delay (ideal)                             0.00       6.67
+  clock uncertainty                                      -0.07       6.60
+  u_apb_can_cdc/p_tx_hold_reg[65]/CLK (DFFARX1_RVT)       0.00       6.60 r
+  library setup time                                     -0.22       6.38
+  data required time                                                 6.38
+  --------------------------------------------------------------------------
+  data required time                                                 6.38
+  data arrival time                                                 -2.47
+  --------------------------------------------------------------------------
+  slack (MET)                                                        3.91
+
+
+  Startpoint: u_apb_can_cdc/p_tx_req_tog_reg
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_apb_can_cdc/p_tx_hold_reg[62]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  apb_can_cdc        8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/p_tx_req_tog_reg/CLK (DFFARX1_RVT)        0.00       0.00 r
+  u_apb_can_cdc/p_tx_req_tog_reg/Q (DFFARX1_RVT)          0.38       0.38 f
+  u_apb_can_cdc/U40/SO (HADDX1_RVT)                       0.27       0.65 r
+  u_apb_can_cdc/U41/Y (INVX0_RVT)                         0.04       0.70 f
+  u_apb_can_cdc/U16/Y (NAND2X0_RVT)                       0.38       1.07 r
+  u_apb_can_cdc/U3/Y (INVX0_RVT)                          0.42       1.50 f
+  u_apb_can_cdc/U459/Y (INVX2_RVT)                        0.35       1.84 r
+  u_apb_can_cdc/U4/Y (INVX0_RVT)                          0.28       2.13 f
+  u_apb_can_cdc/U492/Y (AO22X1_RVT)                       0.34       2.47 f
+  u_apb_can_cdc/p_tx_hold_reg[62]/D (DFFARX1_RVT)         0.00       2.47 f
+  data arrival time                                                  2.47
+
+  clock pclk (rise edge)                                  6.67       6.67
+  clock network delay (ideal)                             0.00       6.67
+  clock uncertainty                                      -0.07       6.60
+  u_apb_can_cdc/p_tx_hold_reg[62]/CLK (DFFARX1_RVT)       0.00       6.60 r
+  library setup time                                     -0.22       6.38
+  data required time                                                 6.38
+  --------------------------------------------------------------------------
+  data required time                                                 6.38
+  data arrival time                                                 -2.47
+  --------------------------------------------------------------------------
+  slack (MET)                                                        3.91
+
+
+  Startpoint: u_apb_can_cdc/p_tx_req_tog_reg
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_apb_can_cdc/p_tx_hold_reg[61]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  apb_can_cdc        8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/p_tx_req_tog_reg/CLK (DFFARX1_RVT)        0.00       0.00 r
+  u_apb_can_cdc/p_tx_req_tog_reg/Q (DFFARX1_RVT)          0.38       0.38 f
+  u_apb_can_cdc/U40/SO (HADDX1_RVT)                       0.27       0.65 r
+  u_apb_can_cdc/U41/Y (INVX0_RVT)                         0.04       0.70 f
+  u_apb_can_cdc/U16/Y (NAND2X0_RVT)                       0.38       1.07 r
+  u_apb_can_cdc/U3/Y (INVX0_RVT)                          0.42       1.50 f
+  u_apb_can_cdc/U459/Y (INVX2_RVT)                        0.35       1.84 r
+  u_apb_can_cdc/U4/Y (INVX0_RVT)                          0.28       2.13 f
+  u_apb_can_cdc/U493/Y (AO22X1_RVT)                       0.34       2.47 f
+  u_apb_can_cdc/p_tx_hold_reg[61]/D (DFFARX1_RVT)         0.00       2.47 f
+  data arrival time                                                  2.47
+
+  clock pclk (rise edge)                                  6.67       6.67
+  clock network delay (ideal)                             0.00       6.67
+  clock uncertainty                                      -0.07       6.60
+  u_apb_can_cdc/p_tx_hold_reg[61]/CLK (DFFARX1_RVT)       0.00       6.60 r
+  library setup time                                     -0.22       6.38
+  data required time                                                 6.38
+  --------------------------------------------------------------------------
+  data required time                                                 6.38
+  data arrival time                                                 -2.47
+  --------------------------------------------------------------------------
+  slack (MET)                                                        3.91
+
+
+  Startpoint: u_apb_can_cdc/p_tx_req_tog_reg
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_apb_can_cdc/p_tx_hold_reg[60]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  apb_can_cdc        8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/p_tx_req_tog_reg/CLK (DFFARX1_RVT)        0.00       0.00 r
+  u_apb_can_cdc/p_tx_req_tog_reg/Q (DFFARX1_RVT)          0.38       0.38 f
+  u_apb_can_cdc/U40/SO (HADDX1_RVT)                       0.27       0.65 r
+  u_apb_can_cdc/U41/Y (INVX0_RVT)                         0.04       0.70 f
+  u_apb_can_cdc/U16/Y (NAND2X0_RVT)                       0.38       1.07 r
+  u_apb_can_cdc/U3/Y (INVX0_RVT)                          0.42       1.50 f
+  u_apb_can_cdc/U459/Y (INVX2_RVT)                        0.35       1.84 r
+  u_apb_can_cdc/U4/Y (INVX0_RVT)                          0.28       2.13 f
+  u_apb_can_cdc/U494/Y (AO22X1_RVT)                       0.34       2.47 f
+  u_apb_can_cdc/p_tx_hold_reg[60]/D (DFFARX1_RVT)         0.00       2.47 f
+  data arrival time                                                  2.47
+
+  clock pclk (rise edge)                                  6.67       6.67
+  clock network delay (ideal)                             0.00       6.67
+  clock uncertainty                                      -0.07       6.60
+  u_apb_can_cdc/p_tx_hold_reg[60]/CLK (DFFARX1_RVT)       0.00       6.60 r
+  library setup time                                     -0.22       6.38
+  data required time                                                 6.38
+  --------------------------------------------------------------------------
+  data required time                                                 6.38
+  data arrival time                                                 -2.47
+  --------------------------------------------------------------------------
+  slack (MET)                                                        3.91
+
+
+  Startpoint: u_apb_can_cdc/p_tx_req_tog_reg
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_apb_can_cdc/p_tx_hold_reg[36]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  apb_can_cdc        8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/p_tx_req_tog_reg/CLK (DFFARX1_RVT)        0.00       0.00 r
+  u_apb_can_cdc/p_tx_req_tog_reg/Q (DFFARX1_RVT)          0.38       0.38 f
+  u_apb_can_cdc/U40/SO (HADDX1_RVT)                       0.27       0.65 r
+  u_apb_can_cdc/U41/Y (INVX0_RVT)                         0.04       0.70 f
+  u_apb_can_cdc/U16/Y (NAND2X0_RVT)                       0.38       1.07 r
+  u_apb_can_cdc/U3/Y (INVX0_RVT)                          0.42       1.50 f
+  u_apb_can_cdc/U459/Y (INVX2_RVT)                        0.35       1.84 r
+  u_apb_can_cdc/U4/Y (INVX0_RVT)                          0.28       2.13 f
+  u_apb_can_cdc/U518/Y (AO22X1_RVT)                       0.34       2.47 f
+  u_apb_can_cdc/p_tx_hold_reg[36]/D (DFFARX1_RVT)         0.00       2.47 f
+  data arrival time                                                  2.47
+
+  clock pclk (rise edge)                                  6.67       6.67
+  clock network delay (ideal)                             0.00       6.67
+  clock uncertainty                                      -0.07       6.60
+  u_apb_can_cdc/p_tx_hold_reg[36]/CLK (DFFARX1_RVT)       0.00       6.60 r
+  library setup time                                     -0.22       6.38
+  data required time                                                 6.38
+  --------------------------------------------------------------------------
+  data required time                                                 6.38
+  data arrival time                                                 -2.47
+  --------------------------------------------------------------------------
+  slack (MET)                                                        3.91
+
+
+  Startpoint: u_apb_can_cdc/p_tx_req_tog_reg
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_apb_can_cdc/p_tx_hold_reg[33]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  apb_can_cdc        8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/p_tx_req_tog_reg/CLK (DFFARX1_RVT)        0.00       0.00 r
+  u_apb_can_cdc/p_tx_req_tog_reg/Q (DFFARX1_RVT)          0.38       0.38 f
+  u_apb_can_cdc/U40/SO (HADDX1_RVT)                       0.27       0.65 r
+  u_apb_can_cdc/U41/Y (INVX0_RVT)                         0.04       0.70 f
+  u_apb_can_cdc/U16/Y (NAND2X0_RVT)                       0.38       1.07 r
+  u_apb_can_cdc/U3/Y (INVX0_RVT)                          0.42       1.50 f
+  u_apb_can_cdc/U459/Y (INVX2_RVT)                        0.35       1.84 r
+  u_apb_can_cdc/U4/Y (INVX0_RVT)                          0.28       2.13 f
+  u_apb_can_cdc/U521/Y (AO22X1_RVT)                       0.34       2.47 f
+  u_apb_can_cdc/p_tx_hold_reg[33]/D (DFFARX1_RVT)         0.00       2.47 f
+  data arrival time                                                  2.47
+
+  clock pclk (rise edge)                                  6.67       6.67
+  clock network delay (ideal)                             0.00       6.67
+  clock uncertainty                                      -0.07       6.60
+  u_apb_can_cdc/p_tx_hold_reg[33]/CLK (DFFARX1_RVT)       0.00       6.60 r
+  library setup time                                     -0.22       6.38
+  data required time                                                 6.38
+  --------------------------------------------------------------------------
+  data required time                                                 6.38
+  data arrival time                                                 -2.47
+  --------------------------------------------------------------------------
+  slack (MET)                                                        3.91
+
+
+  Startpoint: u_apb_can_cdc/p_tx_req_tog_reg
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_apb_can_cdc/p_tx_hold_reg[3]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  apb_can_cdc        8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/p_tx_req_tog_reg/CLK (DFFARX1_RVT)        0.00       0.00 r
+  u_apb_can_cdc/p_tx_req_tog_reg/Q (DFFARX1_RVT)          0.38       0.38 f
+  u_apb_can_cdc/U40/SO (HADDX1_RVT)                       0.27       0.65 r
+  u_apb_can_cdc/U41/Y (INVX0_RVT)                         0.04       0.70 f
+  u_apb_can_cdc/U16/Y (NAND2X0_RVT)                       0.38       1.07 r
+  u_apb_can_cdc/U3/Y (INVX0_RVT)                          0.42       1.50 f
+  u_apb_can_cdc/U459/Y (INVX2_RVT)                        0.35       1.84 r
+  u_apb_can_cdc/U4/Y (INVX0_RVT)                          0.28       2.13 f
+  u_apb_can_cdc/U552/Y (AO22X1_RVT)                       0.34       2.47 f
+  u_apb_can_cdc/p_tx_hold_reg[3]/D (DFFARX1_RVT)          0.00       2.47 f
+  data arrival time                                                  2.47
+
+  clock pclk (rise edge)                                  6.67       6.67
+  clock network delay (ideal)                             0.00       6.67
+  clock uncertainty                                      -0.07       6.60
+  u_apb_can_cdc/p_tx_hold_reg[3]/CLK (DFFARX1_RVT)        0.00       6.60 r
+  library setup time                                     -0.22       6.38
+  data required time                                                 6.38
+  --------------------------------------------------------------------------
+  data required time                                                 6.38
+  data arrival time                                                 -2.47
+  --------------------------------------------------------------------------
+  slack (MET)                                                        3.91
+
+
+  Startpoint: u_apb_can_cdc/p_tx_req_tog_reg
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_apb_can_cdc/p_tx_hold_reg[2]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  apb_can_cdc        8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/p_tx_req_tog_reg/CLK (DFFARX1_RVT)        0.00       0.00 r
+  u_apb_can_cdc/p_tx_req_tog_reg/Q (DFFARX1_RVT)          0.38       0.38 f
+  u_apb_can_cdc/U40/SO (HADDX1_RVT)                       0.27       0.65 r
+  u_apb_can_cdc/U41/Y (INVX0_RVT)                         0.04       0.70 f
+  u_apb_can_cdc/U16/Y (NAND2X0_RVT)                       0.38       1.07 r
+  u_apb_can_cdc/U3/Y (INVX0_RVT)                          0.42       1.50 f
+  u_apb_can_cdc/U459/Y (INVX2_RVT)                        0.35       1.84 r
+  u_apb_can_cdc/U4/Y (INVX0_RVT)                          0.28       2.13 f
+  u_apb_can_cdc/U553/Y (AO22X1_RVT)                       0.34       2.47 f
+  u_apb_can_cdc/p_tx_hold_reg[2]/D (DFFARX1_RVT)          0.00       2.47 f
+  data arrival time                                                  2.47
+
+  clock pclk (rise edge)                                  6.67       6.67
+  clock network delay (ideal)                             0.00       6.67
+  clock uncertainty                                      -0.07       6.60
+  u_apb_can_cdc/p_tx_hold_reg[2]/CLK (DFFARX1_RVT)        0.00       6.60 r
+  library setup time                                     -0.22       6.38
+  data required time                                                 6.38
+  --------------------------------------------------------------------------
+  data required time                                                 6.38
+  data arrival time                                                 -2.47
+  --------------------------------------------------------------------------
+  slack (MET)                                                        3.91
+
+
+  Startpoint: u_apb_can_cdc/p_tx_req_tog_reg
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_apb_can_cdc/p_tx_hold_reg[1]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  apb_can_cdc        8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/p_tx_req_tog_reg/CLK (DFFARX1_RVT)        0.00       0.00 r
+  u_apb_can_cdc/p_tx_req_tog_reg/Q (DFFARX1_RVT)          0.38       0.38 f
+  u_apb_can_cdc/U40/SO (HADDX1_RVT)                       0.27       0.65 r
+  u_apb_can_cdc/U41/Y (INVX0_RVT)                         0.04       0.70 f
+  u_apb_can_cdc/U16/Y (NAND2X0_RVT)                       0.38       1.07 r
+  u_apb_can_cdc/U3/Y (INVX0_RVT)                          0.42       1.50 f
+  u_apb_can_cdc/U459/Y (INVX2_RVT)                        0.35       1.84 r
+  u_apb_can_cdc/U4/Y (INVX0_RVT)                          0.28       2.13 f
+  u_apb_can_cdc/U554/Y (AO22X1_RVT)                       0.34       2.47 f
+  u_apb_can_cdc/p_tx_hold_reg[1]/D (DFFARX1_RVT)          0.00       2.47 f
+  data arrival time                                                  2.47
+
+  clock pclk (rise edge)                                  6.67       6.67
+  clock network delay (ideal)                             0.00       6.67
+  clock uncertainty                                      -0.07       6.60
+  u_apb_can_cdc/p_tx_hold_reg[1]/CLK (DFFARX1_RVT)        0.00       6.60 r
+  library setup time                                     -0.22       6.38
+  data required time                                                 6.38
+  --------------------------------------------------------------------------
+  data required time                                                 6.38
+  data arrival time                                                 -2.47
+  --------------------------------------------------------------------------
+  slack (MET)                                                        3.91
+
+
+  Startpoint: u_apb_can_cdc/p_tx_req_tog_reg
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_apb_can_cdc/p_tx_hold_reg[68]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  apb_can_cdc        8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/p_tx_req_tog_reg/CLK (DFFARX1_RVT)        0.00       0.00 r
+  u_apb_can_cdc/p_tx_req_tog_reg/Q (DFFARX1_RVT)          0.38       0.38 f
+  u_apb_can_cdc/U40/SO (HADDX1_RVT)                       0.27       0.65 r
+  u_apb_can_cdc/U41/Y (INVX0_RVT)                         0.04       0.70 f
+  u_apb_can_cdc/U16/Y (NAND2X0_RVT)                       0.38       1.07 r
+  u_apb_can_cdc/U3/Y (INVX0_RVT)                          0.42       1.50 f
+  u_apb_can_cdc/U459/Y (INVX2_RVT)                        0.35       1.84 r
+  u_apb_can_cdc/U4/Y (INVX0_RVT)                          0.28       2.13 f
+  u_apb_can_cdc/U486/Y (AO22X1_RVT)                       0.34       2.47 f
+  u_apb_can_cdc/p_tx_hold_reg[68]/D (DFFARX1_RVT)         0.00       2.47 f
+  data arrival time                                                  2.47
+
+  clock pclk (rise edge)                                  6.67       6.67
+  clock network delay (ideal)                             0.00       6.67
+  clock uncertainty                                      -0.07       6.60
+  u_apb_can_cdc/p_tx_hold_reg[68]/CLK (DFFARX1_RVT)       0.00       6.60 r
+  library setup time                                     -0.22       6.38
+  data required time                                                 6.38
+  --------------------------------------------------------------------------
+  data required time                                                 6.38
+  data arrival time                                                 -2.47
+  --------------------------------------------------------------------------
+  slack (MET)                                                        3.92
+
+
+  Startpoint: u_apb_can_cdc/p_tx_req_tog_reg
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_apb_can_cdc/p_tx_hold_reg[67]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  apb_can_cdc        8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/p_tx_req_tog_reg/CLK (DFFARX1_RVT)        0.00       0.00 r
+  u_apb_can_cdc/p_tx_req_tog_reg/Q (DFFARX1_RVT)          0.38       0.38 f
+  u_apb_can_cdc/U40/SO (HADDX1_RVT)                       0.27       0.65 r
+  u_apb_can_cdc/U41/Y (INVX0_RVT)                         0.04       0.70 f
+  u_apb_can_cdc/U16/Y (NAND2X0_RVT)                       0.38       1.07 r
+  u_apb_can_cdc/U3/Y (INVX0_RVT)                          0.42       1.50 f
+  u_apb_can_cdc/U459/Y (INVX2_RVT)                        0.35       1.84 r
+  u_apb_can_cdc/U4/Y (INVX0_RVT)                          0.28       2.13 f
+  u_apb_can_cdc/U487/Y (AO22X1_RVT)                       0.34       2.47 f
+  u_apb_can_cdc/p_tx_hold_reg[67]/D (DFFARX1_RVT)         0.00       2.47 f
+  data arrival time                                                  2.47
+
+  clock pclk (rise edge)                                  6.67       6.67
+  clock network delay (ideal)                             0.00       6.67
+  clock uncertainty                                      -0.07       6.60
+  u_apb_can_cdc/p_tx_hold_reg[67]/CLK (DFFARX1_RVT)       0.00       6.60 r
+  library setup time                                     -0.22       6.38
+  data required time                                                 6.38
+  --------------------------------------------------------------------------
+  data required time                                                 6.38
+  data arrival time                                                 -2.47
+  --------------------------------------------------------------------------
+  slack (MET)                                                        3.92
+
+
+  Startpoint: u_apb_can_cdc/p_tx_req_tog_reg
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_apb_can_cdc/p_tx_hold_reg[66]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  apb_can_cdc        8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/p_tx_req_tog_reg/CLK (DFFARX1_RVT)        0.00       0.00 r
+  u_apb_can_cdc/p_tx_req_tog_reg/Q (DFFARX1_RVT)          0.38       0.38 f
+  u_apb_can_cdc/U40/SO (HADDX1_RVT)                       0.27       0.65 r
+  u_apb_can_cdc/U41/Y (INVX0_RVT)                         0.04       0.70 f
+  u_apb_can_cdc/U16/Y (NAND2X0_RVT)                       0.38       1.07 r
+  u_apb_can_cdc/U3/Y (INVX0_RVT)                          0.42       1.50 f
+  u_apb_can_cdc/U459/Y (INVX2_RVT)                        0.35       1.84 r
+  u_apb_can_cdc/U4/Y (INVX0_RVT)                          0.28       2.13 f
+  u_apb_can_cdc/U488/Y (AO22X1_RVT)                       0.34       2.47 f
+  u_apb_can_cdc/p_tx_hold_reg[66]/D (DFFARX1_RVT)         0.00       2.47 f
+  data arrival time                                                  2.47
+
+  clock pclk (rise edge)                                  6.67       6.67
+  clock network delay (ideal)                             0.00       6.67
+  clock uncertainty                                      -0.07       6.60
+  u_apb_can_cdc/p_tx_hold_reg[66]/CLK (DFFARX1_RVT)       0.00       6.60 r
+  library setup time                                     -0.22       6.38
+  data required time                                                 6.38
+  --------------------------------------------------------------------------
+  data required time                                                 6.38
+  data arrival time                                                 -2.47
+  --------------------------------------------------------------------------
+  slack (MET)                                                        3.92
+
+
+  Startpoint: u_apb_can_cdc/p_tx_req_tog_reg
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_apb_can_cdc/p_tx_hold_reg[44]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  apb_can_cdc        8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/p_tx_req_tog_reg/CLK (DFFARX1_RVT)        0.00       0.00 r
+  u_apb_can_cdc/p_tx_req_tog_reg/Q (DFFARX1_RVT)          0.38       0.38 f
+  u_apb_can_cdc/U40/SO (HADDX1_RVT)                       0.27       0.65 r
+  u_apb_can_cdc/U41/Y (INVX0_RVT)                         0.04       0.70 f
+  u_apb_can_cdc/U16/Y (NAND2X0_RVT)                       0.38       1.07 r
+  u_apb_can_cdc/U3/Y (INVX0_RVT)                          0.42       1.50 f
+  u_apb_can_cdc/U459/Y (INVX2_RVT)                        0.35       1.84 r
+  u_apb_can_cdc/U4/Y (INVX0_RVT)                          0.28       2.13 f
+  u_apb_can_cdc/U510/Y (AO22X1_RVT)                       0.34       2.47 f
+  u_apb_can_cdc/p_tx_hold_reg[44]/D (DFFARX1_RVT)         0.00       2.47 f
+  data arrival time                                                  2.47
+
+  clock pclk (rise edge)                                  6.67       6.67
+  clock network delay (ideal)                             0.00       6.67
+  clock uncertainty                                      -0.07       6.60
+  u_apb_can_cdc/p_tx_hold_reg[44]/CLK (DFFARX1_RVT)       0.00       6.60 r
+  library setup time                                     -0.22       6.38
+  data required time                                                 6.38
+  --------------------------------------------------------------------------
+  data required time                                                 6.38
+  data arrival time                                                 -2.47
+  --------------------------------------------------------------------------
+  slack (MET)                                                        3.92
+
+
+  Startpoint: u_apb_can_cdc/p_tx_req_tog_reg
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_apb_can_cdc/p_tx_hold_reg[17]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  apb_can_cdc        8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/p_tx_req_tog_reg/CLK (DFFARX1_RVT)        0.00       0.00 r
+  u_apb_can_cdc/p_tx_req_tog_reg/Q (DFFARX1_RVT)          0.38       0.38 f
+  u_apb_can_cdc/U40/SO (HADDX1_RVT)                       0.27       0.65 r
+  u_apb_can_cdc/U41/Y (INVX0_RVT)                         0.04       0.70 f
+  u_apb_can_cdc/U16/Y (NAND2X0_RVT)                       0.38       1.07 r
+  u_apb_can_cdc/U3/Y (INVX0_RVT)                          0.42       1.50 f
+  u_apb_can_cdc/U459/Y (INVX2_RVT)                        0.35       1.84 r
+  u_apb_can_cdc/U4/Y (INVX0_RVT)                          0.28       2.13 f
+  u_apb_can_cdc/U538/Y (AO22X1_RVT)                       0.34       2.47 f
+  u_apb_can_cdc/p_tx_hold_reg[17]/D (DFFARX1_RVT)         0.00       2.47 f
+  data arrival time                                                  2.47
+
+  clock pclk (rise edge)                                  6.67       6.67
+  clock network delay (ideal)                             0.00       6.67
+  clock uncertainty                                      -0.07       6.60
+  u_apb_can_cdc/p_tx_hold_reg[17]/CLK (DFFARX1_RVT)       0.00       6.60 r
+  library setup time                                     -0.22       6.38
+  data required time                                                 6.38
+  --------------------------------------------------------------------------
+  data required time                                                 6.38
+  data arrival time                                                 -2.47
+  --------------------------------------------------------------------------
+  slack (MET)                                                        3.92
+
+
+  Startpoint: u_apb_can_cdc/p_tx_req_tog_reg
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_apb_can_cdc/p_tx_hold_reg[42]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  apb_can_cdc        8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/p_tx_req_tog_reg/CLK (DFFARX1_RVT)        0.00       0.00 r
+  u_apb_can_cdc/p_tx_req_tog_reg/Q (DFFARX1_RVT)          0.38       0.38 f
+  u_apb_can_cdc/U40/SO (HADDX1_RVT)                       0.27       0.65 r
+  u_apb_can_cdc/U41/Y (INVX0_RVT)                         0.04       0.70 f
+  u_apb_can_cdc/U16/Y (NAND2X0_RVT)                       0.38       1.07 r
+  u_apb_can_cdc/U3/Y (INVX0_RVT)                          0.42       1.50 f
+  u_apb_can_cdc/U459/Y (INVX2_RVT)                        0.35       1.84 r
+  u_apb_can_cdc/U4/Y (INVX0_RVT)                          0.28       2.13 f
+  u_apb_can_cdc/U512/Y (AO22X1_RVT)                       0.34       2.47 f
+  u_apb_can_cdc/p_tx_hold_reg[42]/D (DFFARX1_RVT)         0.00       2.47 f
+  data arrival time                                                  2.47
+
+  clock pclk (rise edge)                                  6.67       6.67
+  clock network delay (ideal)                             0.00       6.67
+  clock uncertainty                                      -0.07       6.60
+  u_apb_can_cdc/p_tx_hold_reg[42]/CLK (DFFARX1_RVT)       0.00       6.60 r
+  library setup time                                     -0.21       6.39
+  data required time                                                 6.39
+  --------------------------------------------------------------------------
+  data required time                                                 6.39
+  data arrival time                                                 -2.47
+  --------------------------------------------------------------------------
+  slack (MET)                                                        3.92
+
+
+  Startpoint: u_apb_can_cdc/p_tx_req_tog_reg
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_apb_can_cdc/p_tx_hold_reg[40]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  apb_can_cdc        8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/p_tx_req_tog_reg/CLK (DFFARX1_RVT)        0.00       0.00 r
+  u_apb_can_cdc/p_tx_req_tog_reg/Q (DFFARX1_RVT)          0.38       0.38 f
+  u_apb_can_cdc/U40/SO (HADDX1_RVT)                       0.27       0.65 r
+  u_apb_can_cdc/U41/Y (INVX0_RVT)                         0.04       0.70 f
+  u_apb_can_cdc/U16/Y (NAND2X0_RVT)                       0.38       1.07 r
+  u_apb_can_cdc/U3/Y (INVX0_RVT)                          0.42       1.50 f
+  u_apb_can_cdc/U459/Y (INVX2_RVT)                        0.35       1.84 r
+  u_apb_can_cdc/U4/Y (INVX0_RVT)                          0.28       2.13 f
+  u_apb_can_cdc/U514/Y (AO22X1_RVT)                       0.34       2.47 f
+  u_apb_can_cdc/p_tx_hold_reg[40]/D (DFFARX1_RVT)         0.00       2.47 f
+  data arrival time                                                  2.47
+
+  clock pclk (rise edge)                                  6.67       6.67
+  clock network delay (ideal)                             0.00       6.67
+  clock uncertainty                                      -0.07       6.60
+  u_apb_can_cdc/p_tx_hold_reg[40]/CLK (DFFARX1_RVT)       0.00       6.60 r
+  library setup time                                     -0.21       6.39
+  data required time                                                 6.39
+  --------------------------------------------------------------------------
+  data required time                                                 6.39
+  data arrival time                                                 -2.47
+  --------------------------------------------------------------------------
+  slack (MET)                                                        3.92
+
+
+  Startpoint: u_apb_can_cdc/p_tx_req_tog_reg
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_apb_can_cdc/p_tx_hold_reg[38]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  apb_can_cdc        8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/p_tx_req_tog_reg/CLK (DFFARX1_RVT)        0.00       0.00 r
+  u_apb_can_cdc/p_tx_req_tog_reg/Q (DFFARX1_RVT)          0.38       0.38 f
+  u_apb_can_cdc/U40/SO (HADDX1_RVT)                       0.27       0.65 r
+  u_apb_can_cdc/U41/Y (INVX0_RVT)                         0.04       0.70 f
+  u_apb_can_cdc/U16/Y (NAND2X0_RVT)                       0.38       1.07 r
+  u_apb_can_cdc/U3/Y (INVX0_RVT)                          0.42       1.50 f
+  u_apb_can_cdc/U459/Y (INVX2_RVT)                        0.35       1.84 r
+  u_apb_can_cdc/U4/Y (INVX0_RVT)                          0.28       2.13 f
+  u_apb_can_cdc/U516/Y (AO22X1_RVT)                       0.34       2.47 f
+  u_apb_can_cdc/p_tx_hold_reg[38]/D (DFFARX1_RVT)         0.00       2.47 f
+  data arrival time                                                  2.47
+
+  clock pclk (rise edge)                                  6.67       6.67
+  clock network delay (ideal)                             0.00       6.67
+  clock uncertainty                                      -0.07       6.60
+  u_apb_can_cdc/p_tx_hold_reg[38]/CLK (DFFARX1_RVT)       0.00       6.60 r
+  library setup time                                     -0.21       6.39
+  data required time                                                 6.39
+  --------------------------------------------------------------------------
+  data required time                                                 6.39
+  data arrival time                                                 -2.47
+  --------------------------------------------------------------------------
+  slack (MET)                                                        3.92
+
+
+1

@@ -1,0 +1,22 @@
+Warning: Design 'can_controller_top' has '1' unresolved references. For more detailed information, use the "link" command. (UID-341)
+ 
+****************************************
+Report : clocks
+Design : can_controller_top
+Version: S-2021.06-SP4
+Date   : Wed Dec 23 01:03:29 2026
+****************************************
+
+Attributes:
+    d - dont_touch_network
+    f - fix_hold
+    p - propagated_clock
+    G - generated_clock
+    g - lib_generated_clock
+
+Clock          Period   Waveform            Attrs     Sources
+--------------------------------------------------------------------------------
+can_clk         14.29   {0 7.14285}                   {can_clk}
+pclk             6.67   {0 3.33335}                   {pclk}
+--------------------------------------------------------------------------------
+1

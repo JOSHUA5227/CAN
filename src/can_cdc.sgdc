@@ -1,0 +1,4 @@
+current_design "can_controller_top" 
+clock -name pclk -domain d1 -period 6.6667 -tag CLOCK_DOMAIN_1 -edge {0 3.3333} 
+clock -name can_clk -domain d2 -period 14.2857 -tag CLOCK_DOMAIN_2 -edge {0 7.14285} 
+reset -name rst_n -value 0 

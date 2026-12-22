@@ -1,0 +1,1519 @@
+Warning: Design 'can_controller_top' has '1' unresolved references. For more detailed information, use the "link" command. (UID-341)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay min
+        -max_paths 20
+Design : can_controller_top
+Version: S-2021.06-SP4
+Date   : Wed Dec 23 01:03:29 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: ss0p75v25c   Library: saed32rvt_ss0p75v25c
+Wire Load Model Mode: enclosed
+
+  Startpoint: u_can_controller/u_acceptance_filter/counter_reg[0]
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_can_controller/u_acceptance_filter/counter_reg[0]
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_controller     8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_can_controller/u_acceptance_filter/counter_reg[0]/CLK (DFFARX1_RVT)
+                                                          0.00 #     0.00 r
+  u_can_controller/u_acceptance_filter/counter_reg[0]/QN (DFFARX1_RVT)
+                                                          0.24       0.24 f
+  u_can_controller/u_acceptance_filter/counter_reg[0]/D (DFFARX1_RVT)
+                                                          0.00       0.24 f
+  data arrival time                                                  0.24
+
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.14       0.14
+  u_can_controller/u_acceptance_filter/counter_reg[0]/CLK (DFFARX1_RVT)
+                                                          0.00       0.14 r
+  library hold time                                      -0.07       0.08
+  data required time                                                 0.08
+  --------------------------------------------------------------------------
+  data required time                                                 0.08
+  data arrival time                                                 -0.24
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.17
+
+
+  Startpoint: u_apb_can_cdc/c_cfg_req_sync_reg[0]
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_apb_can_cdc/c_cfg_req_sync_reg[1]
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  apb_can_cdc        8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/c_cfg_req_sync_reg[0]/CLK (DFFARX1_RVT)
+                                                          0.00 #     0.00 r
+  u_apb_can_cdc/c_cfg_req_sync_reg[0]/Q (DFFARX1_RVT)     0.36       0.36 f
+  u_apb_can_cdc/c_cfg_req_sync_reg[1]/D (DFFARX1_RVT)     0.00       0.36 f
+  data arrival time                                                  0.36
+
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.14       0.14
+  u_apb_can_cdc/c_cfg_req_sync_reg[1]/CLK (DFFARX1_RVT)
+                                                          0.00       0.14 r
+  library hold time                                      -0.04       0.10
+  data required time                                                 0.10
+  --------------------------------------------------------------------------
+  data required time                                                 0.10
+  data arrival time                                                 -0.36
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.26
+
+
+  Startpoint: u_apb_can_cdc/c_tx_req_sync_reg[0]
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_apb_can_cdc/c_tx_req_sync_reg[1]
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  apb_can_cdc        8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/c_tx_req_sync_reg[0]/CLK (DFFARX1_RVT)
+                                                          0.00 #     0.00 r
+  u_apb_can_cdc/c_tx_req_sync_reg[0]/Q (DFFARX1_RVT)      0.36       0.36 f
+  u_apb_can_cdc/c_tx_req_sync_reg[1]/D (DFFARX1_RVT)      0.00       0.36 f
+  data arrival time                                                  0.36
+
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.14       0.14
+  u_apb_can_cdc/c_tx_req_sync_reg[1]/CLK (DFFARX1_RVT)
+                                                          0.00       0.14 r
+  library hold time                                      -0.04       0.10
+  data required time                                                 0.10
+  --------------------------------------------------------------------------
+  data required time                                                 0.10
+  data arrival time                                                 -0.36
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.26
+
+
+  Startpoint: u_can_reset_sync/sync1_reg/CLK
+              (internal path startpoint clocked by can_clk)
+  Endpoint: u_can_reset_sync/sync2_reg
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    0.00       0.00 r
+  u_can_reset_sync/sync1_reg/CLK (DFFARX1_RVT)            0.00 #     0.00 r
+  u_can_reset_sync/sync1_reg/Q (DFFARX1_RVT)              0.36       0.36 f
+  u_can_reset_sync/sync2_reg/D (DFFARX1_RVT)              0.00       0.36 f
+  data arrival time                                                  0.36
+
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.14       0.14
+  u_can_reset_sync/sync2_reg/CLK (DFFARX1_RVT)            0.00       0.14 r
+  library hold time                                      -0.04       0.10
+  data required time                                                 0.10
+  --------------------------------------------------------------------------
+  data required time                                                 0.10
+  data arrival time                                                 -0.36
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.26
+
+
+  Startpoint: u_can_apb_cdc/u_rx_async_fifo/u_r_sync/q_reg[0][3]
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_can_apb_cdc/u_rx_async_fifo/u_r_sync/q_reg[1][3]
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  async_fifo_WIDTH131_DEPTH8
+                     16000                 saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_can_apb_cdc/u_rx_async_fifo/u_r_sync/q_reg[0][3]/CLK (DFFARX1_RVT)
+                                                          0.00 #     0.00 r
+  u_can_apb_cdc/u_rx_async_fifo/u_r_sync/q_reg[0][3]/Q (DFFARX1_RVT)
+                                                          0.36       0.36 f
+  u_can_apb_cdc/u_rx_async_fifo/u_r_sync/q_reg[1][3]/D (DFFARX1_RVT)
+                                                          0.00       0.36 f
+  data arrival time                                                  0.36
+
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.14       0.14
+  u_can_apb_cdc/u_rx_async_fifo/u_r_sync/q_reg[1][3]/CLK (DFFARX1_RVT)
+                                                          0.00       0.14 r
+  library hold time                                      -0.04       0.10
+  data required time                                                 0.10
+  --------------------------------------------------------------------------
+  data required time                                                 0.10
+  data arrival time                                                 -0.36
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.26
+
+
+  Startpoint: u_can_apb_cdc/u_rx_async_fifo/u_r_sync/q_reg[0][0]
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_can_apb_cdc/u_rx_async_fifo/u_r_sync/q_reg[1][0]
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  async_fifo_WIDTH131_DEPTH8
+                     16000                 saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_can_apb_cdc/u_rx_async_fifo/u_r_sync/q_reg[0][0]/CLK (DFFARX1_RVT)
+                                                          0.00 #     0.00 r
+  u_can_apb_cdc/u_rx_async_fifo/u_r_sync/q_reg[0][0]/Q (DFFARX1_RVT)
+                                                          0.36       0.36 f
+  u_can_apb_cdc/u_rx_async_fifo/u_r_sync/q_reg[1][0]/D (DFFARX1_RVT)
+                                                          0.00       0.36 f
+  data arrival time                                                  0.36
+
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.14       0.14
+  u_can_apb_cdc/u_rx_async_fifo/u_r_sync/q_reg[1][0]/CLK (DFFARX1_RVT)
+                                                          0.00       0.14 r
+  library hold time                                      -0.04       0.10
+  data required time                                                 0.10
+  --------------------------------------------------------------------------
+  data required time                                                 0.10
+  data arrival time                                                 -0.36
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.26
+
+
+  Startpoint: u_can_apb_cdc/u_rx_async_fifo/u_r_sync/q_reg[0][1]
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_can_apb_cdc/u_rx_async_fifo/u_r_sync/q_reg[1][1]
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  async_fifo_WIDTH131_DEPTH8
+                     16000                 saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_can_apb_cdc/u_rx_async_fifo/u_r_sync/q_reg[0][1]/CLK (DFFARX1_RVT)
+                                                          0.00 #     0.00 r
+  u_can_apb_cdc/u_rx_async_fifo/u_r_sync/q_reg[0][1]/Q (DFFARX1_RVT)
+                                                          0.36       0.36 f
+  u_can_apb_cdc/u_rx_async_fifo/u_r_sync/q_reg[1][1]/D (DFFARX1_RVT)
+                                                          0.00       0.36 f
+  data arrival time                                                  0.36
+
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.14       0.14
+  u_can_apb_cdc/u_rx_async_fifo/u_r_sync/q_reg[1][1]/CLK (DFFARX1_RVT)
+                                                          0.00       0.14 r
+  library hold time                                      -0.04       0.10
+  data required time                                                 0.10
+  --------------------------------------------------------------------------
+  data required time                                                 0.10
+  data arrival time                                                 -0.36
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.26
+
+
+  Startpoint: u_can_apb_cdc/u_rx_async_fifo/u_r_sync/q_reg[0][2]
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_can_apb_cdc/u_rx_async_fifo/u_r_sync/q_reg[1][2]
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  async_fifo_WIDTH131_DEPTH8
+                     16000                 saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_can_apb_cdc/u_rx_async_fifo/u_r_sync/q_reg[0][2]/CLK (DFFARX1_RVT)
+                                                          0.00 #     0.00 r
+  u_can_apb_cdc/u_rx_async_fifo/u_r_sync/q_reg[0][2]/Q (DFFARX1_RVT)
+                                                          0.36       0.36 f
+  u_can_apb_cdc/u_rx_async_fifo/u_r_sync/q_reg[1][2]/D (DFFARX1_RVT)
+                                                          0.00       0.36 f
+  data arrival time                                                  0.36
+
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.14       0.14
+  u_can_apb_cdc/u_rx_async_fifo/u_r_sync/q_reg[1][2]/CLK (DFFARX1_RVT)
+                                                          0.00       0.14 r
+  library hold time                                      -0.04       0.10
+  data required time                                                 0.10
+  --------------------------------------------------------------------------
+  data required time                                                 0.10
+  data arrival time                                                 -0.36
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.26
+
+
+  Startpoint: u_can_apb_cdc/c_error_ack_sync_reg[0]
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_can_apb_cdc/c_error_ack_sync_reg[1]
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_apb_cdc_FIFO_WIDTH131_FIFO_DEPTH8
+                     16000                 saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_can_apb_cdc/c_error_ack_sync_reg[0]/CLK (DFFARX1_RVT)
+                                                          0.00 #     0.00 r
+  u_can_apb_cdc/c_error_ack_sync_reg[0]/Q (DFFARX1_RVT)
+                                                          0.36       0.36 f
+  u_can_apb_cdc/c_error_ack_sync_reg[1]/D (DFFARX1_RVT)
+                                                          0.00       0.36 f
+  data arrival time                                                  0.36
+
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.14       0.14
+  u_can_apb_cdc/c_error_ack_sync_reg[1]/CLK (DFFARX1_RVT)
+                                                          0.00       0.14 r
+  library hold time                                      -0.04       0.10
+  data required time                                                 0.10
+  --------------------------------------------------------------------------
+  data required time                                                 0.10
+  data arrival time                                                 -0.36
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.26
+
+
+  Startpoint: u_apb_can_cdc/c_cfg_req_sync_reg[1]
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_apb_can_cdc/c_cfg_req_sync_reg[2]
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  apb_can_cdc        8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/c_cfg_req_sync_reg[1]/CLK (DFFARX1_RVT)
+                                                          0.00 #     0.00 r
+  u_apb_can_cdc/c_cfg_req_sync_reg[1]/Q (DFFARX1_RVT)     0.37       0.37 f
+  u_apb_can_cdc/c_cfg_req_sync_reg[2]/D (DFFARX1_RVT)     0.00       0.37 f
+  data arrival time                                                  0.37
+
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.14       0.14
+  u_apb_can_cdc/c_cfg_req_sync_reg[2]/CLK (DFFARX1_RVT)
+                                                          0.00       0.14 r
+  library hold time                                      -0.05       0.09
+  data required time                                                 0.09
+  --------------------------------------------------------------------------
+  data required time                                                 0.09
+  data arrival time                                                 -0.37
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.28
+
+
+  Startpoint: u_can_controller/u_bit_stuffer/count_reg[2]
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_can_controller/u_bit_stuffer/count_reg[2]
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_controller     8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_can_controller/u_bit_stuffer/count_reg[2]/CLK (DFFARX1_RVT)
+                                                          0.00 #     0.00 r
+  u_can_controller/u_bit_stuffer/count_reg[2]/QN (DFFARX1_RVT)
+                                                          0.23       0.23 f
+  u_can_controller/U1279/Y (AO22X1_RVT)                   0.15       0.38 f
+  u_can_controller/u_bit_stuffer/count_reg[2]/D (DFFARX1_RVT)
+                                                          0.00       0.38 f
+  data arrival time                                                  0.38
+
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.14       0.14
+  u_can_controller/u_bit_stuffer/count_reg[2]/CLK (DFFARX1_RVT)
+                                                          0.00       0.14 r
+  library hold time                                      -0.04       0.10
+  data required time                                                 0.10
+  --------------------------------------------------------------------------
+  data required time                                                 0.10
+  data arrival time                                                 -0.38
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.28
+
+
+  Startpoint: u_can_controller/u_frame_ctrl/overload_count_reg[0]
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_can_controller/u_frame_ctrl/overload_count_reg[0]
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_controller     8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_can_controller/u_frame_ctrl/overload_count_reg[0]/CLK (DFFARX1_RVT)
+                                                          0.00 #     0.00 r
+  u_can_controller/u_frame_ctrl/overload_count_reg[0]/QN (DFFARX1_RVT)
+                                                          0.23       0.23 f
+  u_can_controller/U1602/Y (AO22X1_RVT)                   0.15       0.38 f
+  u_can_controller/u_frame_ctrl/overload_count_reg[0]/D (DFFARX1_RVT)
+                                                          0.00       0.38 f
+  data arrival time                                                  0.38
+
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.14       0.14
+  u_can_controller/u_frame_ctrl/overload_count_reg[0]/CLK (DFFARX1_RVT)
+                                                          0.00       0.14 r
+  library hold time                                      -0.04       0.10
+  data required time                                                 0.10
+  --------------------------------------------------------------------------
+  data required time                                                 0.10
+  data arrival time                                                 -0.38
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.28
+
+
+  Startpoint: u_apb_can_cdc/c_tx_req_sync_reg[1]
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_apb_can_cdc/c_tx_req_sync_reg[2]
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  apb_can_cdc        8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/c_tx_req_sync_reg[1]/CLK (DFFARX1_RVT)
+                                                          0.00 #     0.00 r
+  u_apb_can_cdc/c_tx_req_sync_reg[1]/Q (DFFARX1_RVT)      0.37       0.37 f
+  u_apb_can_cdc/c_tx_req_sync_reg[2]/D (DFFARX1_RVT)      0.00       0.37 f
+  data arrival time                                                  0.37
+
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.14       0.14
+  u_apb_can_cdc/c_tx_req_sync_reg[2]/CLK (DFFARX1_RVT)
+                                                          0.00       0.14 r
+  library hold time                                      -0.05       0.09
+  data required time                                                 0.09
+  --------------------------------------------------------------------------
+  data required time                                                 0.09
+  data arrival time                                                 -0.37
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.28
+
+
+  Startpoint: u_can_controller/u_rx_sample/q0_reg
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_can_controller/u_rx_sample/q1_reg
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_controller     8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_can_controller/u_rx_sample/q0_reg/CLK (DFFASX1_RVT)
+                                                          0.00 #     0.00 r
+  u_can_controller/u_rx_sample/q0_reg/Q (DFFASX1_RVT)     0.38       0.38 f
+  u_can_controller/u_rx_sample/q1_reg/D (DFFASX1_RVT)     0.00       0.38 f
+  data arrival time                                                  0.38
+
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.14       0.14
+  u_can_controller/u_rx_sample/q1_reg/CLK (DFFASX1_RVT)
+                                                          0.00       0.14 r
+  library hold time                                      -0.04       0.10
+  data required time                                                 0.10
+  --------------------------------------------------------------------------
+  data required time                                                 0.10
+  data arrival time                                                 -0.38
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.28
+
+
+  Startpoint: u_can_controller/u_rx_sample/q1_reg
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_can_controller/u_bit_timing/prev_raw_bit_reg
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_controller     8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_can_controller/u_rx_sample/q1_reg/CLK (DFFASX1_RVT)
+                                                          0.00 #     0.00 r
+  u_can_controller/u_rx_sample/q1_reg/Q (DFFASX1_RVT)     0.39       0.39 f
+  u_can_controller/u_bit_timing/prev_raw_bit_reg/D (DFFASX1_RVT)
+                                                          0.00       0.39 f
+  data arrival time                                                  0.39
+
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.14       0.14
+  u_can_controller/u_bit_timing/prev_raw_bit_reg/CLK (DFFASX1_RVT)
+                                                          0.00       0.14 r
+  library hold time                                      -0.04       0.10
+  data required time                                                 0.10
+  --------------------------------------------------------------------------
+  data required time                                                 0.10
+  data arrival time                                                 -0.39
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.29
+
+
+  Startpoint: u_can_controller/u_bus_monitor/error_count_128_reg[0]
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_can_controller/u_bus_monitor/error_count_128_reg[0]
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_controller     8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_can_controller/u_bus_monitor/error_count_128_reg[0]/CLK (DFFARX1_RVT)
+                                                          0.00 #     0.00 r
+  u_can_controller/u_bus_monitor/error_count_128_reg[0]/QN (DFFARX1_RVT)
+                                                          0.24       0.24 f
+  u_can_controller/U1579/Y (AO22X1_RVT)                   0.16       0.40 f
+  u_can_controller/u_bus_monitor/error_count_128_reg[0]/D (DFFARX1_RVT)
+                                                          0.00       0.40 f
+  data arrival time                                                  0.40
+
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.14       0.14
+  u_can_controller/u_bus_monitor/error_count_128_reg[0]/CLK (DFFARX1_RVT)
+                                                          0.00       0.14 r
+  library hold time                                      -0.04       0.10
+  data required time                                                 0.10
+  --------------------------------------------------------------------------
+  data required time                                                 0.10
+  data arrival time                                                 -0.40
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.29
+
+
+  Startpoint: u_can_controller/u_acceptance_filter/counter_reg[0]
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_can_controller/u_acceptance_filter/counter_reg[1]
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_controller     8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_can_controller/u_acceptance_filter/counter_reg[0]/CLK (DFFARX1_RVT)
+                                                          0.00 #     0.00 r
+  u_can_controller/u_acceptance_filter/counter_reg[0]/QN (DFFARX1_RVT)
+                                                          0.24       0.24 f
+  u_can_controller/U1048/Y (AO22X1_RVT)                   0.16       0.40 f
+  u_can_controller/u_acceptance_filter/counter_reg[1]/D (DFFARX1_RVT)
+                                                          0.00       0.40 f
+  data arrival time                                                  0.40
+
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.14       0.14
+  u_can_controller/u_acceptance_filter/counter_reg[1]/CLK (DFFARX1_RVT)
+                                                          0.00       0.14 r
+  library hold time                                      -0.04       0.10
+  data required time                                                 0.10
+  --------------------------------------------------------------------------
+  data required time                                                 0.10
+  data arrival time                                                 -0.40
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.30
+
+
+  Startpoint: u_can_controller/u_bus_monitor/tec_reg[8]
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_can_controller/u_bus_monitor/present_state_reg[0]
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_controller     8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_can_controller/u_bus_monitor/tec_reg[8]/CLK (DFFARX1_RVT)
+                                                          0.00 #     0.00 r
+  u_can_controller/u_bus_monitor/tec_reg[8]/QN (DFFARX1_RVT)
+                                                          0.23       0.23 f
+  u_can_controller/U868/Y (AND3X1_RVT)                    0.17       0.40 f
+  u_can_controller/u_bus_monitor/present_state_reg[0]/D (DFFARX1_RVT)
+                                                          0.00       0.40 f
+  data arrival time                                                  0.40
+
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.14       0.14
+  u_can_controller/u_bus_monitor/present_state_reg[0]/CLK (DFFARX1_RVT)
+                                                          0.00       0.14 r
+  library hold time                                      -0.05       0.10
+  data required time                                                 0.10
+  --------------------------------------------------------------------------
+  data required time                                                 0.10
+  data arrival time                                                 -0.40
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.31
+
+
+  Startpoint: u_can_apb_cdc/u_rx_async_fifo/w_ptr_reg[3]
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_can_apb_cdc/u_rx_async_fifo/w_ptr_reg[3]
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  async_fifo_WIDTH131_DEPTH8
+                     16000                 saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_can_apb_cdc/u_rx_async_fifo/w_ptr_reg[3]/CLK (DFFARX1_RVT)
+                                                          0.00 #     0.00 r
+  u_can_apb_cdc/u_rx_async_fifo/w_ptr_reg[3]/QN (DFFARX1_RVT)
+                                                          0.24       0.24 f
+  u_can_apb_cdc/u_rx_async_fifo/U72/Y (AO22X1_RVT)        0.16       0.40 f
+  u_can_apb_cdc/u_rx_async_fifo/w_ptr_reg[3]/D (DFFARX1_RVT)
+                                                          0.00       0.40 f
+  data arrival time                                                  0.40
+
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.14       0.14
+  u_can_apb_cdc/u_rx_async_fifo/w_ptr_reg[3]/CLK (DFFARX1_RVT)
+                                                          0.00       0.14 r
+  library hold time                                      -0.04       0.10
+  data required time                                                 0.10
+  --------------------------------------------------------------------------
+  data required time                                                 0.10
+  data arrival time                                                 -0.40
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.31
+
+
+  Startpoint: u_can_apb_cdc/c_error_toggle_reg
+              (rising edge-triggered flip-flop clocked by can_clk)
+  Endpoint: u_can_apb_cdc/c_error_toggle_reg
+            (rising edge-triggered flip-flop clocked by can_clk)
+  Path Group: can_clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_apb_cdc_FIFO_WIDTH131_FIFO_DEPTH8
+                     16000                 saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_can_apb_cdc/c_error_toggle_reg/CLK (DFFARX1_RVT)      0.00 #     0.00 r
+  u_can_apb_cdc/c_error_toggle_reg/QN (DFFARX1_RVT)       0.25       0.25 f
+  u_can_apb_cdc/U49/Y (AO22X1_RVT)                        0.16       0.41 f
+  u_can_apb_cdc/c_error_toggle_reg/D (DFFARX1_RVT)        0.00       0.41 f
+  data arrival time                                                  0.41
+
+  clock can_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.14       0.14
+  u_can_apb_cdc/c_error_toggle_reg/CLK (DFFARX1_RVT)      0.00       0.14 r
+  library hold time                                      -0.04       0.10
+  data required time                                                 0.10
+  --------------------------------------------------------------------------
+  data required time                                                 0.10
+  data arrival time                                                 -0.41
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.31
+
+
+  Startpoint: u_apb_can_cdc/p_cfg_ack_sync_reg[0]
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_apb_can_cdc/p_cfg_ack_sync_reg[1]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  apb_can_cdc        8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/p_cfg_ack_sync_reg[0]/CLK (DFFARX1_RVT)
+                                                          0.00       0.00 r
+  u_apb_can_cdc/p_cfg_ack_sync_reg[0]/Q (DFFARX1_RVT)     0.36       0.36 f
+  u_apb_can_cdc/p_cfg_ack_sync_reg[1]/D (DFFARX1_RVT)     0.00       0.36 f
+  data arrival time                                                  0.36
+
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.07       0.07
+  u_apb_can_cdc/p_cfg_ack_sync_reg[1]/CLK (DFFARX1_RVT)
+                                                          0.00       0.07 r
+  library hold time                                      -0.04       0.02
+  data required time                                                 0.02
+  --------------------------------------------------------------------------
+  data required time                                                 0.02
+  data arrival time                                                 -0.36
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.34
+
+
+  Startpoint: u_apb_can_cdc/p_tx_ack_sync_reg[0]
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_apb_can_cdc/p_tx_ack_sync_reg[1]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  apb_can_cdc        8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/p_tx_ack_sync_reg[0]/CLK (DFFARX1_RVT)
+                                                          0.00       0.00 r
+  u_apb_can_cdc/p_tx_ack_sync_reg[0]/Q (DFFARX1_RVT)      0.36       0.36 f
+  u_apb_can_cdc/p_tx_ack_sync_reg[1]/D (DFFARX1_RVT)      0.00       0.36 f
+  data arrival time                                                  0.36
+
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.07       0.07
+  u_apb_can_cdc/p_tx_ack_sync_reg[1]/CLK (DFFARX1_RVT)
+                                                          0.00       0.07 r
+  library hold time                                      -0.04       0.02
+  data required time                                                 0.02
+  --------------------------------------------------------------------------
+  data required time                                                 0.02
+  data arrival time                                                 -0.36
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.34
+
+
+  Startpoint: u_can_apb_cdc/u_rx_async_fifo/u_w_sync/q_reg[0][0]
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_can_apb_cdc/u_rx_async_fifo/u_w_sync/q_reg[1][0]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  async_fifo_WIDTH131_DEPTH8
+                     16000                 saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_can_apb_cdc/u_rx_async_fifo/u_w_sync/q_reg[0][0]/CLK (DFFARX1_RVT)
+                                                          0.00       0.00 r
+  u_can_apb_cdc/u_rx_async_fifo/u_w_sync/q_reg[0][0]/Q (DFFARX1_RVT)
+                                                          0.36       0.36 f
+  u_can_apb_cdc/u_rx_async_fifo/u_w_sync/q_reg[1][0]/D (DFFARX1_RVT)
+                                                          0.00       0.36 f
+  data arrival time                                                  0.36
+
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.07       0.07
+  u_can_apb_cdc/u_rx_async_fifo/u_w_sync/q_reg[1][0]/CLK (DFFARX1_RVT)
+                                                          0.00       0.07 r
+  library hold time                                      -0.04       0.02
+  data required time                                                 0.02
+  --------------------------------------------------------------------------
+  data required time                                                 0.02
+  data arrival time                                                 -0.36
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.34
+
+
+  Startpoint: u_can_apb_cdc/u_rx_async_fifo/u_w_sync/q_reg[0][1]
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_can_apb_cdc/u_rx_async_fifo/u_w_sync/q_reg[1][1]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  async_fifo_WIDTH131_DEPTH8
+                     16000                 saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_can_apb_cdc/u_rx_async_fifo/u_w_sync/q_reg[0][1]/CLK (DFFARX1_RVT)
+                                                          0.00       0.00 r
+  u_can_apb_cdc/u_rx_async_fifo/u_w_sync/q_reg[0][1]/Q (DFFARX1_RVT)
+                                                          0.36       0.36 f
+  u_can_apb_cdc/u_rx_async_fifo/u_w_sync/q_reg[1][1]/D (DFFARX1_RVT)
+                                                          0.00       0.36 f
+  data arrival time                                                  0.36
+
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.07       0.07
+  u_can_apb_cdc/u_rx_async_fifo/u_w_sync/q_reg[1][1]/CLK (DFFARX1_RVT)
+                                                          0.00       0.07 r
+  library hold time                                      -0.04       0.02
+  data required time                                                 0.02
+  --------------------------------------------------------------------------
+  data required time                                                 0.02
+  data arrival time                                                 -0.36
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.34
+
+
+  Startpoint: u_can_apb_cdc/u_rx_async_fifo/u_w_sync/q_reg[0][2]
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_can_apb_cdc/u_rx_async_fifo/u_w_sync/q_reg[1][2]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  async_fifo_WIDTH131_DEPTH8
+                     16000                 saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_can_apb_cdc/u_rx_async_fifo/u_w_sync/q_reg[0][2]/CLK (DFFARX1_RVT)
+                                                          0.00       0.00 r
+  u_can_apb_cdc/u_rx_async_fifo/u_w_sync/q_reg[0][2]/Q (DFFARX1_RVT)
+                                                          0.36       0.36 f
+  u_can_apb_cdc/u_rx_async_fifo/u_w_sync/q_reg[1][2]/D (DFFARX1_RVT)
+                                                          0.00       0.36 f
+  data arrival time                                                  0.36
+
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.07       0.07
+  u_can_apb_cdc/u_rx_async_fifo/u_w_sync/q_reg[1][2]/CLK (DFFARX1_RVT)
+                                                          0.00       0.07 r
+  library hold time                                      -0.04       0.02
+  data required time                                                 0.02
+  --------------------------------------------------------------------------
+  data required time                                                 0.02
+  data arrival time                                                 -0.36
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.34
+
+
+  Startpoint: u_can_apb_cdc/u_rx_async_fifo/u_w_sync/q_reg[0][3]
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_can_apb_cdc/u_rx_async_fifo/u_w_sync/q_reg[1][3]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  async_fifo_WIDTH131_DEPTH8
+                     16000                 saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_can_apb_cdc/u_rx_async_fifo/u_w_sync/q_reg[0][3]/CLK (DFFARX1_RVT)
+                                                          0.00       0.00 r
+  u_can_apb_cdc/u_rx_async_fifo/u_w_sync/q_reg[0][3]/Q (DFFARX1_RVT)
+                                                          0.36       0.36 f
+  u_can_apb_cdc/u_rx_async_fifo/u_w_sync/q_reg[1][3]/D (DFFARX1_RVT)
+                                                          0.00       0.36 f
+  data arrival time                                                  0.36
+
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.07       0.07
+  u_can_apb_cdc/u_rx_async_fifo/u_w_sync/q_reg[1][3]/CLK (DFFARX1_RVT)
+                                                          0.00       0.07 r
+  library hold time                                      -0.04       0.02
+  data required time                                                 0.02
+  --------------------------------------------------------------------------
+  data required time                                                 0.02
+  data arrival time                                                 -0.36
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.34
+
+
+  Startpoint: u_can_apb_cdc/rx_overflow_sync_reg[0]
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_can_apb_cdc/rx_overflow_sync_reg[1]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_apb_cdc_FIFO_WIDTH131_FIFO_DEPTH8
+                     16000                 saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_can_apb_cdc/rx_overflow_sync_reg[0]/CLK (DFFARX1_RVT)
+                                                          0.00       0.00 r
+  u_can_apb_cdc/rx_overflow_sync_reg[0]/Q (DFFARX1_RVT)
+                                                          0.36       0.36 f
+  u_can_apb_cdc/rx_overflow_sync_reg[1]/D (DFFARX1_RVT)
+                                                          0.00       0.36 f
+  data arrival time                                                  0.36
+
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.07       0.07
+  u_can_apb_cdc/rx_overflow_sync_reg[1]/CLK (DFFARX1_RVT)
+                                                          0.00       0.07 r
+  library hold time                                      -0.04       0.02
+  data required time                                                 0.02
+  --------------------------------------------------------------------------
+  data required time                                                 0.02
+  data arrival time                                                 -0.36
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.34
+
+
+  Startpoint: u_can_apb_cdc/is_transmitting_sync_reg[0]
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_can_apb_cdc/is_transmitting_sync_reg[1]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_apb_cdc_FIFO_WIDTH131_FIFO_DEPTH8
+                     16000                 saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_can_apb_cdc/is_transmitting_sync_reg[0]/CLK (DFFARX1_RVT)
+                                                          0.00       0.00 r
+  u_can_apb_cdc/is_transmitting_sync_reg[0]/Q (DFFARX1_RVT)
+                                                          0.36       0.36 f
+  u_can_apb_cdc/is_transmitting_sync_reg[1]/D (DFFARX1_RVT)
+                                                          0.00       0.36 f
+  data arrival time                                                  0.36
+
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.07       0.07
+  u_can_apb_cdc/is_transmitting_sync_reg[1]/CLK (DFFARX1_RVT)
+                                                          0.00       0.07 r
+  library hold time                                      -0.04       0.02
+  data required time                                                 0.02
+  --------------------------------------------------------------------------
+  data required time                                                 0.02
+  data arrival time                                                 -0.36
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.34
+
+
+  Startpoint: u_can_apb_cdc/line_busy_sync_reg[0]
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_can_apb_cdc/line_busy_sync_reg[1]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_apb_cdc_FIFO_WIDTH131_FIFO_DEPTH8
+                     16000                 saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_can_apb_cdc/line_busy_sync_reg[0]/CLK (DFFARX1_RVT)
+                                                          0.00       0.00 r
+  u_can_apb_cdc/line_busy_sync_reg[0]/Q (DFFARX1_RVT)     0.36       0.36 f
+  u_can_apb_cdc/line_busy_sync_reg[1]/D (DFFARX1_RVT)     0.00       0.36 f
+  data arrival time                                                  0.36
+
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.07       0.07
+  u_can_apb_cdc/line_busy_sync_reg[1]/CLK (DFFARX1_RVT)
+                                                          0.00       0.07 r
+  library hold time                                      -0.04       0.02
+  data required time                                                 0.02
+  --------------------------------------------------------------------------
+  data required time                                                 0.02
+  data arrival time                                                 -0.36
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.34
+
+
+  Startpoint: u_can_apb_cdc/p_event_sync1_reg[6]
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_can_apb_cdc/p_event_sync2_reg[6]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_apb_cdc_FIFO_WIDTH131_FIFO_DEPTH8
+                     16000                 saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_can_apb_cdc/p_event_sync1_reg[6]/CLK (DFFARX1_RVT)
+                                                          0.00       0.00 r
+  u_can_apb_cdc/p_event_sync1_reg[6]/Q (DFFARX1_RVT)      0.36       0.36 f
+  u_can_apb_cdc/p_event_sync2_reg[6]/D (DFFARX1_RVT)      0.00       0.36 f
+  data arrival time                                                  0.36
+
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.07       0.07
+  u_can_apb_cdc/p_event_sync2_reg[6]/CLK (DFFARX1_RVT)
+                                                          0.00       0.07 r
+  library hold time                                      -0.04       0.02
+  data required time                                                 0.02
+  --------------------------------------------------------------------------
+  data required time                                                 0.02
+  data arrival time                                                 -0.36
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.34
+
+
+  Startpoint: u_can_apb_cdc/p_event_sync1_reg[5]
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_can_apb_cdc/p_event_sync2_reg[5]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_apb_cdc_FIFO_WIDTH131_FIFO_DEPTH8
+                     16000                 saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_can_apb_cdc/p_event_sync1_reg[5]/CLK (DFFARX1_RVT)
+                                                          0.00       0.00 r
+  u_can_apb_cdc/p_event_sync1_reg[5]/Q (DFFARX1_RVT)      0.36       0.36 f
+  u_can_apb_cdc/p_event_sync2_reg[5]/D (DFFARX1_RVT)      0.00       0.36 f
+  data arrival time                                                  0.36
+
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.07       0.07
+  u_can_apb_cdc/p_event_sync2_reg[5]/CLK (DFFARX1_RVT)
+                                                          0.00       0.07 r
+  library hold time                                      -0.04       0.02
+  data required time                                                 0.02
+  --------------------------------------------------------------------------
+  data required time                                                 0.02
+  data arrival time                                                 -0.36
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.34
+
+
+  Startpoint: u_can_apb_cdc/p_event_sync1_reg[4]
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_can_apb_cdc/p_event_sync2_reg[4]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_apb_cdc_FIFO_WIDTH131_FIFO_DEPTH8
+                     16000                 saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_can_apb_cdc/p_event_sync1_reg[4]/CLK (DFFARX1_RVT)
+                                                          0.00       0.00 r
+  u_can_apb_cdc/p_event_sync1_reg[4]/Q (DFFARX1_RVT)      0.36       0.36 f
+  u_can_apb_cdc/p_event_sync2_reg[4]/D (DFFARX1_RVT)      0.00       0.36 f
+  data arrival time                                                  0.36
+
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.07       0.07
+  u_can_apb_cdc/p_event_sync2_reg[4]/CLK (DFFARX1_RVT)
+                                                          0.00       0.07 r
+  library hold time                                      -0.04       0.02
+  data required time                                                 0.02
+  --------------------------------------------------------------------------
+  data required time                                                 0.02
+  data arrival time                                                 -0.36
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.34
+
+
+  Startpoint: u_can_apb_cdc/p_event_sync1_reg[3]
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_can_apb_cdc/p_event_sync2_reg[3]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_apb_cdc_FIFO_WIDTH131_FIFO_DEPTH8
+                     16000                 saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_can_apb_cdc/p_event_sync1_reg[3]/CLK (DFFARX1_RVT)
+                                                          0.00       0.00 r
+  u_can_apb_cdc/p_event_sync1_reg[3]/Q (DFFARX1_RVT)      0.36       0.36 f
+  u_can_apb_cdc/p_event_sync2_reg[3]/D (DFFARX1_RVT)      0.00       0.36 f
+  data arrival time                                                  0.36
+
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.07       0.07
+  u_can_apb_cdc/p_event_sync2_reg[3]/CLK (DFFARX1_RVT)
+                                                          0.00       0.07 r
+  library hold time                                      -0.04       0.02
+  data required time                                                 0.02
+  --------------------------------------------------------------------------
+  data required time                                                 0.02
+  data arrival time                                                 -0.36
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.34
+
+
+  Startpoint: u_can_apb_cdc/p_event_sync1_reg[2]
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_can_apb_cdc/p_event_sync2_reg[2]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_apb_cdc_FIFO_WIDTH131_FIFO_DEPTH8
+                     16000                 saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_can_apb_cdc/p_event_sync1_reg[2]/CLK (DFFARX1_RVT)
+                                                          0.00       0.00 r
+  u_can_apb_cdc/p_event_sync1_reg[2]/Q (DFFARX1_RVT)      0.36       0.36 f
+  u_can_apb_cdc/p_event_sync2_reg[2]/D (DFFARX1_RVT)      0.00       0.36 f
+  data arrival time                                                  0.36
+
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.07       0.07
+  u_can_apb_cdc/p_event_sync2_reg[2]/CLK (DFFARX1_RVT)
+                                                          0.00       0.07 r
+  library hold time                                      -0.04       0.02
+  data required time                                                 0.02
+  --------------------------------------------------------------------------
+  data required time                                                 0.02
+  data arrival time                                                 -0.36
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.34
+
+
+  Startpoint: u_can_apb_cdc/p_event_sync1_reg[1]
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_can_apb_cdc/p_event_sync2_reg[1]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_apb_cdc_FIFO_WIDTH131_FIFO_DEPTH8
+                     16000                 saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_can_apb_cdc/p_event_sync1_reg[1]/CLK (DFFARX1_RVT)
+                                                          0.00       0.00 r
+  u_can_apb_cdc/p_event_sync1_reg[1]/Q (DFFARX1_RVT)      0.36       0.36 f
+  u_can_apb_cdc/p_event_sync2_reg[1]/D (DFFARX1_RVT)      0.00       0.36 f
+  data arrival time                                                  0.36
+
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.07       0.07
+  u_can_apb_cdc/p_event_sync2_reg[1]/CLK (DFFARX1_RVT)
+                                                          0.00       0.07 r
+  library hold time                                      -0.04       0.02
+  data required time                                                 0.02
+  --------------------------------------------------------------------------
+  data required time                                                 0.02
+  data arrival time                                                 -0.36
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.34
+
+
+  Startpoint: u_can_apb_cdc/p_event_sync1_reg[0]
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_can_apb_cdc/p_event_sync2_reg[0]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_apb_cdc_FIFO_WIDTH131_FIFO_DEPTH8
+                     16000                 saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_can_apb_cdc/p_event_sync1_reg[0]/CLK (DFFARX1_RVT)
+                                                          0.00       0.00 r
+  u_can_apb_cdc/p_event_sync1_reg[0]/Q (DFFARX1_RVT)      0.36       0.36 f
+  u_can_apb_cdc/p_event_sync2_reg[0]/D (DFFARX1_RVT)      0.00       0.36 f
+  data arrival time                                                  0.36
+
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.07       0.07
+  u_can_apb_cdc/p_event_sync2_reg[0]/CLK (DFFARX1_RVT)
+                                                          0.00       0.07 r
+  library hold time                                      -0.04       0.02
+  data required time                                                 0.02
+  --------------------------------------------------------------------------
+  data required time                                                 0.02
+  data arrival time                                                 -0.36
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.34
+
+
+  Startpoint: u_can_apb_cdc/p_error_req_sync_reg[0]
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_can_apb_cdc/p_error_req_sync_reg[1]
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  can_apb_cdc_FIFO_WIDTH131_FIFO_DEPTH8
+                     16000                 saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_can_apb_cdc/p_error_req_sync_reg[0]/CLK (DFFARX1_RVT)
+                                                          0.00       0.00 r
+  u_can_apb_cdc/p_error_req_sync_reg[0]/Q (DFFARX1_RVT)
+                                                          0.36       0.36 f
+  u_can_apb_cdc/p_error_req_sync_reg[1]/D (DFFARX1_RVT)
+                                                          0.00       0.36 f
+  data arrival time                                                  0.36
+
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.07       0.07
+  u_can_apb_cdc/p_error_req_sync_reg[1]/CLK (DFFARX1_RVT)
+                                                          0.00       0.07 r
+  library hold time                                      -0.04       0.02
+  data required time                                                 0.02
+  --------------------------------------------------------------------------
+  data required time                                                 0.02
+  data arrival time                                                 -0.36
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.34
+
+
+  Startpoint: u_pclk_reset_sync/sync1_reg/CLK
+              (internal path startpoint clocked by pclk)
+  Endpoint: u_pclk_reset_sync/sync2_reg
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  reset_sync_0       ForQA                 saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    0.00       0.00 r
+  u_pclk_reset_sync/sync1_reg/CLK (DFFARX1_RVT)           0.00       0.00 r
+  u_pclk_reset_sync/sync1_reg/Q (DFFARX1_RVT)             0.36       0.36 f
+  u_pclk_reset_sync/sync2_reg/D (DFFARX1_RVT)             0.00       0.36 f
+  data arrival time                                                  0.36
+
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.07       0.07
+  u_pclk_reset_sync/sync2_reg/CLK (DFFARX1_RVT)           0.00       0.07 r
+  library hold time                                      -0.05       0.02
+  data required time                                                 0.02
+  --------------------------------------------------------------------------
+  data required time                                                 0.02
+  data arrival time                                                 -0.36
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.34
+
+
+  Startpoint: u_apb_can_cdc/p_cfg_req_tog_reg
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_apb_can_cdc/p_cfg_req_tog_reg
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  apb_can_cdc        8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/p_cfg_req_tog_reg/CLK (DFFARX1_RVT)       0.00       0.00 r
+  u_apb_can_cdc/p_cfg_req_tog_reg/QN (DFFARX1_RVT)        0.23       0.23 f
+  u_apb_can_cdc/U36/Y (AO22X1_RVT)                        0.15       0.38 f
+  u_apb_can_cdc/p_cfg_req_tog_reg/D (DFFARX1_RVT)         0.00       0.38 f
+  data arrival time                                                  0.38
+
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.07       0.07
+  u_apb_can_cdc/p_cfg_req_tog_reg/CLK (DFFARX1_RVT)       0.00       0.07 r
+  library hold time                                      -0.04       0.03
+  data required time                                                 0.03
+  --------------------------------------------------------------------------
+  data required time                                                 0.03
+  data arrival time                                                 -0.38
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.36
+
+
+  Startpoint: u_apb_can_cdc/p_tx_req_tog_reg
+              (rising edge-triggered flip-flop clocked by pclk)
+  Endpoint: u_apb_can_cdc/p_tx_req_tog_reg
+            (rising edge-triggered flip-flop clocked by pclk)
+  Path Group: pclk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  can_controller_top 35000                 saed32rvt_ss0p75v25c
+  apb_can_cdc        8000                  saed32rvt_ss0p75v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_apb_can_cdc/p_tx_req_tog_reg/CLK (DFFARX1_RVT)        0.00       0.00 r
+  u_apb_can_cdc/p_tx_req_tog_reg/QN (DFFARX1_RVT)         0.23       0.23 f
+  u_apb_can_cdc/U43/Y (AO22X1_RVT)                        0.15       0.38 f
+  u_apb_can_cdc/p_tx_req_tog_reg/D (DFFARX1_RVT)          0.00       0.38 f
+  data arrival time                                                  0.38
+
+  clock pclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.07       0.07
+  u_apb_can_cdc/p_tx_req_tog_reg/CLK (DFFARX1_RVT)        0.00       0.07 r
+  library hold time                                      -0.04       0.03
+  data required time                                                 0.03
+  --------------------------------------------------------------------------
+  data required time                                                 0.03
+  data arrival time                                                 -0.38
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.36
+
+
+1

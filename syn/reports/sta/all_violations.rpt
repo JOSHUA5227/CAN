@@ -1,0 +1,320 @@
+****************************************
+Report : constraint
+	-all_violators
+	-path slack_only
+Design : can_controller_top
+Version: S-2021.06-SP2
+Date   : Wed Dec 23 01:04:59 2026
+****************************************
+
+
+
+
+
+   removal
+
+   Endpoint                                                  Slack
+   -----------------------------------------------------------------
+   u_apb_can_cdc/c_filter0_en_reg/RSTB                       -0.02  (VIOLATED)
+   u_apb_can_cdc/c_filter1_en_reg/RSTB                       -0.02  (VIOLATED)
+   u_apb_can_cdc/c_sjw_reg[0]/RSTB                           -0.02  (VIOLATED)
+   u_apb_can_cdc/c_sjw_reg[1]/RSTB                           -0.02  (VIOLATED)
+
+
+   max_capacitance
+
+                             Required        Actual
+   Pin                      Capacitance    Capacitance       Slack
+   -----------------------------------------------------------------
+   u_can_apb_cdc/u_rx_async_fifo/U88/Y
+                               32.00          40.49          -8.49  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U92/Y
+                               32.00          40.49          -8.49  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U95/Y
+                               32.00          40.49          -8.49  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U219/Y
+                               16.00          20.85          -4.85  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U221/Y
+                               16.00          20.85          -4.85  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U223/Y
+                               16.00          20.85          -4.85  (VIOLATED)
+   u_apb_can_cdc/U37/Y         16.00          20.84          -4.84  (VIOLATED)
+   u_apb_can_cdc/U191/Y        16.00          20.84          -4.84  (VIOLATED)
+   u_apb_can_cdc/U7/Y          64.00          68.79          -4.79  (VIOLATED)
+   u_apb_can_cdc/U180/Y        16.00          20.77          -4.77  (VIOLATED)
+   u_apb_can_cdc/U46/Y         16.00          20.55          -4.55  (VIOLATED)
+   u_apb_can_cdc/U455/Y        16.00          20.55          -4.55  (VIOLATED)
+   u_can_controller/U1318/Y    16.00          20.55          -4.55  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U102/Y
+                               16.00          20.26          -4.26  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U467/Y
+                               16.00          20.26          -4.26  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U473/Y
+                               16.00          20.26          -4.26  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U870/Y
+                               16.00          20.26          -4.26  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U872/Y
+                               16.00          20.26          -4.26  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1081/Y
+                               16.00          20.26          -4.26  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1157/Y
+                               16.00          20.26          -4.26  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1193/Y
+                               16.00          20.26          -4.26  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1363/Y
+                               16.00          20.26          -4.26  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1366/Y
+                               16.00          20.26          -4.26  (VIOLATED)
+   u_can_apb_cdc/U30/Y         32.00          36.22          -4.22  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U228/Y
+                               16.00          20.21          -4.21  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U230/Y
+                               16.00          20.21          -4.21  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U234/Y
+                               16.00          20.21          -4.21  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U69/Y
+                               16.00          20.15          -4.15  (VIOLATED)
+   u_apb_can_cdc/U42/Y         16.00          19.90          -3.90  (VIOLATED)
+   u_apb_can_cdc/U82/Y         16.00          19.82          -3.82  (VIOLATED)
+   u_apb_can_cdc/U192/Y        16.00          19.82          -3.82  (VIOLATED)
+   u_apb_can_cdc/U243/Y        16.00          19.82          -3.82  (VIOLATED)
+   u_apb_can_cdc/U322/Y        16.00          19.82          -3.82  (VIOLATED)
+   u_apb_can_cdc/U382/Y        16.00          19.82          -3.82  (VIOLATED)
+   u_can_controller/U1320/Y    16.00          19.82          -3.82  (VIOLATED)
+   u_can_controller/U1456/Y    16.00          19.82          -3.82  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1192/Y
+                               16.00          19.77          -3.77  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1202/Y
+                               16.00          19.77          -3.77  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1207/Y
+                               16.00          19.77          -3.77  (VIOLATED)
+   u_apb_can_cdc/U44/Y         16.00          19.74          -3.74  (VIOLATED)
+   u_apb_can_cdc/U8/Y          64.00          67.70          -3.70  (VIOLATED)
+   u_apb_can_cdc/U9/Y          64.00          67.70          -3.70  (VIOLATED)
+   u_apb_can_cdc/U10/Y         64.00          67.70          -3.70  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U974/Y
+                               16.00          19.65          -3.65  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1014/Y
+                               16.00          19.65          -3.65  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1501/Y
+                               16.00          19.65          -3.65  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1540/Y
+                               16.00          19.65          -3.65  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1542/Y
+                               16.00          19.65          -3.65  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1474/Y
+                               16.00          19.62          -3.62  (VIOLATED)
+   u_apb_can_cdc/U11/Y         16.00          19.61          -3.61  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1333/Y
+                               16.00          19.42          -3.42  (VIOLATED)
+   u_apb_can_cdc/U153/Y        16.00          19.39          -3.39  (VIOLATED)
+   u_apb_can_cdc/U177/Y        16.00          19.38          -3.38  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U767/Y
+                               16.00          19.31          -3.31  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1834/Y
+                               16.00          19.21          -3.21  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1504/Y
+                               16.00          19.03          -3.03  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1643/Y
+                               16.00          19.03          -3.03  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1646/Y
+                               16.00          19.03          -3.03  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1682/Y
+                               16.00          19.03          -3.03  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1684/Y
+                               16.00          19.03          -3.03  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U909/Y
+                               16.00          18.87          -2.87  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U71/Y
+                               16.00          18.84          -2.84  (VIOLATED)
+   u_can_controller/U28/Y       8.00          10.79          -2.79  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1783/Y
+                               16.00          18.66          -2.66  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U86/Y
+                               32.00          34.52          -2.52  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U90/Y
+                               32.00          34.52          -2.52  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U94/Y
+                               32.00          34.52          -2.52  (VIOLATED)
+   u_apb_can_cdc/U5/Y           8.00          10.42          -2.42  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U24/Y
+                                8.00          10.41          -2.41  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U28/Y
+                                8.00          10.41          -2.41  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U29/Y
+                                8.00          10.41          -2.41  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1220/Y
+                                8.00          10.41          -2.41  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1223/Y
+                                8.00          10.41          -2.41  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1258/Y
+                                8.00          10.41          -2.41  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1260/Y
+                                8.00          10.41          -2.41  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1296/Y
+                                8.00          10.41          -2.41  (VIOLATED)
+   u_can_controller/U393/Y     16.00          18.38          -2.38  (VIOLATED)
+   u_apb_can_cdc/U19/Y         16.00          18.35          -2.35  (VIOLATED)
+   u_apb_can_cdc/U20/Y         16.00          18.35          -2.35  (VIOLATED)
+   u_apb_can_cdc/U21/Y         16.00          18.35          -2.35  (VIOLATED)
+   u_apb_can_cdc/U23/Y         16.00          18.35          -2.35  (VIOLATED)
+   u_apb_can_cdc/U24/Y         16.00          18.35          -2.35  (VIOLATED)
+   u_apb_can_cdc/U25/Y         16.00          18.35          -2.35  (VIOLATED)
+   u_apb_can_cdc/U26/Y         16.00          18.35          -2.35  (VIOLATED)
+   u_apb_can_cdc/U27/Y         16.00          18.35          -2.35  (VIOLATED)
+   u_apb_can_cdc/U28/Y         16.00          18.35          -2.35  (VIOLATED)
+   u_apb_can_cdc/U29/Y         16.00          18.35          -2.35  (VIOLATED)
+   u_apb_can_cdc/U30/Y         16.00          18.35          -2.35  (VIOLATED)
+   u_apb_can_cdc/U31/Y         16.00          18.35          -2.35  (VIOLATED)
+   u_apb_can_cdc/U32/Y         16.00          18.35          -2.35  (VIOLATED)
+   u_can_controller/U397/Y     16.00          18.35          -2.35  (VIOLATED)
+   u_can_controller/U400/Y     16.00          18.35          -2.35  (VIOLATED)
+   u_can_controller/U401/Y     16.00          18.35          -2.35  (VIOLATED)
+   u_can_controller/U402/Y     16.00          18.35          -2.35  (VIOLATED)
+   u_can_controller/U403/Y     16.00          18.35          -2.35  (VIOLATED)
+   u_can_controller/U405/Y     16.00          18.35          -2.35  (VIOLATED)
+   u_can_controller/U406/Y     16.00          18.35          -2.35  (VIOLATED)
+   u_can_controller/U408/Y     16.00          18.35          -2.35  (VIOLATED)
+   u_can_controller/U409/Y     16.00          18.35          -2.35  (VIOLATED)
+   u_can_controller/U410/Y     16.00          18.35          -2.35  (VIOLATED)
+   u_can_controller/U392/Y     16.00          18.34          -2.34  (VIOLATED)
+   u_can_controller/U396/Y     16.00          18.33          -2.33  (VIOLATED)
+   u_can_controller/U394/Y     16.00          18.33          -2.33  (VIOLATED)
+   u_can_controller/U395/Y     16.00          18.33          -2.33  (VIOLATED)
+   u_can_controller/U404/Y     16.00          18.33          -2.33  (VIOLATED)
+   u_can_controller/U407/Y     16.00          18.33          -2.33  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U21/Y
+                                8.00          10.28          -2.28  (VIOLATED)
+   u_apb_can_cdc/U252/Y        16.00          18.23          -2.23  (VIOLATED)
+   u_can_controller/U1457/Y     8.00          10.13          -2.13  (VIOLATED)
+   u_can_controller/U1471/Y     8.00          10.13          -2.13  (VIOLATED)
+   u_can_controller/U391/Y     16.00          18.08          -2.08  (VIOLATED)
+   u_can_controller/U1316/Y    16.00          18.05          -2.05  (VIOLATED)
+   u_apb_can_cdc/U4/Y           8.00          10.01          -2.01  (VIOLATED)
+   u_apb_can_cdc/U12/Y          8.00          10.01          -2.01  (VIOLATED)
+   u_apb_can_cdc/U14/Y          8.00          10.01          -2.01  (VIOLATED)
+   u_apb_can_cdc/U15/Y          8.00          10.01          -2.01  (VIOLATED)
+   u_apb_can_cdc/U17/Y          8.00          10.01          -2.01  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U87/Y
+                               16.00          17.96          -1.96  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U91/Y
+                               16.00          17.96          -1.96  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U240/Y
+                               16.00          17.96          -1.96  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U242/Y
+                               16.00          17.96          -1.96  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U249/Y
+                               16.00          17.96          -1.96  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U255/Y
+                               16.00          17.96          -1.96  (VIOLATED)
+   u_apb_can_cdc/U457/Y        16.00          17.94          -1.94  (VIOLATED)
+   u_can_controller/U1311/Y     8.00           9.93          -1.93  (VIOLATED)
+   u_can_controller/U33/Y       8.00           9.86          -1.86  (VIOLATED)
+   u_can_controller/U25/Y       8.00           9.84          -1.84  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U775/Y
+                                8.00           9.82          -1.82  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U782/Y
+                                8.00           9.82          -1.82  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U800/Y
+                                8.00           9.82          -1.82  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U916/Y
+                                8.00           9.82          -1.82  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U923/Y
+                                8.00           9.82          -1.82  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U941/Y
+                                8.00           9.82          -1.82  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U988/Y
+                                8.00           9.82          -1.82  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1050/Y
+                                8.00           9.82          -1.82  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1054/Y
+                                8.00           9.82          -1.82  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1056/Y
+                                8.00           9.82          -1.82  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1059/Y
+                                8.00           9.82          -1.82  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1086/Y
+                                8.00           9.82          -1.82  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1332/Y
+                                8.00           9.82          -1.82  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1336/Y
+                                8.00           9.82          -1.82  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1338/Y
+                                8.00           9.82          -1.82  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1341/Y
+                                8.00           9.82          -1.82  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1369/Y
+                                8.00           9.82          -1.82  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1481/Y
+                                8.00           9.82          -1.82  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1488/Y
+                                8.00           9.82          -1.82  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1507/Y
+                                8.00           9.82          -1.82  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1614/Y
+                                8.00           9.82          -1.82  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1616/Y
+                                8.00           9.82          -1.82  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1618/Y
+                                8.00           9.82          -1.82  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1621/Y
+                                8.00           9.82          -1.82  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1649/Y
+                                8.00           9.82          -1.82  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1696/Y
+                                8.00           9.82          -1.82  (VIOLATED)
+   u_can_controller/U398/Y     16.00          17.79          -1.79  (VIOLATED)
+   u_can_controller/U399/Y     16.00          17.79          -1.79  (VIOLATED)
+   u_apb_can_cdc/U22/Y         16.00          17.76          -1.76  (VIOLATED)
+   u_can_controller/U1312/Y    16.00          17.76          -1.76  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U12/Y
+                                8.00           9.72          -1.72  (VIOLATED)
+   u_can_controller/U682/Y     16.00          17.67          -1.67  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U845/Y
+                                8.00           9.66          -1.66  (VIOLATED)
+   u_apb_can_cdc/U151/Y        16.00          17.66          -1.66  (VIOLATED)
+   u_apb_can_cdc/U315/Y        16.00          17.66          -1.66  (VIOLATED)
+   u_apb_can_cdc/U325/Y        16.00          17.66          -1.66  (VIOLATED)
+   u_can_controller/U712/Y      8.00           9.60          -1.60  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U108/Y
+                               16.00          17.56          -1.56  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U114/Y
+                               16.00          17.56          -1.56  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U120/Y
+                               16.00          17.56          -1.56  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U70/Y
+                               16.00          17.44          -1.44  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U27/Y
+                                8.00           9.27          -1.27  (VIOLATED)
+   u_can_controller/U32/Y       8.00           9.26          -1.26  (VIOLATED)
+   u_apb_can_cdc/U3/Y           8.00           9.24          -1.24  (VIOLATED)
+   U5/Y                         8.00           9.08          -1.08  (VIOLATED)
+   u_can_controller/U37/Y       8.00           9.06          -1.06  (VIOLATED)
+   u_can_reset_sync/sync2_reg/Q
+                                8.00           9.06          -1.06  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U131/Y
+                               16.00          17.00          -1.00  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1473/Y
+                               16.00          17.00          -1.00  (VIOLATED)
+   u_apb_can_cdc/U149/Y        16.00          16.85          -0.85  (VIOLATED)
+   u_apb_can_cdc/U35/Y         16.00          16.78          -0.78  (VIOLATED)
+   u_can_controller/u_frame_ctrl/present_state_reg[1]/Q
+                                8.00           8.74          -0.74  (VIOLATED)
+   u_can_controller/U390/Y      8.00           8.57          -0.57  (VIOLATED)
+   u_can_controller/U758/Y      8.00           8.56          -0.56  (VIOLATED)
+   u_can_controller/U26/Y      16.00          16.50          -0.50  (VIOLATED)
+   u_apb_can_cdc/U16/Y          8.00           8.44          -0.44  (VIOLATED)
+   u_can_controller/U1115/Y     8.00           8.31          -0.31  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1051/Y
+                               16.00          16.31          -0.31  (VIOLATED)
+   u_can_controller/U1112/Y     8.00           8.21          -0.21  (VIOLATED)
+   u_can_controller/U844/Y      8.00           8.20          -0.20  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1131/Y
+                                8.00           8.19          -0.19  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U1554/Y
+                                8.00           8.19          -0.19  (VIOLATED)
+   u_can_apb_cdc/u_rx_async_fifo/U908/Y
+                               16.00          16.10          -0.10  (VIOLATED)
+
+
+1

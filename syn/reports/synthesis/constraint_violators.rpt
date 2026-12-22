@@ -1,0 +1,21 @@
+Warning: Design 'can_controller_top' has '1' unresolved references. For more detailed information, use the "link" command. (UID-341)
+ 
+****************************************
+Report : constraint
+        -all_violators
+Design : can_controller_top
+Version: S-2021.06-SP4
+Date   : Wed Dec 23 01:03:29 2026
+****************************************
+
+
+   max_leakage_power
+
+                             Required        Actual
+   Design                   Leakage Power  Leakage Power     Slack
+   -----------------------------------------------------------------
+   can_controller_top           0.00       32824622.00    -32824622.00
+                                                                    (VIOLATED)
+
+
+1

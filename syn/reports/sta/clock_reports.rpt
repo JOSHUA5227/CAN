@@ -1,0 +1,18 @@
+****************************************
+Report : clock
+Design : can_controller_top
+Version: S-2021.06-SP2
+Date   : Wed Dec 23 01:04:58 2026
+****************************************
+
+Attributes:
+    p - Propagated clock
+    G - Generated  clock
+    I - Inactive   clock
+
+Clock             Period          Waveform            Attrs     Sources
+-----------------------------------------------------------------------
+can_clk            14.29          {0 7.14285}                   {can_clk}
+pclk                6.67          {0 3.33335}                   {pclk}
+
+1
