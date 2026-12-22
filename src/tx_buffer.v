@@ -23,8 +23,16 @@ output reg [7:0] tx_byte
 
 reg [63:0] reg_data;
 
-wire [3:0] rem_bytes  = reg_dlc - {1'b0, byte_idx} - 4'd1;
-wire [5:0] bit_offset = {rem_bytes[2:0], 3'b000}; // rem_bytes[2:0] * 8
+wire [3:0]  rem_bytes    = reg_dlc - {1'b0, byte_idx} - 4'd1;
+wire [63:0] shifted_data = reg_data >> {rem_bytes[2:0], 3'b000};
+
+always @(*) begin
+  if (reg_dlc > {1'b0, byte_idx})
+    tx_byte = shifted_data[7:0];
+  else
+    tx_byte = 8'd0;
+end
+
 always@(posedge clk or negedge rst_n)
 begin
   if(!rst_n)
@@ -43,14 +51,6 @@ begin
     reg_rtr <= rtr;
     reg_data <= data;
   end
-end
-
-always @(*)
-begin
-  if (reg_dlc > {1'b0, byte_idx})
-    tx_byte = reg_data[bit_offset +: 8];
-  else
-    tx_byte = 8'd0;
 end
 
 endmodule

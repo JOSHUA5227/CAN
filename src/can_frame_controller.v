@@ -153,7 +153,7 @@ end
 always@(*)
 begin
   next_state = present_state;
-  bit_count_next = bit_count;
+  bit_count_next = {1'b0,bit_count};
   byte_idx_next = byte_idx;
   overload_count_next = overload_count;
 

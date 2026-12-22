@@ -45,8 +45,8 @@ assign early_err = (total_bit_time > total_tq_count) ? (total_bit_time - total_t
 
 wire [4:0] late_jump,early_jump;
 
-assign late_jump = (total_tq_count < (sjw + 1)) ? total_tq_count : sjw + 1; // cap it to sjw if exceeds
-assign early_jump = (early_err < (sjw + 1)) ? early_err : sjw + 1; // cap it to sjw if it exceeds
+assign late_jump = (total_tq_count < (sjw + 1)) ? total_tq_count[4:0] : {3'b000,sjw} + 1; // cap it to sjw if exceeds
+assign early_jump = (early_err < (sjw + 1)) ? early_err[4:0] : {3'b000,sjw} + 1; // cap it to sjw if it exceeds
 
 always@(posedge clk or negedge rst_n)
 begin
@@ -88,13 +88,13 @@ begin
 
   if(sof_detected)
   begin
-    new_phase1_next = phase_seg1;
-    new_phase2_next = phase_seg2;
+    new_phase1_next = {2'b00,phase_seg1};
+    new_phase2_next = {2'b00,phase_seg2};
   end
   else if(tq_tick && (present_state == SEG_PHASE2) && total_tq_count >= new_phase2 + new_phase1 + prop_seg + 2) // accounting for tq of all previously
   begin
-    new_phase1_next = phase_seg1;
-    new_phase2_next = phase_seg2;
+    new_phase1_next = {2'b00,phase_seg1};
+    new_phase2_next = {2'b00,phase_seg2};
   end
   else if(falling_edge && !resync_done) //resync done will assert next cycle so new will be calculated only once not for both phases
   begin

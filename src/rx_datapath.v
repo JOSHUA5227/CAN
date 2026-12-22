@@ -60,7 +60,7 @@ begin
         ARB_PHASE_1,RX_ONLY_STD:
         begin
           if(bit_count > 2)
-          rx_identifier[15 + bit_count] <= rx_bit; 
+          rx_identifier[15 + bit_count[4:0]] <= rx_bit; 
           else if(bit_count == 2)
             rx_rtr <= rx_bit;
           else
@@ -69,7 +69,7 @@ begin
         ARB_PHASE_2,RX_ONLY_EXT: 
         begin
           if(bit_count > 1)
-            rx_identifier[bit_count - 2] <= rx_bit;
+            rx_identifier[bit_count[4:0] - 2] <= rx_bit;
           else
             rx_rtr <= rx_bit;
         end
@@ -77,7 +77,7 @@ begin
         begin
           rx_data <= 0;
           if(bit_count <= 4 && bit_count >= 1) // ignore reserved bits
-            rx_dlc[bit_count - 1] <= rx_bit;
+            rx_dlc[bit_count[2:0] - 1] <= rx_bit;
         end
         DATA:
         begin
