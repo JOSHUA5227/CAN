@@ -76,12 +76,13 @@ begin
         end
         CONTROL_STD,CONTROL_EXT:
         begin
+          rx_data <= 0;
           if(bit_count <= 4 && bit_count >= 1) // ignore reserved bits
             rx_dlc[bit_count - 1] <= rx_bit;
         end
         DATA:
         begin
-          rx_data[63 - (byte_idx* 8) - (8 - bit_count)] <= rx_bit; // MSB capturing
+          rx_data <= {rx_data[62:0],rx_bit}; // MSB capturing
         end
 
       endcase

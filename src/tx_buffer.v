@@ -22,6 +22,9 @@ output reg [7:0] tx_byte
 );
 
 reg [63:0] reg_data;
+
+wire [3:0] rem_bytes  = reg_dlc - {1'b0, byte_idx} - 4'd1;
+wire [5:0] bit_offset = {rem_bytes[2:0], 3'b000}; // rem_bytes[2:0] * 8
 always@(posedge clk or negedge rst_n)
 begin
   if(!rst_n)
@@ -42,9 +45,12 @@ begin
   end
 end
 
-always@(*)
+always @(*)
 begin
-    tx_byte = reg_data[63-(byte_idx*8) -: 8];
+  if (reg_dlc > {1'b0, byte_idx})
+    tx_byte = reg_data[bit_offset +: 8];
+  else
+    tx_byte = 8'd0;
 end
 
 endmodule
